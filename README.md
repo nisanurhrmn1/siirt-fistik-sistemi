@@ -28,16 +28,19 @@ Bu proje yalnızca çalışan bir kod değildir; arkasında açıkça yazılmı�
 | 🧱 [05 · Modülerlik ve mimari (C4)](docs/05_MODULERLIK_VE_MIMARI_C4.md) | Hafta 7–9 | Mimari stil (modüler monolit, dış sınırlarda port & bağdaştırıcı), ISO/IEC 25010 nitelikleri ve ödünleşimler, C4 kapsayıcı diyagramı, Parnas bilgi gizleme tablosu ve tasarım kalıpları, derin modül analizi (Ousterhout), Hyrum Yasası koruması, ortak dil |
 | 🧭 [06 · Mimari karar kayıtları (ADR)](docs/06_MIMARI_KARAR_KAYITLARI_ADR.md) | Hafta 9 | 4 ADR: modüler monolit, çevrimdışı tartım kuyruğunun ertelenmesi, `PESSIMISTIC_WRITE`, veritabanı tetikleyicisiyle durum geçişleri |
 
-**Hafta 9 ara teslim kapsamı**
+**Hafta 9 ara teslim kontrol listesi (Slayt 26) — 6 / 6 tamamlandı**
 
-| Konu | Belge | Kanıt (çalıştırılabilir) |
-|---|---|---|
-| Kapsam, sistem sınırı, aktörler, kullanım senaryosu | [01](docs/01_KAPSAM_VE_AKTORLER.md) | — |
-| Belirsizlik kaydı | [02](docs/02_BELIRSIZLIK_KAYDI.md) | Her karar bir teste bağlı |
-| Kabul kriterleri (Given-When-Then) ve kalite senaryoları | [03](docs/03_KABUL_KRITERLERI_VE_KALITE.md) | `tests/test_kabul.py` |
-| Durum makineleri, geçiş tablosu, sözleşmeler, değişmezler | [04](docs/04_DURUM_MAKINELERI_VE_SOZLESMELER.md) | `DurumMakinesiTest`, `tests/test_durum_makinesi.py`, V11 |
-| Modülerlik, mimari stil, C4, kalite nitelikleri, tasarım kalıpları | [05](docs/05_MODULERLIK_VE_MIMARI_C4.md) | Hyrum tablosundaki testler |
-| Mimari karar kayıtları | [06](docs/06_MIMARI_KARAR_KAYITLARI_ADR.md) | ADR-003 kilitlenme testi |
+| # | Kontrol maddesi (Slayt 26) | Ölçüt | Durum | Kanıt |
+|---|---|---|---|---|
+| 1 | **Kapsam diyagramı ve belirsizlik kaydı** (Hafta 4–5) | Her dış varlık ve ok etiketli mi? Açık belirsizlikler "AÇIK" diye işaretli mi? | ✅ | [01 §2](docs/01_KAPSAM_VE_AKTORLER.md): 9 dış varlık, 17 okun hepsi etiketli (ne aktığı yazılı). [02](docs/02_BELIRSIZLIK_KAYDI.md): 12 belirsizlik; 9'u **KAPALI**, 3'ü **AÇIK** (B-10 emanetin sevki, B-11 çevrimdışı tartım, B-12 fiş iptali) ve bugünkü davranışları yazılı. |
+| 2 | **Kabul kriterleri** (Hafta 5) | Given-When-Then; somut değerler; sınır örnekleri; dışarıdan gözlenebilir mi? | ✅ | [03](docs/03_KABUL_KRITERLERI_VE_KALITE.md): 4 Gherkin senaryosu (Türkçe anahtar sözcükler), somut tutarlar (300 → 320 ₺, 1.200 → 400 kg, −209.600 ₺), 7 satırlık sınır tablosu (%85 / %85,5 / %95 / %99, boş %3 / %3,2 / %5) ve %84,9'da sınıf düşmesi. Her sonuç HTTP yanıtından okunur. |
+| 3 | **Durum makineleri ve sözleşmeler** (Hafta 6) | Geçiş tablosundaki "?" hücreleri soruldu mu? Değişmezler yazıldı mı? | ✅ | [04 §2.2–2.3](docs/04_DURUM_MAKINELERI_VE_SOZLESMELER.md): geçiş tablosu ve tasarımda "?" olan 7 hücrenin her biri için sorulan soru ve akıbeti (4 KAPALI, 3 AÇIK). §5: 3 işlem için ön / son koşul, değişmez, dokunulmayanlar. §6: 4 temel değişmez (D1–D4). |
+| 4 | **Modül listesi ve C4 çizimleri** (Hafta 7–9) | Her modülün gizlediği karar tek cümleyle yazılı mı? | ✅ | [05 §3](docs/05_MODULERLIK_VE_MIMARI_C4.md): 7 modül, her birinin gizlediği karar **tek cümle**, kalıbı ve koddaki karşılığı. §2: C4 Seviye 2 kapsayıcı diyagramı; Seviye 1 [01](docs/01_KAPSAM_VE_AKTORLER.md)'de. |
+| 5 | **Karar kayıtları** (Hafta 9) | En az üç kayıt; seçenekler, gerekçe ve olumsuz sonuçlar var mı? | ✅ | [06](docs/06_MIMARI_KARAR_KAYITLARI_ADR.md): 4 ADR; her birinde 3–4 değerlendirilen seçenek, gerekçe ve **olumsuz** sonuçlar. ADR-003 yazılırken bulunan kilitlenme hatası düzeltildi ve testle korunuyor. |
+| 6 | **Kara kutu doğrulama paketi** (Hafta 5–6) | Testler arayüz sözleşmesi üzerinden, kabul kriterleri ve durum makinelerinden türetildi mi? | ✅ | `tests/test_kabul.py` (15) kabul kriterlerinden, `tests/test_durum_makinesi.py` (18) geçiş tablosunun yasak hücrelerinden türetildi; ikisi de sistemi yalnızca **REST API sözleşmesi** üzerinden dener (iç sınıflara erişmez). Ek olarak SQL testleri veritabanı kısıtlarını, `DurumMakinesiTest` (JUnit) geçiş tablosunu doğrular. Toplam **138 sözleşme testi + 41 birim testi**, hepsi geçiyor. |
+
+📄 **Proje raporu (PDF, 17 sayfa):** [docs/Siirt_Fistik_Proje_Raporu.pdf](docs/Siirt_Fistik_Proje_Raporu.pdf) — kapak, mimari, ekranlar, BMH-405 çerçevesi ve test sonuçları; kaynakları ve yeniden üretme adımları [docs/rapor/](docs/rapor/README.md).
+
 
 **Lehman: E-türü yazılım.** Sistem dünyaya gömülüdür ve dünyayla birlikte değişmek zorundadır: fiyatlar her gün, kesinti oranları mevzuatla, kalite baremleri merkezin yönergesiyle değişir. Bu yüzden değişken olan her şey koda değil **veriye** konuldu (günlük fiyat, çatlak primi / boş iskonto kuralı, kesinti türleri ve oranları, kalite sınıfı eşikleri, silolar) ve panelden yönetilir. Değişikliğin geçmişi bozmaması için de her hesap anındaki değer **dondurulur**: fiyat tartımda, kesinti oranı hakedişte kopyalanır; eski kayıt yeni kuralla yeniden hesaplanmaz.
 

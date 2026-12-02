@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kapak</title>
+<link rel="stylesheet" href="stil.css">
+<style>
+  @page { size: A4; margin: 0; }
+  body { margin: 0; }
+  .kapak { position: relative; width: 210mm; height: 297mm; overflow: hidden; color: #fff;
+           background: linear-gradient(160deg, #1e4620 0%, #173a1a 50%, #0f291e 100%); }
+  .kapak .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%; }
+  .kapak .perde { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(15,41,30,.93) 0%, rgba(30,70,32,.82) 32%, rgba(23,58,26,.25) 55%, rgba(15,41,30,.6) 70%, rgba(10,28,20,.97) 100%); }
+  .ust { position: absolute; top: 22mm; left: 22mm; right: 22mm; }
+  .logo { width: 22mm; height: 22mm; border-radius: 5mm; box-shadow: 0 0 0 1.2mm rgba(255,255,255,.9), 0 3mm 8mm rgba(0,0,0,.35); }
+  .etiket { margin-top: 11mm; font-size: 10pt; font-weight: 700; letter-spacing: .28em; color: #fcd9a8; text-transform: uppercase; }
+  h1 { color: #fff; font-size: 33pt; line-height: 1.08; margin: 4mm 0 0; letter-spacing: -.025em; }
+  .alt { margin-top: 5mm; font-size: 13pt; color: #e1eadc; max-width: 150mm; line-height: 1.45; }
+  .serit { margin-top: 7mm; width: 28mm; height: 1.4mm; background: #d97706; border-radius: 1mm; }
+  .alt-bilgi { position: absolute; left: 22mm; right: 22mm; bottom: 17mm; display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 10mm; font-size: 10pt; color: #e1eadc; }
+  .alt-bilgi .e { font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: #9dba90; font-weight: 700; margin-bottom: 1mm; }
+  .alt-bilgi .d { color: #fff; font-weight: 600; }
+  .alt-bilgi .tam { grid-column: 1 / -1; }
+  .kunye { position: absolute; right: 8mm; bottom: 5mm; font-size: 6.5pt; color: rgba(225,234,220,.65); }
+</style>
+</head>
+<body>
+<div class="kapak">
+  <img class="foto" src="salkim.jpg" alt="">
+  <div class="perde"></div>
+  <div class="ust">
+    <img class="logo" src="../../app/static/img/logo.svg" alt="">
+    <div class="etiket">Siirt · Fıstık Alım Merkezi</div>
+    <h1>Siirt Fıstığı Alım ve<br>Üretici Ödeme Sistemi</h1>
+    <div class="alt">Kantardan ödemeye, depodan satışa: fıstık alım merkezinin bütün işini yürüten web tabanlı yönetim sistemi</div>
+    <div class="serit"></div>
+    <div class="alt" style="font-size:11pt;margin-top:6mm">BMH-405 Yazılım Mühendisliği · Dönem Projesi Raporu</div>
+  </div>
+  <div class="alt-bilgi">
+    <div class="tam"><div class="e">Hazırlayanlar</div><div class="d">Fatma Nisanur Harman (230304014) &amp; Vesile Karademir (230304034)</div></div>
+    <div><div class="e">Danışman</div><div class="d">Prof. Dr. Musa Ataş</div></div>
+    <div><div class="e">Kurum</div><div class="d">Siirt Üniversitesi</div></div>
+    <div><div class="e">Canlı sistem</div><div class="d">siirt-fistik.onrender.com</div></div>
+    <div><div class="e">Kaynak kod</div><div class="d">github.com/nisanurhrmn1/siirt-fistik-sistemi</div></div>
+    <div><div class="e">Tarih</div><div class="d">Aralık 2026</div></div>
+    <div><div class="e">Sürüm</div><div class="d">2.14.0</div></div>
+  </div>
+  <div class="kunye">Kapak fotoğrafı: Sarah Stierch · CC BY 4.0 (Wikimedia Commons)</div>
+</div>
+</body>
+</html>

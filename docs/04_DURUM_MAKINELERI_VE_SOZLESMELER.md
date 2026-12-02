@@ -110,7 +110,21 @@ Satırlar fişin durumu, sütunlar olaylar. Hücre: olaydan sonraki durum. **—
 | SQL ile satılan emanet miktarını azaltmak / netin üstüne çıkarmak | Veritabanı reddeder | `test_veritabani_emanetten_satilan_miktari_geri_alamaz` |
 | SQL ile satış fişine "satılan emanet" yazmak | Veritabanı reddeder (CHECK) | `test_veritabani_satis_fisine_emanet_satisi_yazamaz` |
 
-### 2.3 Hakediş (ödeme) durumu
+### 2.3 Tasarımda "?" olan hücreler ve akıbetleri
+
+Geçiş tablosu ilk çizildiğinde aşağıdaki hücrelerin cevabı belli değildi ("?"). Her biri müşteriye sorulacak bir soruya dönüştürüldü ([02 Belirsizlik kaydı](02_BELIRSIZLIK_KAYDI.md)); kapananlar tabloya karar olarak, açık kalanlar sistemin bugünkü davranışıyla birlikte işlendi. Tabloda artık açıklamasız "?" hücresi yoktur.
+
+| Hücre (durum × olay) | Soru | Soruldu mu? | Akıbet |
+|---|---|---|---|
+| `SETTLED` × Fiyat Güncelle | Gün içinde fiyat değişirse sabahki fişin hakedişi değişir mi? | ✅ B-03 | **KAPALI** — değişmez (fiyat kilidi) |
+| `DEPOSITED` × Emanet Boz (kısmi) | Emanetin bir kısmı bozdurulabilir mi, fiyat hangi gün? | ✅ B-04 | **KAPALI** — kısmi bozdurma; bozdurma günündeki fiyat |
+| `DEPOSITED` × Fiyat Güncelle | Emanetin fiyatı teslimat günü mü belirlenir? | ✅ B-04 | **KAPALI** — fiyat yok, bozdurma gününde belirlenir |
+| `GRADED` / `SETTLED` × Sevkiyat Yap | Sevkiyat fişin durumunu etkiler mi? | ✅ B-08 | **KAPALI** — etkilemez; stok lot üzerinden düşer (FIFO) |
+| `DEPOSITED` × Sevkiyat Yap | Merkez stoğu yetmezse emanet sevk edilebilir mi? | ✅ B-10 (soru yazıldı) | **AÇIK** — bugün: en son düşer, yasak değil |
+| `GROSS_WEIGHED` / `NET_WEIGHED` / `GRADED` × İptal Et | Hakedişi oluşmamış fiş iptal edilebilir mi? | ✅ B-12 (soru yazıldı) | **AÇIK** — durum makinesi ve veritabanı izin veriyor, uç nokta yok |
+| `SETTLED` × İptal Et | Hakedişi çıkmış fiş iptal mi, ters kayıt mı? | ✅ B-12 (soru yazıldı) | **AÇIK** — bugün: yasak (—), ters kayıt gerekir |
+
+### 2.4 Hakediş (ödeme) durumu
 
 ```mermaid
 stateDiagram-v2

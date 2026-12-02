@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Siirt Fıstığı Alım ve Üretici Ödeme Sistemi — Proje Raporu</title>
+<link rel="stylesheet" href="stil.css">
+<style>@page { size: A4; margin: 16mm 17mm 18mm; }</style>
+</head>
+<body>
+
+<section class="ilk">
+  <h2>İçindekiler</h2>
+  <ul class="icindekiler">
+    <li><span class="ad">1. Özet</span><span class="s">{{ozet}}</span></li>
+    <li><span class="ad">2. Projenin Amacı ve Kapsamı</span><span class="s">{{amac}}</span></li>
+    <li><span class="ad">3. Sistem Mimarisi</span><span class="s">{{mimari}}</span></li>
+    <li><span class="ad">4. Modüller ve Ekranlar</span><span class="s">{{moduller}}</span></li>
+    <li class="altli"><span class="alt">4.1 Giriş ekranı ve roller</span><span class="s">{{m-giris}}</span></li>
+    <li class="altli"><span class="alt">4.2 Ana panel ve kantar tartımı</span><span class="s">{{m-kantar}}</span></li>
+    <li class="altli"><span class="alt">4.3 Kantar fişi ve günlük teslimatlar</span><span class="s">{{m-fis}}</span></li>
+    <li class="altli"><span class="alt">4.4 Üretici ve finans</span><span class="s">{{m-uretici}}</span></li>
+    <li class="altli"><span class="alt">4.5 Fiyat, çatlak primi ve depo</span><span class="s">{{m-fiyat}}</span></li>
+    <li class="altli"><span class="alt">4.6 Emanet fıstık</span><span class="s">{{m-emanet}}</span></li>
+    <li class="altli"><span class="alt">4.7 Sevkiyat ve alıcılar</span><span class="s">{{m-sevkiyat}}</span></li>
+    <li class="altli"><span class="alt">4.8 Grafikli raporlar (sezon analizi)</span><span class="s">{{m-raporlar}}</span></li>
+    <li class="altli"><span class="alt">4.9 Üretici bakiye sorgulama (mobil)</span><span class="s">{{m-sorgu}}</span></li>
+    <li class="altli"><span class="alt">4.10 Kullanıcı yönetimi ve Telegram bildirimi</span><span class="s">{{m-kullanici}}</span></li>
+    <li><span class="ad">5. Yazılım Mühendisliği Çerçevesi (BMH-405)</span><span class="s">{{cerceve}}</span></li>
+    <li><span class="ad">6. Kullanılan Teknolojiler</span><span class="s">{{teknoloji}}</span></li>
+    <li><span class="ad">7. Güvenlik</span><span class="s">{{guvenlik}}</span></li>
+    <li><span class="ad">8. Testler</span><span class="s">{{testler}}</span></li>
+    <li><span class="ad">9. Yayınlama ve Altyapı</span><span class="s">{{yayin}}</span></li>
+    <li><span class="ad">10. Geliştirme Süreci</span><span class="s">{{surec}}</span></li>
+    <li><span class="ad">11. Sonuç ve Gelecek Çalışmalar</span><span class="s">{{sonuc}}</span></li>
+    <li><span class="ad">Ek: Görsel Kaynakları</span><span class="s">{{ek}}</span></li>
+  </ul>
+</section>
+
+<section class="bolum" id="ozet">
+  <h2><span class="no">1.</span>Özet</h2>
+  <p>Bu proje, Siirt'teki bir fıstık alım merkezinin günlük işini uçtan uca yürüten web tabanlı bir yönetim sistemidir. Üreticinin getirdiği fıstık kantarda tartılır, kalitesi analiz edilir, o günün fiyatıyla hakedişi hesaplanır; avanslar mahsup edilir, ödemeler yapılır, fıstık silolarda lot lot takip edilir ve alıcılara sevk edilir. Üretici isterse fıstığını satmadan <b>emanet</b> bırakabilir ve dilediği gün o günün fiyatıyla satışa çevirebilir.</p>
+  <p>Sistem önce Python (FastAPI) ile prototip olarak geliştirilmiş, ardından <b>Java 21 ve Spring Boot 3</b> ile yeniden yazılmıştır. Veriler <b>PostgreSQL</b> veritabanında tutulur; arayüz Alpine.js ve Tailwind CSS ile hazırlanmıştır. Uygulama Docker ile paketlenip <b>Render</b> bulut platformunda yayınlanmakta, veritabanı <b>Neon</b> üzerinde çalışmaktadır.</p>
+  <p>Çalışan kodun yanında, BMH-405 dersinin istediği mühendislik belgeleri de hazırlanmıştır: kapsam diyagramı, belirsizlik kaydı, kabul kriterleri, durum makineleri ve sözleşmeler, modülerlik ve C4 mimarisi, mimari karar kayıtları. Belgelerdeki her kritik karar, çalıştırılabilir bir testle korunur.</p>
+  <div class="rakamlar">
+    <div class="rakam"><div class="d">10</div><div class="e">Ana modül</div></div>
+    <div class="rakam"><div class="d">179</div><div class="e">Otomatik test</div></div>
+    <div class="rakam"><div class="d">6</div><div class="e">Mühendislik belgesi</div></div>
+    <div class="rakam"><div class="d">4</div><div class="e">Mimari karar kaydı</div></div>
+  </div>
+  <div class="kutu">
+    <p><b>Canlı sistem:</b> <a href="https://siirt-fistik.onrender.com">https://siirt-fistik.onrender.com</a> — giriş ekranındaki demo hesaplarıyla tek tıkla denenebilir. Demo verileri (8 üretici, 5 haftalık geçmiş sezon) her gece 03:00'te yenilenir.<br>
+    <b>Kaynak kod ve belgeler:</b> <a href="https://github.com/nisanurhrmn1/siirt-fistik-sistemi">https://github.com/nisanurhrmn1/siirt-fistik-sistemi</a> (<code>docs/</code> klasörü)</p>
+  </div>
+</section>
+
+<section id="amac" style="margin-top:14pt">
+  <h2><span class="no">2.</span>Projenin Amacı ve Kapsamı</h2>
+  <p>Fıstık alım merkezlerinde tartım, kalite, fiyat ve ödeme bilgileri çoğu zaman kâğıt fişlerde ve elle tutulan defterlerde izlenir. Bu durum hesap hatalarına, üreticiyle anlaşmazlıklara ve stok bilgisinin güncel olmamasına yol açar. Projenin amacı bu süreçleri tek bir sistemde, kurallarla güvence altına alarak dijitalleştirmektir.</p>
+  <h3>Kapsam</h3>
+  <ul>
+    <li><b>Alım:</b> kantar tartımı (brüt / dara / net), kalite analizi, kuru-kavlak ve yaş fıstık ayrımı, kalite sınıfları.</li>
+    <li><b>Fiyatlandırma:</b> günlük taban fiyat, çatlak primi ve boş tane iskontosu; fiyat tartım anında kilitlenir.</li>
+    <li><b>Finans:</b> hakediş, resmî kesintiler, avans ve FIFO avans mahsubu, parçalı ödeme, cari hesap ekstresi.</li>
+    <li><b>Emanet:</b> satılmadan bırakılan fıstık ve parça parça satışa çevirme.</li>
+    <li><b>Depo ve satış:</b> silo / lot bazlı stok, alıcıya sevkiyat, sevk irsaliyesi, alıcı tahsilatları.</li>
+    <li><b>Raporlar:</b> günlük özet, gün sonu (CSV), müstahsil dökümü (A4), grafikli sezon analizi.</li>
+    <li><b>İletişim:</b> üreticiye SMS, yöneticiye Telegram bildirimi, üreticinin şifresiz bakiye sorgulaması.</li>
+    <li><b>Güvenlik:</b> kullanıcı girişi, 6 rol, her kaydın işlemi yapan kişiyle imzalanması.</li>
+  </ul>
+  <div class="kutu">
+    <p><b>Temel ilke:</b> Para ve stok kuralları hem uygulamada hem de veritabanında (tetikleyiciler ve kısıtlar) uygulanır. Uygulama atlanıp veritabanına doğrudan yazılmaya çalışılsa bile hatalı kayıt oluşamaz: kesilmiş bir fişin fiyatı, cari hesap hareketi ya da fişin son durumu sonradan değiştirilemez.</p>
+  </div>
+</section>
+
+<section class="bolum" id="mimari">
+  <h2><span class="no">3.</span>Sistem Mimarisi</h2>
+  <p>Sistem bir <b>modüler monolit</b>tir: tek dağıtım birimi ve tek veritabanı, içeride sorumluluğa göre ayrılmış paketler (<code>api → servis → kural → alan</code>). Dış dünyayla konuşulan her noktada (SMS, Telegram, kantar indikatörü) bir arayüz ve onun bağdaştırıcıları vardır. Bu kararın gerekçesi ve ödünleşimleri <code>docs/06</code> ADR-001'de yazılıdır.</p>
+  <div class="sema">
+    <div class="dugum"><h4>Web paneli (PWA)</h4>Alpine.js · Tailwind<br>Service worker<br>Web Serial API</div>
+    <div class="ok">⇄</div>
+    <div class="dugum ana"><h4>API uygulaması</h4>Spring Boot 3, REST /api/v1<br>JWT + roller<br>İş kuralları · JPA</div>
+    <div class="ok">⇄</div>
+    <div class="dugum"><h4>PostgreSQL</h4>Neon (bulut)<br>Flyway V1–V11<br>Tetikleyiciler · kısıtlar</div>
+  </div>
+  <div class="alt-sema">
+    <div class="dugum"><h4>Kantar indikatörü</h4>RS-232 → USB<br>(Web Serial API)</div>
+    <div class="dugum"><h4>Netgsm</h4>Üreticiye SMS<br>bilgilendirmesi</div>
+    <div class="dugum"><h4>Telegram Bot API</h4>Hesap talebinde<br>yöneticiye bildirim</div>
+    <div class="dugum"><h4>GitHub → Render</h4>Docker imajı<br>otomatik yayın</div>
+  </div>
+  <h3>Katmanlar</h3>
+  <table class="sik">
+    <thead><tr><th style="width:24%">Katman</th><th>Görevi</th></tr></thead>
+    <tbody>
+      <tr><td>API (<code>api</code>)</td><td>HTTP isteklerini karşılar, girdileri doğrular, rol yetkisini denetler, JSON döndürür (Swagger UI ile belgeli).</td></tr>
+      <tr><td>Servisler (<code>servis</code>)</td><td>Kullanım senaryoları: tartım, finans, fiyat, sevkiyat, rapor. İşlem (transaction) sınırı burada.</td></tr>
+      <tr><td>Kurallar (<code>kural</code>)</td><td>Fiyat kilidi, hakediş, FIFO mahsup, emanet, silo; T.C. / IBAN algoritmaları, kuruş yuvarlama, Türkiye saati.</td></tr>
+      <tr><td>Alan (<code>alan</code>)</td><td>JPA varlıkları, durum <code>enum</code>'ları ve fiş geçiş tablosu (<code>TicketStatus</code>).</td></tr>
+      <tr><td>Veritabanı</td><td>11 göç (V1–V11); değiştirilemez cari defter, fiyat kilidi, eksi stok yasağı ve durum geçişleri için tetikleyiciler; raporlar için görünümler.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="bolum" id="moduller">
+  <h2><span class="no">4.</span>Modüller ve Ekranlar</h2>
+  <p>Bu bölümdeki ekran görüntüleri sistemin kendi demo verileriyle alınmıştır; kişi ve firma adları örnektir.</p>
+  <h3 id="m-giris">4.1 Giriş ekranı ve roller</h3>
+  <p>Kullanıcılar kullanıcı adı ve şifreyle giriş yapar. Hesabı olmayan çalışan <b>Hesap talep edin</b> bağlantısıyla talep gönderir; hesap yönetici onaylayana kadar açılmaz. Giriş ekranından üreticiler için şifresiz bakiye sorgulamasına da geçilir.</p>
+  <figure><img src="ekran/01-giris.jpg" alt=""><figcaption><b>Şekil 1.</b> Giriş ekranı: giriş formu, üretici sorgulama düğmesi ve demo hesapları</figcaption></figure>
+  <table class="sik">
+    <thead><tr><th style="width:26%">Rol</th><th>Yapabildikleri</th></tr></thead>
+    <tbody>
+      <tr><td>Yönetici</td><td>Tüm işlemler, kullanıcı ve hesap talebi yönetimi, Telegram testi</td></tr>
+      <tr><td>Kantar memuru</td><td>Tartım ve fiş kesme, emanet alma</td></tr>
+      <tr><td>Kalite sorumlusu</td><td>Kalite analizi</td></tr>
+      <tr><td>Muhasebe</td><td>Üretici, avans, ödeme, tahsilat, kesinti ayarları, raporlar</td></tr>
+      <tr><td>Depo sorumlusu</td><td>Stok ve sevkiyat</td></tr>
+      <tr><td>Fiyat yöneticisi</td><td>Günlük fiyat, çatlak primi ve iskonto ayarları, raporlar</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="bolum">
+  <h3 id="m-kantar" style="margin-top:0">4.2 Ana panel ve kantar tartımı</h3>
+  <p>Panelin üstünde günün özeti yer alır: alınan fıstık miktarı, brüt alım tutarı, kasadan çıkan ödeme ve ortalama randıman. Sekmeler kullanıcının rolüne göre gösterilir.</p>
+  <figure><img src="ekran/02-panel.jpg" alt=""><figcaption><b>Şekil 2.</b> Ana panel: karşılama şeridi, günlük özet kartları ve kantar tartım formu</figcaption></figure>
+  <p>Kantar formunda plaka, üretici, ürün türü, teslim şekli, ağırlıklar ve kalite değerleri girilir. Ağırlık kantar indikatöründen doğrudan okunabilir (<code>F2</code> / <code>F3</code>); okunan değer kilitlenir, elle düzeltilirse fişte "E" olarak görünür. Sağdaki <b>Tahmini Hakediş</b> kartı her değişiklikte kayıt yapmadan yeniden hesaplanır.</p>
+  <figure><img src="ekran/03-kantar.jpg" alt="" style="max-height:84mm;object-fit:cover;object-position:top"><figcaption><b>Şekil 3.</b> Kantar tartımı: ürün türü, teslim şekli, ağırlık ve kalite analizi</figcaption></figure>
+</section>
+
+<section class="bolum">
+  <h3 id="m-fis" style="margin-top:0">4.3 Kantar fişi ve günlük teslimatlar</h3>
+  <p>Kayıt anında fiyat kilitlenir ve fiş kesilir. Fiş 80 / 58 mm termal yazıcıya veya A5 kâğıda basılabilir. Emanet tesliminde fiş, emanet belgesi yerine geçer.</p>
+  <div class="yan-yana">
+    <figure class="dar" style="flex:0 0 62mm"><img src="ekran/10-fis.jpg" alt=""><figcaption><b>Şekil 4.</b> Emanet teslimine ait kantar fişi</figcaption></figure>
+    <div>
+      <h4 style="margin:0 0 4pt;color:var(--yesil)">Fiyatın hesaplanması</h4>
+      <p>Birim fiyat = sınıfın taban fiyatı + çatlak primi − boş tane iskontosu.</p>
+      <ul>
+        <li><b>Çatlak primi:</b> çatlak oranı baz değerin üzerindeyse puan başı prim, altındaysa iskonto (azami sınırla).</li>
+        <li><b>Boş tane iskontosu:</b> boş oranı eşiği aşarsa aşan her puan için kg başına iskonto.</li>
+        <li><b>Hakediş:</b> net kg × birim fiyat − resmî kesintiler − açık avans mahsubu (FIFO).</li>
+      </ul>
+      <p>Fişteki fiyat sonradan değiştirilemez; veritabanı tetikleyicisi bunu kod atlansa bile engeller.</p>
+    </div>
+  </div>
+  <figure><img src="ekran/04-teslimatlar.jpg" alt=""><figcaption><b>Şekil 5.</b> Günün teslimatları: fiş/lot, üretici, sınıf, net ağırlık, fiyat ve hakediş</figcaption></figure>
+</section>
+
+<section class="bolum">
+  <h3 id="m-uretici" style="margin-top:0">4.4 Üretici ve finans</h3>
+  <p>Üretici kaydında T.C. kimlik numarası ve IBAN algoritmayla doğrulanır. Bir üretici seçildiğinde cari bakiye, açık avans, ödenebilir tutar, emanet stoğu ve toplam teslimat görünür. Avans verildiğinde sonraki hakedişlerden otomatik, en eskiden başlayarak mahsup edilir.</p>
+  <figure><img src="ekran/05-uretici.jpg" alt=""><figcaption><b>Şekil 6.</b> Üretici detayı: özet kartları, teslimatlar ve hakedişler, cari hesap hareketleri</figcaption></figure>
+  <p><b>Resmî kesintiler</b> (stopaj, borsa tescil, SGK / Bağ-Kur) ve komisyon panelden açılıp kapatılır; yeni kurulumda hepsi kapalı gelir. <b>Cari Hesap Ekstresi Al</b> düğmesi A4 müstahsil dökümünü üretir. Tartımda, avansta ve emanet bozdurmada üreticiye SMS gider.</p>
+</section>
+
+<section class="bolum">
+  <h3 id="m-fiyat" style="margin-top:0">4.5 Fiyat, çatlak primi ve depo</h3>
+  <p>Fiyat yöneticisi her kalite sınıfı için günlük taban fiyatı yayınlar. Çatlak primi ve boş tane iskontosu ürün türüne göre ayarlanır. Silo kartlarında doluluk, stok, kapasite ve emanet miktarı görünür.</p>
+  <figure><img src="ekran/06-fiyat-depo.jpg" alt="" style="max-height:200mm;object-fit:cover;object-position:top"><figcaption><b>Şekil 7.</b> Günlük taban fiyatlar, çatlak primi ayarları, silo doluluk ve kalite sınıfına göre stok</figcaption></figure>
+</section>
+
+<section class="bolum">
+  <h3 id="m-emanet" style="margin-top:0">4.6 Emanet fıstık</h3>
+  <p>Üretici fıstığını o gün satmak istemezse tartım <b>Emanete bırak</b> seçeneğiyle yapılır: fıstık depoya girer, fiyat ve hakediş oluşmaz. Üretici daha sonra emanetinin tamamını ya da bir kısmını o günün fiyatıyla satışa çevirebilir.</p>
+  <ul>
+    <li>Her bozdurma için ana fişe bağlı yeni bir fiş (EB-…) kesilir; hakediş bu fişe bağlanır.</li>
+    <li>Satılan miktar emanet lotundan yeni bir satış lotuna aktarılır (aynı silo); kalan emanet asıl lotta kalır.</li>
+    <li>Prim teslimattaki numuneye, taban fiyat bozdurma gününe göre hesaplanır.</li>
+  </ul>
+  <h3 id="m-sevkiyat">4.7 Sevkiyat ve alıcılar</h3>
+  <p>Depo sorumlusu bir silodan alıcıya kamyonla çıkış yapar. Net miktar silodan ilk giren ilk çıkar sırasıyla düşülür (emanet lotlar en son), sevk irsaliyesi basılır. Vadeli satışlar alıcının cari hesabına yazılır, tahsilatlar ayrıca işlenir.</p>
+  <figure><img src="ekran/07-sevkiyat.jpg" alt="" style="max-height:100mm;object-fit:cover;object-position:top"><figcaption><b>Şekil 8.</b> Sevkiyat ekranı: alıcı, çıkış silosu, tartım ve çıkış özeti</figcaption></figure>
+  <figure><img src="ekran/08-alicilar.jpg" alt=""><figcaption><b>Şekil 9.</b> Alıcılar: toplam satış, tahsilat ve açık hesap</figcaption></figure>
+</section>
+
+<section class="bolum">
+  <h3 id="m-raporlar" style="margin-top:0">4.8 Grafikli raporlar (sezon analizi)</h3>
+  <p>Yönetici, muhasebe ve fiyat yöneticisi <b>Raporlar</b> sekmesinde seçilen tarih aralığı için günlük alımı, taban fiyat geçmişini, ortalama çatlak ve randıman eğilimini, kalite sınıfı ve ürün türü dağılımını, en çok teslim eden üreticileri ve hakediş ödeme durumunu görür. Grafikler dış kütüphane kullanmadan SVG olarak çizilir; renkler renk körlüğü denetiminden geçirilmiştir.</p>
+  <figure><img src="ekran/13-raporlar.jpg" alt="" style="max-height:205mm;object-fit:cover;object-position:top"><figcaption><b>Şekil 10.</b> Raporlar sekmesi: özet kartları, günlük alım, fiyat geçmişi, kalite eğilimi ve dağılımlar</figcaption></figure>
+</section>
+
+<section class="bolum">
+  <h3 id="m-sorgu" style="margin-top:0">4.9 Üretici bakiye sorgulama (mobil)</h3>
+  <p>Üretici giriş yapmadan, T.C. kimlik numarası ve kayıtlı telefonunun son 4 hanesiyle kendi hesabını telefonundan sorgular.</p>
+  <div class="yan-yana">
+    <figure class="dar" style="flex:0 0 50mm"><img src="ekran/12-mobil-sorgu.jpg" alt=""><figcaption><b>Şekil 11.</b> Telefonda üretici hesap özeti</figcaption></figure>
+    <div>
+      <ul>
+        <li>Yalnızca sorgulayan üreticinin verisi döner; T.C., telefon, IBAN ve soyadı yanıtta yoktur.</li>
+        <li>"Kayıt yok" ile "telefon eşleşmedi" aynı mesajı verir.</li>
+        <li>Hatalı denemeler sınırlanır: T.C. başına 5, IP başına 60 hatalı denemeden sonra 15 dakika beklenir.</li>
+        <li>Sonuç kartı 3 dakika sonra kendiliğinden kapanır.</li>
+      </ul>
+      <p>Bütün ekranlar telefon genişliğine uyar; service worker arayüz dosyalarını ve görselleri önbelleğe alır. Para ve stok verisi her zaman sunucudan gelir.</p>
+    </div>
+  </div>
+  <h3 id="m-kullanici">4.10 Kullanıcı yönetimi ve Telegram bildirimi</h3>
+  <p>Yönetici hesap taleplerini onaylar ya da reddeder, kullanıcı ekler, rol değiştirir, hesabı pasifleştirir. Hesap talebi geldiğinde yöneticinin Telegram hesabına, talep kaydedildikten sonra ve ayrı bir iş parçacığında bildirim düşer. <b>Telegram'ı test et</b> düğmesi bir sorun varsa nedenini Türkçe yazar; canlı sistemdeki geçersiz token sorunu bu düğmeyle bulunmuştur.</p>
+  <figure><img src="ekran/09-kullanicilar.jpg" alt="" style="max-height:72mm;object-fit:cover;object-position:top"><figcaption><b>Şekil 12.</b> Kullanıcılar sekmesi: hesap talepleri, Telegram bildirimi kartı ve kullanıcı listesi</figcaption></figure>
+</section>
+
+<section class="bolum" id="cerceve">
+  <h2><span class="no">5.</span>Yazılım Mühendisliği Çerçevesi (BMH-405)</h2>
+  <p>Sistem Lehman'ın sınıflandırmasıyla bir <b>E-türü</b> yazılımdır: dünyaya gömülüdür ve dünyayla birlikte değişir (fiyatlar her gün, kesinti oranları mevzuatla, baremler sezona göre). Bu yüzden değişen her şey koda değil veriye konmuş, hesap anındaki değerler dondurulmuştur. Naur'un "programlama teori kurmaktır" tezi doğrultusunda kararların gerekçesi kodun dışında, aşağıdaki altı belgede yazılıdır ve her kritik karar bir testle korunur.</p>
+  <table class="sik">
+    <thead><tr><th style="width:30%">Belge (docs/)</th><th style="width:12%">Hafta</th><th>İçerik</th></tr></thead>
+    <tbody>
+      <tr><td>01 Kapsam ve aktörler</td><td>5</td><td>Sistem sınırı (içeride / kapsam dışı), Mermaid kapsam diyagramı (9 dış varlık, 17 etiketli ok), Cockburn biçiminde UC-01 Kantar Tartımı ve Fiyat Kilitleme (10 alternatif akış)</td></tr>
+      <tr><td>02 Belirsizlik kaydı</td><td>4</td><td>Altı belirsizlik türünü kapsayan 12 kayıt; 9'u KAPALI (karar sistemde ve testte), 3'ü AÇIK (emanetin sevki, çevrimdışı tartım, fiş iptali)</td></tr>
+      <tr><td>03 Kabul kriterleri ve kalite</td><td>5</td><td>Sınır değerli 4 Given-When-Then kriteri; KS-1 tepki süresi (önizleme p95 144 ms) ve KS-2 yarış durumu kalite senaryoları</td></tr>
+      <tr><td>04 Durum makineleri ve sözleşmeler</td><td>6</td><td>Fiş, hakediş ve lot durum makineleri; geçiş tablosu ve "?" hücrelerinin akıbeti; Minsky ilkesi; üç işlemin ön / son koşulları, değişmezleri, dokunulmayanları; 4 temel değişmez</td></tr>
+      <tr><td>05 Modülerlik ve mimari (C4)</td><td>7–9</td><td>Modüler monolit, ISO/IEC 25010 nitelikleri, C4 kapsayıcı diyagramı, Parnas tablosu (her modülün gizlediği karar tek cümle), derin modül, Hyrum Yasası koruması, ortak dil</td></tr>
+      <tr><td>06 Mimari karar kayıtları</td><td>9</td><td>ADR-001 modüler monolit, ADR-002 çevrimdışı tartımın ertelenmesi, ADR-003 <code>PESSIMISTIC_WRITE</code>, ADR-004 durum geçişlerinin veritabanında da zorunlu kılınması</td></tr>
+    </tbody>
+  </table>
+  <h3>Hafta 9 ara teslim kontrol listesi (Slayt 26)</h3>
+  <table class="sik">
+    <thead><tr><th style="width:4%">#</th><th style="width:30%">Madde</th><th>Karşılığı</th><th style="width:8%">Durum</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Kapsam diyagramı ve belirsizlik kaydı</td><td>Her dış varlık ve ok etiketli; açık belirsizlikler "AÇIK" olarak işaretli ve bugünkü davranışları yazılı.</td><td class="tamam">✓</td></tr>
+      <tr><td>2</td><td>Kabul kriterleri</td><td>Given-When-Then, somut tutarlar, 7 sınır örneği, sonuçlar HTTP yanıtından gözlenebilir.</td><td class="tamam">✓</td></tr>
+      <tr><td>3</td><td>Durum makineleri ve sözleşmeler</td><td>Tasarımda "?" olan 7 hücrenin her biri soruya dönüştürüldü (4 KAPALI, 3 AÇIK); değişmezler yazılı.</td><td class="tamam">✓</td></tr>
+      <tr><td>4</td><td>Modül listesi ve C4 çizimleri</td><td>7 modül, gizlediği karar tek cümle; C4 Seviye 1 ve 2.</td><td class="tamam">✓</td></tr>
+      <tr><td>5</td><td>Karar kayıtları</td><td>4 ADR; seçenekler, gerekçe ve olumsuz sonuçlar.</td><td class="tamam">✓</td></tr>
+      <tr><td>6</td><td>Kara kutu doğrulama paketi</td><td>Kabul kriterlerinden (15) ve geçiş tablosundan (18) türetilen, sistemi yalnızca REST API üzerinden deneyen testler.</td><td class="tamam">✓</td></tr>
+    </tbody>
+  </table>
+  <div class="kutu">
+    <p><b>Belgelerin kodla bağı:</b> Fişin geçiş tablosu yalnızca belgede değil, Java'da (<code>TicketStatus.gecebilir</code>) ve veritabanında (V11 tetikleyicisi) de vardır; uygulamayı atlayan bir SQL bile <code>SETTLED</code> bir fişi geri alamaz. ADR-003 yazılırken kilit sırası izlenmiş ve tartım ile emanet bozdurma arasında gerçek bir <b>kilitlenme (deadlock)</b> bulunmuştur; düzeltme öncesinde regresyon testi HTTP 500 vermiş, düzeltmeden sonra geçmiştir.</p>
+  </div>
+</section>
+
+<section class="bolum" id="teknoloji">
+  <h2><span class="no">6.</span>Kullanılan Teknolojiler</h2>
+  <table class="sik">
+    <thead><tr><th style="width:24%">Alan</th><th style="width:30%">Teknoloji</th><th>Kullanım amacı</th></tr></thead>
+    <tbody>
+      <tr><td>Programlama dili</td><td>Java 21</td><td>Sunucu tarafının tamamı (69 sınıf, yaklaşık 7.900 satır)</td></tr>
+      <tr><td>Uygulama çatısı</td><td>Spring Boot 3.3</td><td>REST API, bağımlılık yönetimi, zamanlanmış görevler, asenkron işler</td></tr>
+      <tr><td>Veri erişimi</td><td>Spring Data JPA / Hibernate 6</td><td>Varlık sınıfları ile tablolar arasında eşleme</td></tr>
+      <tr><td>Veritabanı</td><td>PostgreSQL (Neon)</td><td>Kalıcı veri; tetikleyici, kısıt ve görünümlerle iş kuralları</td></tr>
+      <tr><td>Şema yönetimi</td><td>Flyway</td><td>Sürümlü veritabanı göçleri (V1–V11)</td></tr>
+      <tr><td>Güvenlik</td><td>Spring Security, JWT, BCrypt</td><td>Giriş, rol bazlı yetki, şifrelerin geri döndürülemez saklanması</td></tr>
+      <tr><td>Arayüz</td><td>HTML, Alpine.js 3, Tailwind CSS 3</td><td>Derleme adımı gerektirmeyen reaktif arayüz; tüm kütüphaneler yerel</td></tr>
+      <tr><td>Grafikler</td><td>SVG (el yazımı)</td><td>Raporlar sekmesi; dış kütüphane yok, internetsiz çalışır</td></tr>
+      <tr><td>Çevrimdışı</td><td>Service Worker (Cache Storage)</td><td>Arayüz kabuğunun ve görsellerin önbelleğe alınması</td></tr>
+      <tr><td>Donanım</td><td>Web Serial API</td><td>Kantar indikatöründen ağırlığın doğrudan okunması</td></tr>
+      <tr><td>API dokümanı</td><td>springdoc (Swagger UI), ReDoc</td><td>Uç noktaların etkileşimli belgelenmesi (<code>/docs</code>)</td></tr>
+      <tr><td>Bildirim</td><td>Netgsm HTTP API, Telegram Bot API</td><td>Üreticiye SMS, yöneticiye hesap talebi bildirimi</td></tr>
+      <tr><td>Belgeler</td><td>Markdown, Mermaid</td><td>Kapsam, durum, C4 diyagramları (GitHub'da çizilir)</td></tr>
+      <tr><td>Test</td><td>JUnit 5, pytest, httpx</td><td>Birim testleri ve uçtan uca sözleşme testleri</td></tr>
+      <tr><td>Paketleme ve yayın</td><td>Docker, Render, Maven</td><td>İmaj oluşturma ve otomatik bulut yayını</td></tr>
+      <tr><td>İlk prototip</td><td>Python, FastAPI, SQLAlchemy</td><td>Hızlı prototip; aynı testlerle Java sürümüyle karşılaştırıldı</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="guvenlik" style="margin-top:12pt">
+  <h2><span class="no">7.</span>Güvenlik</h2>
+  <ul>
+    <li><b>Kimlik doğrulama ve yetki:</b> JWT; rol her istekte veritabanından okunur; her uç nokta rol kuralıyla korunur.</li>
+    <li><b>Şifreler:</b> BCrypt; hatalı girişte kullanıcı adlarının varlığı sızdırılmaz.</li>
+    <li><b>Gizli bilgiler:</b> veritabanı adresi, JWT anahtarı, yönetici şifresi ve Telegram token'ı yalnızca ortam değişkenlerinde; hiçbiri GitHub'da yok. Token loglarda <code>***</code> olarak gizlenir.</li>
+    <li><b>İz kaydı ve değiştirilemezlik:</b> her kayıt işlemi yapan kullanıcıyla imzalanır; cari hareketler, tahsilatlar, kilitli fiyatlar ve fişin son durumu tetikleyicilerle değiştirilemez.</li>
+    <li><b>Halka açık uçlar:</b> hesap talebi ve üretici sorgusu sınırlandırılmıştır; kullanıcı metni Telegram mesajında HTML olarak yorumlanmaz.</li>
+  </ul>
+</section>
+
+<section class="bolum" id="testler">
+  <h2><span class="no">8.</span>Testler</h2>
+  <p>Her değişiklikten sonra dört test grubu çalıştırılmıştır. Sözleşme testleri sistemi yalnızca REST API üzerinden dener (kara kutu); aynı paket Python prototipine de uygulanabilir.</p>
+  <table class="sik">
+    <thead><tr><th style="width:30%">Test grubu</th><th class="sag" style="width:10%">Sayı</th><th>Denetlediği</th></tr></thead>
+    <tbody>
+      <tr><td>JUnit (Java birim)</td><td class="sag">41</td><td>T.C./IBAN, kuruş yuvarlama, kesinti yöntemleri, gün sınırı, sabit saat; SMS ve Telegram; fiş geçiş tablosunun belgeyle aynı olması</td></tr>
+      <tr><td>Sözleşme (uçtan uca)</td><td class="sag">138</td><td>API'nin tamamı; roller, emanet, sevkiyat, sorgu, Telegram, analiz; <b>15 kabul</b> testi (KK-1…4, KS-1, KS-2 ve kilitlenme testi) ve <b>18 durum makinesi</b> testi (yasak geçişler, API ve SQL ile)</td></tr>
+      <tr><td>PostgreSQL</td><td class="sag">28</td><td>Uygulama atlanıp SQL ile veri bozulmaya çalışıldığında veritabanının reddetmesi</td></tr>
+      <tr><td>Python prototip</td><td class="sag">20</td><td>Prototip API'si, panel dosyaları, çevrimdışı çalışma</td></tr>
+    </tbody>
+  </table>
+  <p>Son çalıştırmada: JUnit 41/41; sözleşme testlerinin 134'ü geçti, 4'ü yalnızca sahte Telegram sunucusuyla çalıştığı için atlandı; PostgreSQL 28/28; Python 20/20.</p>
+  <div class="kutu">
+    <p><b>Testlerin yakaladığı gerçek hatalar:</b> Telegram adresinde token'daki ":" işaretinin %3A'ya dönüşmesi ve isteğin boyut bilgisi olmadan gönderilmesi (sahte Telegram sunucusu); tartım ile emanet bozdurma arasındaki kilitlenme (eşzamanlılık testi: düzeltmeden önce HTTP 500).</p>
+  </div>
+  <div class="kutu uyari">
+    <p><b>Kalite senaryosu KS-1 (tepki süresi &lt; 500 ms):</b> yerelde önizleme p95 144 ms, kayıt en kötü 405 ms. Canlı sunucuda Türkiye'den önizleme 423 ms ölçüldü; bunun 308 ms'si yalnızca ABD'deki sunucuya ağ gidiş-dönüşüdür (sunucu payı ≈ 115 ms).</p>
+  </div>
+</section>
+
+<section id="yayin" style="margin-top:12pt">
+  <h2><span class="no">9.</span>Yayınlama ve Altyapı</h2>
+  <ul>
+    <li><b>GitHub:</b> kaynak kod ve belgeler <code>master</code> dalında; her yükleme Render'ı tetikler.</li>
+    <li><b>Docker:</b> iki aşamalı imaj (Maven derleme + yalnızca JRE); 512 MB belleğe uygun JVM ayarları.</li>
+    <li><b>Render ve Neon:</b> uygulama ve veritabanı aynı bölgede (ABD Ohio); ücretsiz planda kullanılmayan sunucu uyur.</li>
+    <li><b>Demo:</b> her gece 03:00'te veriler sıfırlanır; 8 üretici ve 5 haftalık geçmiş sezon gerçek servislerden "o günün saatiyle" üretilir.</li>
+  </ul>
+</section>
+
+<section class="bolum" id="surec">
+  <h2><span class="no">10.</span>Geliştirme Süreci</h2>
+  <p>Proje 22 Ekim – 2 Aralık 2026 tarihleri arasında 36 sürümde (commit) geliştirilmiştir.</p>
+  <div class="zaman">
+    <div class="gun"><div class="tarih">22 Ekim — Prototip</div><ul><li>Veri modeli, kurallar, FastAPI ve ilk panel; SRS ve UML</li></ul></div>
+    <div class="gun"><div class="tarih">23 Ekim — Java'ya geçiş ve yayın</div><ul><li>Java 21 / Spring Boot 3; giriş ve roller; Docker, Render; kantar indikatörü, termal fiş</li></ul></div>
+    <div class="gun"><div class="tarih">24–25 Ekim — Saha ve finans</div><ul><li>Cari döküm, gün sonu raporu, sevkiyat, SMS, emanet ve parçalı bozdurma, çatlak primi, alıcı tahsilatı, üretici sorgusu, fotoğraflar ve kurumsal tema</li></ul></div>
+    <div class="gun"><div class="tarih">26 Ekim — Bildirimler</div><ul><li>Telegram bildirimi ve test düğmesi; canlıdaki token sorununun bulunması</li></ul></div>
+    <div class="gun"><div class="tarih">28 Ekim — Grafikli raporlar</div><ul><li>Raporlar sekmesi, analiz API'si, 5 haftalık demo sezonu</li></ul></div>
+    <div class="gun"><div class="tarih">29 Ekim — BMH-405 belgeleri (Hafta 4–5)</div><ul><li>Kapsam ve aktörler, belirsizlik kaydı, kabul kriterleri ve kalite senaryoları; teorik çerçeve</li></ul></div>
+    <div class="gun"><div class="tarih">2 Aralık — BMH-405 belgeleri (Hafta 6–9)</div><ul><li>Durum makineleri ve sözleşmeler (V11 tetikleyicisi); modülerlik ve C4; mimari karar kayıtları; kilitlenme düzeltmesi; Hafta 9 ara teslim kontrol listesi</li></ul></div>
+  </div>
+</section>
+
+<section class="bolum" id="sonuc">
+  <h2><span class="no">11.</span>Sonuç ve Gelecek Çalışmalar</h2>
+  <p>Proje kapsamında bir fıstık alım merkezinin bütün süreçlerini kapsayan; rol bazlı güvenliğe, otomatik testlere ve bulutta canlı yayına sahip bir sistem geliştirilmiş, mühendislik kararları belgelenip testlerle bağlanmıştır.</p>
+  <h3>Açık sorular ve geliştirilebilecek yönler</h3>
+  <ul>
+    <li><span class="acik-etiket">AÇIK</span> Emanet fıstığın sevkiyatının yasaklanması (B-10)</li>
+    <li><span class="acik-etiket">AÇIK</span> Çevrimdışı tartım kuyruğu ve mutabakat (B-11, ADR-002)</li>
+    <li><span class="acik-etiket">AÇIK</span> Fiş iptali ve ters kayıt (B-12, FG-KNT-09)</li>
+    <li>İş kuralları sınıfının fiyat / hakediş / silo modüllerine bölünmesi; kullanıcı hesap durumunun tek alana çevrilmesi</li>
+    <li>QR kodlu fiş, Telegram'dan onay / ret, GitHub Actions ile otomatik test</li>
+  </ul>
+</section>
+
+<section id="ek" style="margin-top:12pt">
+  <h2>Ek: Görsel Kaynakları</h2>
+  <p>Ekran görüntüleri sistemin kendi demo verileriyle alınmıştır. Fotoğraflar Wikimedia Commons'tan alınmıştır:</p>
+  <table class="sik">
+    <thead><tr><th style="width:36%">Görsel</th><th style="width:26%">Yazar</th><th>Lisans</th></tr></thead>
+    <tbody>
+      <tr><td>Dalında fıstık salkımı (kapak, giriş ekranı, yaş fıstık minyatürü)</td><td>Sarah Stierch</td><td>CC BY 4.0</td></tr>
+      <tr><td>Kavlak / çatlak fıstık (panel şeridi)</td><td>THOR</td><td>CC BY 2.0</td></tr>
+      <tr><td>Tek tek kavlak fıstıklar (kuru-kavlak minyatürü)</td><td>Scott Bauer, USDA</td><td>Kamu malı</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:8.5pt;color:var(--soluk)">Bu rapor <code>docs/rapor/</code> klasöründeki kaynaklardan üretilmiştir (bkz. <code>docs/rapor/README.md</code>).</p>
+</section>
+
+</body>
+</html>
