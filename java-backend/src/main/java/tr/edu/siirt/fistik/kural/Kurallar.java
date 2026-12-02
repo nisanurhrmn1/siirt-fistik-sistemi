@@ -54,6 +54,16 @@ public class Kurallar {
         return "%s-%d-%06d".formatted(tur, yil, sayac.getLastValue());
     }
 
+    /**
+     * Fişin durumunu durum makinesine göre değiştirir ({@link TicketStatus#gecebilir}). Tabloda olmayan geçiş — ör. SETTLED
+     * fişi yeniden GRADED yapmak — iş kuralı hatasıdır; aynı kural veritabanı tetikleyicisinde de vardır.
+     */
+    static void durumDegistir(WeighTicket t, TicketStatus hedef) {
+        if (t.getStatus() != null && !t.getStatus().gecebilir(hedef))
+            throw new IsKuraliHatasi("Geçersiz durum geçişi (fiş %s): %s → %s.".formatted(t.getTicketNo(), t.getStatus(), hedef));
+        t.setStatus(hedef);
+    }
+
     public Producer ureticiKilitle(Long ureticiId) {
         Producer p = em.find(Producer.class, ureticiId, LockModeType.PESSIMISTIC_WRITE);
         if (p == null) throw new IsKuraliHatasi("Üretici bulunamadı.");
@@ -155,7 +165,7 @@ public class Kurallar {
             throw new IsKuraliHatasi("Dara 0 ile brüt ağırlık arasında olmalı.");
         t.setTareKg(daraKg);
         t.setTareWeighedAt(an);
-        t.setStatus(TicketStatus.NET_WEIGHED);
+        durumDegistir(t, TicketStatus.NET_WEIGHED);
         em.flush();
     }
 
@@ -380,7 +390,7 @@ public class Kurallar {
         em.persist(q);
 
         t.setSaleMode(emanet ? SaleMode.DEPOSIT : SaleMode.SALE);
-        t.setStatus(emanet ? TicketStatus.DEPOSITED : TicketStatus.GRADED);
+        durumDegistir(t, emanet ? TicketStatus.DEPOSITED : TicketStatus.GRADED);
 
         Lot lot = new Lot();
         lot.setLotNo(sonrakiBelgeNo("LOT", t.getGrossWeighedAt()));
@@ -576,7 +586,7 @@ public class Kurallar {
                 em.persist(k);
             }
         }
-        t.setStatus(TicketStatus.SETTLED);
+        durumDegistir(t, TicketStatus.SETTLED);
         em.flush();
         return s;
     }

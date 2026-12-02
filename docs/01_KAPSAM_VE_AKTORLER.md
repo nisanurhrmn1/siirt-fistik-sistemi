@@ -26,7 +26,7 @@ Bu belge, sistemin **neyi yaptığını ve neyi yapmadığını** tek bakışta 
 | **Kullanıcı ve yetki** | Giriş (JWT), 6 rol, hesap talebi ve onayı, her kaydın işlemi yapan kişiyle imzalanması | `GuvenlikAyarlari`, `Kullanicilar` |
 | **Üretici sorgu ekranı** | Üreticinin şifresiz, T.C. + telefonun son 4 hanesiyle kendi bakiye ve emanet özetini görmesi | `Sorgu` |
 | **Bildirim adaptörleri** | SMS ve Telegram mesajını oluşturma ve dış servise gönderme (hata işlemi bozmaz) | `SmsServisi`, `TelegramBildirimServisi` |
-| **Veri deposu** | PostgreSQL şeması, tetikleyiciler ve görünümler (Flyway V1–V10) | `db/migration` |
+| **Veri deposu** | PostgreSQL şeması, tetikleyiciler ve görünümler (Flyway V1–V11) | `db/migration` |
 
 ### 1.2 Sınırın dışında kalanlar (kapsam dışı)
 
