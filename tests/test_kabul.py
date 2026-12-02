@@ -173,3 +173,16 @@ def test_ks1_tartim_onizleme_ve_kayit_tepki_suresi(client, uretici, request):
     esik = request.config.getoption("--sure-esigi", default=None)
     if esik:
         assert p95 < float(esik) and max(kayitlar) < float(esik)
+
+
+def test_ks2_ayni_ureticiye_esanli_tartim_ve_emanet_bozdurma_kilitlenmez(client, uretici):
+    """ADR-003: kilit sırası üretici → belge sayaçları → silo. Ters sıra (tartım: lot sayacı → üretici,
+    bozdurma: üretici → lot sayacı) aynı üreticide kilitlenmeye (deadlock) yol açardı."""
+    fiyat_gir(client, A=300)
+    for _ in range(5):
+        e = client.post(f"{API}/tartimlar", json={"uretici_id": uretici["id"], "plaka": "56 ABC 123", "brut_kg": 4400,
+                                                   "dara_kg": 3200, "kalite": KALITE, "emanet": True}).json()
+        tartim_govde = {"uretici_id": uretici["id"], "plaka": "56 ABC 123", "brut_kg": 4800, "dara_kg": 3800, "kalite": KALITE}
+        kodlar = [r.status_code for r in ayni_anda(client, [(f"{API}/tartimlar", tartim_govde),
+                                                           (f"{API}/tartimlar/{e['id']}/satisa-cevir", {"miktar_kg": 400})])]
+        assert kodlar == [201, 200], kodlar

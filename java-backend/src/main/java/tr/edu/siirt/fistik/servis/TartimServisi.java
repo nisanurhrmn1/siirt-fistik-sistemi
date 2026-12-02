@@ -81,7 +81,9 @@ public class TartimServisi {
 
     @Transactional
     public TartimYaniti kaydet(TartimGirisi g, Long kullaniciId) {
-        Producer u = em.find(Producer.class, g.ureticiId());
+        // Üretici en başta kilitlenir: tüm akışlarda kilit sırası "üretici → belge sayaçları → silo" olsun
+        // (emanet bozdurma da üreticiyi sayaçlardan önce kilitler; ters sıra kilitlenmeye yol açardı — ADR-003).
+        Producer u = em.find(Producer.class, g.ureticiId(), jakarta.persistence.LockModeType.PESSIMISTIC_WRITE);
         if (u == null) throw new BulunamadiHatasi("Üretici bulunamadı (id=%d).".formatted(g.ureticiId()));
         if (!u.isActive()) throw new IsKuraliHatasi("Pasif üreticiden alım yapılamaz.");
         Silo silo = null;

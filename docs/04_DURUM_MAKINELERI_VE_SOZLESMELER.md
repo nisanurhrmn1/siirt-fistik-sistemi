@@ -34,7 +34,7 @@ Lotun ayrı bir durum alanı **yoktur**; lot durumu stok hareketlerinden **türe
 
 ```mermaid
 stateDiagram-v2
-    direction LR
+    direction TB
     [*] --> GROSS_WEIGHED: brüt tartım
     GROSS_WEIGHED --> NET_WEIGHED: dara tartımı
     NET_WEIGHED --> GRADED: kalite analizi, hemen satış (fiyat kilitlenir)
@@ -48,7 +48,7 @@ stateDiagram-v2
     DEPOSITED --> [*]
 
     state DEPOSITED {
-        direction LR
+        direction TB
         state "Bozulmamış" as Bozulmamis
         state "Kısmen bozulmuş" as KismenBozulmus
         state "Tamamen bozulmuş" as TamamenBozulmus

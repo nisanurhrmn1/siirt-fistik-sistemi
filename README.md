@@ -25,10 +25,23 @@ Bu proje yalnızca çalışan bir kod değildir; arkasında açıkça yazılmı�
 | 🔍 [02 · Belirsizlik kaydı](docs/02_BELIRSIZLIK_KAYDI.md) | Hafta 4 | Altı belirsizlik türünün (kapsam, eksiklik, sözcüksel, muğlaklık, yapısal, gönderim) her biri için fıstık senaryosu, müşteriye sorulacak soru ve sistemdeki karar |
 | ✅ [03 · Kabul kriterleri ve kalite](docs/03_KABUL_KRITERLERI_VE_KALITE.md) | Hafta 5 | Sınır değerli 4 Given-When-Then kabul kriteri ve 2 ölçülebilir kalite senaryosu; her biri `tests/test_kabul.py` içinde çalışan bir teste bağlı |
 | 🔁 [04 · Durum makineleri ve sözleşmeler](docs/04_DURUM_MAKINELERI_VE_SOZLESMELER.md) | Hafta 6 | Fiş, hakediş ve lot durum makineleri (Mermaid), geçiş tablosu, geçersiz durumları yazılamaz kılan kısıtlar (Minsky), üç işlemin ön / son koşulları, değişmezleri ve dokunulmayanları (Meyer), dört temel değişmez ve kilitleme |
+| 🧱 [05 · Modülerlik ve mimari (C4)](docs/05_MODULERLIK_VE_MIMARI_C4.md) | Hafta 7–9 | Mimari stil (modüler monolit, dış sınırlarda port & bağdaştırıcı), ISO/IEC 25010 nitelikleri ve ödünleşimler, C4 kapsayıcı diyagramı, Parnas bilgi gizleme tablosu ve tasarım kalıpları, derin modül analizi (Ousterhout), Hyrum Yasası koruması, ortak dil |
+| 🧭 [06 · Mimari karar kayıtları (ADR)](docs/06_MIMARI_KARAR_KAYITLARI_ADR.md) | Hafta 9 | 4 ADR: modüler monolit, çevrimdışı tartım kuyruğunun ertelenmesi, `PESSIMISTIC_WRITE`, veritabanı tetikleyicisiyle durum geçişleri |
+
+**Hafta 9 ara teslim kapsamı**
+
+| Konu | Belge | Kanıt (çalıştırılabilir) |
+|---|---|---|
+| Kapsam, sistem sınırı, aktörler, kullanım senaryosu | [01](docs/01_KAPSAM_VE_AKTORLER.md) | — |
+| Belirsizlik kaydı | [02](docs/02_BELIRSIZLIK_KAYDI.md) | Her karar bir teste bağlı |
+| Kabul kriterleri (Given-When-Then) ve kalite senaryoları | [03](docs/03_KABUL_KRITERLERI_VE_KALITE.md) | `tests/test_kabul.py` |
+| Durum makineleri, geçiş tablosu, sözleşmeler, değişmezler | [04](docs/04_DURUM_MAKINELERI_VE_SOZLESMELER.md) | `DurumMakinesiTest`, `tests/test_durum_makinesi.py`, V11 |
+| Modülerlik, mimari stil, C4, kalite nitelikleri, tasarım kalıpları | [05](docs/05_MODULERLIK_VE_MIMARI_C4.md) | Hyrum tablosundaki testler |
+| Mimari karar kayıtları | [06](docs/06_MIMARI_KARAR_KAYITLARI_ADR.md) | ADR-003 kilitlenme testi |
 
 **Lehman: E-türü yazılım.** Sistem dünyaya gömülüdür ve dünyayla birlikte değişmek zorundadır: fiyatlar her gün, kesinti oranları mevzuatla, kalite baremleri merkezin yönergesiyle değişir. Bu yüzden değişken olan her şey koda değil **veriye** konuldu (günlük fiyat, çatlak primi / boş iskonto kuralı, kesinti türleri ve oranları, kalite sınıfı eşikleri, silolar) ve panelden yönetilir. Değişikliğin geçmişi bozmaması için de her hesap anındaki değer **dondurulur**: fiyat tartımda, kesinti oranı hakedişte kopyalanır; eski kayıt yeni kuralla yeniden hesaplanmaz.
 
-**Naur: "Programlama teori kurmaktır".** Bir programın asıl değeri, onu yazanların kafasındaki *neden böyle?* bilgisidir; bu bilgi kaybolursa kod çalışsa bile "anlama borcu" birikir. Projede bu teori kodun dışına üç yolla taşındı: (1) her belirsizliğin kararı ve gerekçesi [belirsizlik kaydında](docs/02_BELIRSIZLIK_KAYDI.md) ve [SRS](docs/GEREKSINIMLER.md) gereksinimlerinde; (2) bu kararlar **137 uçtan uca sözleşme testi** ve **41 birim testiyle** çalıştırılabilir hâle getirildi (karar değişirse test kırılır); (3) en kritik kurallar (fiyat kilidi, değiştirilemez cari defter, eksi stok yasağı) ayrıca veritabanı tetikleyicileriyle korunur, yani teori uygulamayı atlayan bir SQL'e karşı bile geçerlidir.
+**Naur: "Programlama teori kurmaktır".** Bir programın asıl değeri, onu yazanların kafasındaki *neden böyle?* bilgisidir; bu bilgi kaybolursa kod çalışsa bile "anlama borcu" birikir. Projede bu teori kodun dışına üç yolla taşındı: (1) her belirsizliğin kararı ve gerekçesi [belirsizlik kaydında](docs/02_BELIRSIZLIK_KAYDI.md) ve [SRS](docs/GEREKSINIMLER.md) gereksinimlerinde; (2) bu kararlar **138 uçtan uca sözleşme testi** ve **41 birim testiyle** çalıştırılabilir hâle getirildi (karar değişirse test kırılır); (3) en kritik kurallar (fiyat kilidi, değiştirilemez cari defter, eksi stok yasağı) ayrıca veritabanı tetikleyicileriyle korunur, yani teori uygulamayı atlayan bir SQL'e karşı bile geçerlidir.
 
 **Brooks: dört özsel zorluk** (*No Silver Bullet*) ve sistemdeki karşılıkları:
 
@@ -47,6 +60,8 @@ Bu proje yalnızca çalışan bir kod değildir; arkasında açıkça yazılmı�
 | 🔍 [02 · Belirsizlik kaydı](docs/02_BELIRSIZLIK_KAYDI.md) | 9 belirsizlik: tür, olası yorumlar, müşteriye soru, karar, kaynak |
 | ✅ [03 · Kabul kriterleri ve kalite](docs/03_KABUL_KRITERLERI_VE_KALITE.md) | Given-When-Then kabul kriterleri, performans ve yarış durumu kalite senaryoları |
 | 🔁 [04 · Durum makineleri ve sözleşmeler](docs/04_DURUM_MAKINELERI_VE_SOZLESMELER.md) | Durum diyagramları, geçiş tablosu, Design by Contract, değişmezler |
+| 🧱 [05 · Modülerlik ve mimari (C4)](docs/05_MODULERLIK_VE_MIMARI_C4.md) | Mimari stil, C4 kapsayıcı diyagramı, modüller ve bilgi gizleme, derin modül, Hyrum Yasası |
+| 🧭 [06 · Mimari karar kayıtları (ADR)](docs/06_MIMARI_KARAR_KAYITLARI_ADR.md) | ADR-001…004: bağlam, seçenekler, karar, gerekçe, ödünleşimler |
 | 📋 [Gereksinimler (SRS)](docs/GEREKSINIMLER.md) | Fonksiyonel ve fonksiyonel olmayan gereksinimler, iş kuralları, kullanım durumları, izlenebilirlik matrisi |
 | 📐 [UML diyagramları](docs/UML.md) | Kullanım durumu, sınıf, sıralama, etkinlik, durum ve bileşen/dağıtım diyagramları |
 | 🗄️ [Veritabanı (ER)](docs/ER.md) | ER diyagramı, tablolar ve iş kuralı → şema eşlemesi |
@@ -576,7 +591,7 @@ cd java-backend
 ```bash
 # Java sunucusunu test veritabanına bağlı başlatın (ayrı bir terminalde):
 #   $env:DATABASE_URL = "<.env içindeki TEST_DATABASE_URL>"; java -jar java-backend\target\siirt-fistik.jar --server.port=8020
-.\.venv\Scripts\python.exe -m pytest -q --java http://127.0.0.1:8020   # Java (137 test: 28 + 10 güvenlik + 9 kullanıcı + 8 saha + 4 rapor + 8 sevkiyat + 4 SMS + 11 emanet/prim + 7 tahsilat/kesinti + 5 sorgu + 7 Telegram + 4 analiz + 14 kabul + 18 durum makinesi)
+.\.venv\Scripts\python.exe -m pytest -q --java http://127.0.0.1:8020   # Java (138 test: 28 + 10 güvenlik + 9 kullanıcı + 8 saha + 4 rapor + 8 sevkiyat + 4 SMS + 11 emanet/prim + 7 tahsilat/kesinti + 5 sorgu + 7 Telegram + 4 analiz + 15 kabul + 18 durum makinesi)
 .\.venv\Scripts\python.exe -m pytest -q --pg                           # Python + PostgreSQL (28 test)
 .\.venv\Scripts\python.exe -m pytest -q                                # Python + SQLite (20 test)
 ```
@@ -601,7 +616,7 @@ cd java-backend
   - pasifleştirmenin ve rol değişikliğinin açık oturumda hemen geçerli olması
   - demo hesaplarının ve yöneticinin kendi hesabının korunması
 - **`tests/test_durum_makinesi.py`** (18 test, yalnızca Java): [docs/04](docs/04_DURUM_MAKINELERI_VE_SOZLESMELER.md) geçiş tablosundaki yasak ("—") hücreler. API ile: hemen satış fişini ve bozdurma fişini satışa çevirmek, tamamen bozulmuş emanetten 1 kg daha, kalan + 0,01 kg / 0 / eksi miktar, tamamen ödenmiş hakedişe ikinci ödeme, tükenmiş silodan sevkiyat; fiyat değişince `SETTLED` fişin aynı kalması. SQL ile (uygulama atlanarak): `SETTLED` ve `DEPOSITED` fişten her duruma geçiş, tanımsız durum (`PARTIALLY_SETTLED`), kilitli fiyatın, satılan emanet miktarının değiştirilmesi — hepsini veritabanı reddeder.
-- **`tests/test_kabul.py`** (14 test, yalnızca Java): [docs/03](docs/03_KABUL_KRITERLERI_VE_KALITE.md) belgesindeki senaryoların birebir karşılığı. KK-1 fiyat kilidi; KK-2 avans hakedişten büyükken net ödemenin 0 ₺, bakiyenin −209.600 ₺ olması; KK-3 çatlak primi ve boş iskontosunun 7 sınır değeri ile baz değerin hemen altında sınıf düşmesi; KK-4 1.200 kg emanetin 400 kg'ı bozulunca 800 kg kalması; KS-2 iki ayrı bağlantıdan **aynı anda** gönderilen iki sevkiyat / iki tartımdan yalnızca birinin geçmesi (stok eksiye düşmez, kapasite aşılmaz); KS-1 önizleme ve kayıt tepki süresinin ölçülmesi (`--sure-esigi 500` verilirse eşik de doğrulanır).
+- **`tests/test_kabul.py`** (15 test, yalnızca Java): [docs/03](docs/03_KABUL_KRITERLERI_VE_KALITE.md) belgesindeki senaryoların birebir karşılığı. KK-1 fiyat kilidi; KK-2 avans hakedişten büyükken net ödemenin 0 ₺, bakiyenin −209.600 ₺ olması; KK-3 çatlak primi ve boş iskontosunun 7 sınır değeri ile baz değerin hemen altında sınıf düşmesi; KK-4 1.200 kg emanetin 400 kg'ı bozulunca 800 kg kalması; KS-2 iki ayrı bağlantıdan **aynı anda** gönderilen iki sevkiyat / iki tartımdan yalnızca birinin geçmesi (stok eksiye düşmez, kapasite aşılmaz); aynı üreticiye eşzamanlı tartım ve emanet bozdurmanın kilitlenmeden (deadlock) geçmesi (ADR-003); KS-1 önizleme ve kayıt tepki süresinin ölçülmesi (`--sure-esigi 500` verilirse eşik de doğrulanır).
 - **`tests/test_analiz.py`** (4 test, yalnızca Java): boş aralıkta her günün sıfırla dönmesi; alım toplamı, kg ağırlıklı randıman, kalite sınıfı payları (toplam %100), üreticilerin kg'a göre sıralanması, fiyat geçmişinin son noktası ve emanetin alıma sayılmaması; ters ve 366 günden uzun aralığın reddi; yalnızca Yönetici, Muhasebe ve Fiyat yöneticisinin erişebilmesi.
 - **`tests/test_telegram.py`** (7 test, yalnızca Java): test, 127.0.0.1 üzerinde sahte bir Telegram API'si açar. Sunucu `TELEGRAM_API_ADRESI=http://127.0.0.1:8029`, `TELEGRAM_BOT_TOKEN=123456:TEST`, `TELEGRAM_BOT_CHAT_ID=42` ile başlatılır; test `FISTIK_TELEGRAM_SAHTE_PORT=8029` ile çalıştırılır. Kapsam: talep kaydedilince doğru sohbete HTML mesaj gitmesi (şifre içermez, kullanıcı metni kaçışlı); başarısız talepte (alınmış kullanıcı adı, yönetici rolü) mesaj gitmemesi; yanıtın Telegram'ı beklememesi. Test düğmesi için: yalnızca yöneticinin kullanabilmesi, sahte sohbete deneme mesajı gitmesi (token ve kimlik yanıtta açıkça yok), art arda basışta beklemesi; ayarsız sunucuda eksik değişkenlerin adıyla söylenmesi. Sahte Telegram ayarlıyken 6 test çalışır, 1'i atlanır; ayarsızken 3'ü çalışır, 4'ü atlanır.
 - **`tests/test_sorgu.py`** (5 test, yalnızca Java): doğru bilgiyle yalnızca kendi özetinin dönmesi (başka üreticinin verisi, T.C., telefon, IBAN ve soyadının yanıtta olmaması); "kayıt yok" ile "telefon yanlış"ın aynı mesajı vermesi; doğrulamalar; 5 hatalı denemeden sonra 429 (doğru bilgi de bekletilir, başka T.C. etkilenmez); sorgunun giriş gerektirmemesi.
