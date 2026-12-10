@@ -214,6 +214,20 @@ def test_panel_sayfasi_ve_statik_dosyalar(client):
     assert client.get("/static/css/app.css").status_code == 200
 
 
+def test_kenar_cubugu_api_baglantisi_yok_ve_daraltma_kalici(client):
+    """Yan menüde API dokümanı bağlantısı yok (adres çalışır); daraltma düğmesi tercihi tarayıcıda saklar."""
+    html = client.get("/").text
+    menu = html[html.index("<aside"):html.index("</aside>")]
+    assert "API Doküman" not in menu and 'href="/docs"' not in menu
+    assert client.get("/docs").status_code == 200   # Swagger arayüzü yerinde: yalnızca menüden kaldırıldı
+    # Daraltma düğmesi, genişlik ve yazılar aynı duruma bağlı
+    assert '@click="kenarCubuguDegistir()"' in menu
+    assert "menuDar ? 'w-16' : 'w-60'" in menu and 'x-show="!menuDar" class="truncate"' in menu
+    js = client.get("/static/js/app.js").text
+    assert "kenarCubuguDar: yerelOku('fistik_sidebar_dar') === '1'" in js            # açılışta okunur
+    assert "yerelYaz('fistik_sidebar_dar', this.kenarCubuguDar ? '1' : '0')" in js  # tıklamada yazılır
+
+
 def test_fistik_fotograflari_ve_service_worker(client):
     """Görseller WebP ve küçük; service worker hepsini önbelleğe alır ama API'yi almaz."""
     fotolar = ("dalda-fistik", "kavlak-fistik", "rozet-yas", "rozet-kavlak")

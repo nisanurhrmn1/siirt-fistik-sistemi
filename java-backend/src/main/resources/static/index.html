@@ -33,11 +33,11 @@
       },
     };
   </script>
-  <link rel="stylesheet" href="/static/css/app.css?v=2.17.0">
+  <link rel="stylesheet" href="/static/css/app.css?v=2.17.1">
   <!-- Yazdırırken kâğıt genişliği (80 / 58 mm) buraya yazılır: fisYazdir() -->
   <style id="sayfa-boyutu" media="print"></style>
   <script defer src="/static/vendor/lucide.min.js"></script>
-  <script defer src="/static/js/app.js?v=2.17.0"></script>
+  <script defer src="/static/js/app.js?v=2.17.1"></script>
   <script defer src="/static/vendor/alpinejs-3.14.1.min.js"></script>
 </head>
 <body class="min-h-screen text-stone-600 antialiased"
@@ -52,21 +52,23 @@
 
     <!-- Sol sabit ve daraltılabilir kenar çubuğu (Sidebar) -->
     <aside class="sidebar fixed inset-y-0 left-0 z-40 flex flex-col transition-all duration-200 lg:sticky lg:top-0 lg:h-screen shrink-0"
-           :class="[kenarCubuguDar ? 'w-16' : 'w-60', mobilMenuAcik ? 'translate-x-0' : '-translate-x-full lg:translate-x-0']">
-      <!-- Marka ve daraltma butonu -->
-      <div class="h-14 px-3 flex items-center justify-between gap-2 border-b border-[var(--sidebar-kenar)] shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0" x-show="!kenarCubuguDar">
+           :class="[menuDar ? 'w-16' : 'w-60', mobilMenuAcik ? 'translate-x-0' : '-translate-x-full lg:translate-x-0']">
+      <!-- Marka ve daraltma butonu. Daraltılmışken yalnızca genişletme butonu kalır (64 px şeride sığar). -->
+      <div class="h-14 flex items-center gap-2 border-b border-[var(--sidebar-kenar)] shrink-0"
+           :class="menuDar ? 'justify-center px-0' : 'justify-between px-3'">
+        <div class="flex items-center gap-2.5 min-w-0" x-show="!menuDar">
           <img src="/static/img/logo.svg" alt="Siirt Fıstığı" class="amblem shrink-0">
           <div class="min-w-0 leading-tight">
             <p class="text-sm font-bold text-stone-900 truncate">Siirt Fıstığı</p>
             <p class="text-[11px] text-stone-500 truncate">Alım & Ödeme ERP</p>
           </div>
         </div>
-        <img x-show="kenarCubuguDar" src="/static/img/logo.svg" alt="Siirt Fıstığı" class="amblem mx-auto">
-        <button @click="kenarCubuguDegistir()" class="btn-ghost p-1.5 hidden lg:inline-flex shrink-0"
-                :title="kenarCubuguDar ? 'Menüyü genişlet' : 'Menüyü daralt'">
-          <i x-show="!kenarCubuguDar" data-lucide="panel-left-close" class="h-4 w-4"></i>
-          <i x-show="kenarCubuguDar" data-lucide="panel-left-open" class="h-4 w-4"></i>
+        <!-- İkonlar Alpine'in yönettiği span'lerin içinde: Lucide <i>'yi <svg> ile değiştirse de x-show bozulmaz -->
+        <button type="button" @click="kenarCubuguDegistir()" class="btn-ghost p-1.5 hidden lg:inline-flex shrink-0"
+                :title="kenarCubuguDar ? 'Menüyü genişlet' : 'Menüyü daralt'"
+                :aria-label="kenarCubuguDar ? 'Menüyü genişlet' : 'Menüyü daralt'" :aria-expanded="(!kenarCubuguDar).toString()">
+          <span x-show="!kenarCubuguDar" class="inline-flex"><i data-lucide="panel-left-close" class="h-4 w-4"></i></span>
+          <span x-show="kenarCubuguDar" class="inline-flex"><i data-lucide="panel-left-open" class="h-4 w-4"></i></span>
         </button>
       </div>
 
@@ -74,41 +76,36 @@
       <nav class="flex-1 overflow-y-auto p-2.5 space-y-1">
         <template x-for="s in gorunurSekmeler" :key="s.id">
           <button @click="tab = s.id; mobilMenuAcik = false" class="nav-item"
-                  :class="[tab === s.id ? 'nav-item-aktif' : '', kenarCubuguDar ? 'justify-center px-0' : '']"
-                  :title="kenarCubuguDar ? s.ad : ''">
+                  :class="[tab === s.id ? 'nav-item-aktif' : '', menuDar ? 'justify-center px-0' : '']"
+                  :title="menuDar ? s.ad : ''">
             <span class="inline-flex items-center justify-center h-4 w-4 shrink-0" x-html="s.ikon"></span>
-            <span x-show="!kenarCubuguDar" class="truncate" x-text="s.ad"></span>
+            <span x-show="!menuDar" class="truncate" x-text="s.ad"></span>
             <span x-show="s.id === 'kullanicilar' && bekleyenTalepler.length"
                   class="ml-auto rounded px-1.5 py-0.5 bg-amber-600 text-white text-[10px] font-bold"
-                  :class="kenarCubuguDar && 'hidden'" x-text="bekleyenTalepler.length"></span>
+                  :class="menuDar && 'hidden'" x-text="bekleyenTalepler.length"></span>
           </button>
         </template>
       </nav>
 
-      <!-- Kenar çubuğu alt kısım: API & Oturum -->
-      <div class="p-2.5 border-t border-[var(--sidebar-kenar)] space-y-1.5 shrink-0">
-        <a x-show="!kimlikDogrulama || oturum?.rol === 'ADMIN'" href="/docs" target="_blank" rel="noopener"
-           class="nav-item" :class="kenarCubuguDar && 'justify-center px-0'" title="API Dokümanı">
-          <i data-lucide="code-2" class="h-4 w-4 shrink-0"></i>
-          <span x-show="!kenarCubuguDar">API Dokümanı</span>
-        </a>
+      <!-- Kenar çubuğu alt kısım: Oturum (API dokümanı menüde yok; /docs adresi çalışmaya devam eder) -->
+      <div class="p-2.5 border-t border-[var(--sidebar-kenar)] space-y-1.5 shrink-0" x-show="oturum">
         <template x-if="oturum">
-          <div class="pt-1.5 border-t border-[var(--sidebar-kenar)] space-y-1">
-            <div class="flex items-center gap-2.5 px-2 py-1.5" :class="kenarCubuguDar && 'justify-center px-0'">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2.5 px-2 py-1.5" :class="menuDar && 'justify-center px-0'">
               <span class="avatar h-7 w-7 text-[11px] shrink-0" x-text="basHarfler(oturum.ad_soyad)"></span>
-              <div x-show="!kenarCubuguDar" class="min-w-0 leading-tight">
+              <div x-show="!menuDar" class="min-w-0 leading-tight">
                 <p class="text-xs font-semibold text-stone-900 truncate" x-text="oturum.ad_soyad"></p>
                 <p class="text-[11px] text-emerald-700 truncate" x-text="oturum.rol_adi"></p>
               </div>
             </div>
-            <div class="flex gap-1" :class="kenarCubuguDar && 'flex-col'">
-              <button @click="sifreModalAc()" class="btn-ghost flex-1 text-xs" :class="kenarCubuguDar && 'px-0'" title="Şifremi değiştir">
+            <div class="flex gap-1" :class="menuDar && 'flex-col'">
+              <button @click="sifreModalAc()" class="btn-ghost flex-1 text-xs" :class="menuDar && 'px-0'" title="Şifremi değiştir">
                 <i data-lucide="key-round" class="h-3.5 w-3.5"></i>
-                <span x-show="!kenarCubuguDar">Şifre</span>
+                <span x-show="!menuDar">Şifre</span>
               </button>
-              <button @click="cikisYap()" class="btn-ghost flex-1 text-xs text-rose-600" :class="kenarCubuguDar && 'px-0'" title="Çıkış yap">
+              <button @click="cikisYap()" class="btn-ghost flex-1 text-xs text-rose-600" :class="menuDar && 'px-0'" title="Çıkış yap">
                 <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
-                <span x-show="!kenarCubuguDar">Çıkış</span>
+                <span x-show="!menuDar">Çıkış</span>
               </button>
             </div>
           </div>
@@ -1535,7 +1532,7 @@
     </section>
 
     <footer class="pt-4 pb-2 text-center text-xs text-stone-400">
-      Siirt Fıstığı Alım ve Üretici Ödeme Sistemi · v2.17.0 · çevrimdışı çalışır
+      Siirt Fıstığı Alım ve Üretici Ödeme Sistemi · v2.17.1 · çevrimdışı çalışır
     </footer>
       </main>
     </div>
@@ -2286,7 +2283,7 @@
         </ul>
       </div>
 
-      <p class="text-xs text-slate-500">Siirt Fıstığı Alım Merkezi · v2.17.0</p>
+      <p class="text-xs text-slate-500">Siirt Fıstığı Alım Merkezi · v2.17.1</p>
     </div>
 
     <!-- Sağ kolon: geniş merkezli form alanı + sağ üstte Gece/Gündüz modu -->

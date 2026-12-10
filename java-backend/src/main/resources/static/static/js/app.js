@@ -226,6 +226,15 @@ const seriKantar = new SeriKantar();   // Alpine'in reaktif vekiline sokulmaz (S
 // Kantar bilgisayarına özgü ayarlar (tarayıcıda saklanır)
 const SAHA_ANAHTARI = 'fistik_saha';
 const SAHA_VARSAYILAN = { baud: 9600, cuval_darasi: '1', otomatik_yazdir: true, kagit: '80' };
+
+// Arayüz tercihleri (tema, menü genişliği) tarayıcıda saklanır. Gizli pencere veya engellenmiş depolama
+// hata fırlatabilir; o durumda tercih yalnızca o oturum için geçerli olur, düğmeler yine çalışır.
+function yerelOku(anahtar) {
+  try { return localStorage.getItem(anahtar); } catch { return null; }
+}
+function yerelYaz(anahtar, deger) {
+  try { localStorage.setItem(anahtar, deger); } catch { /* depolama kapalı: yok say */ }
+}
 const sahaAyarOku = () => { try { return { ...SAHA_VARSAYILAN, ...JSON.parse(localStorage.getItem(SAHA_ANAHTARI) || '{}') }; } catch { return { ...SAHA_VARSAYILAN }; } };
 const sahaAyarYaz = (a) => { try { localStorage.setItem(SAHA_ANAHTARI, JSON.stringify(a)); } catch { /* yok say */ } };
 
@@ -260,18 +269,22 @@ document.addEventListener('alpine:init', () => {
       { id: 'kullanicilar', ad: 'Kullanıcılar', yetki: 'kullanici_yonet', ikon: '<i data-lucide="user-cog" class="h-4 w-4"></i>' },
     ],
     tab: 'kantar',
-    koyuTema: localStorage.getItem('fistik_tema') === 'dark',
-    kenarCubuguDar: localStorage.getItem('fistik_sidebar_dar') === '1',
+    koyuTema: yerelOku('fistik_tema') === 'dark',
+    kenarCubuguDar: yerelOku('fistik_sidebar_dar') === '1',
     mobilMenuAcik: false,
     demoAcik: false,
     temaDegistir() {
       this.koyuTema = !this.koyuTema;
       document.documentElement.classList.toggle('dark', this.koyuTema);
-      localStorage.setItem('fistik_tema', this.koyuTema ? 'dark' : 'light');
+      yerelYaz('fistik_tema', this.koyuTema ? 'dark' : 'light');
     },
     kenarCubuguDegistir() {
       this.kenarCubuguDar = !this.kenarCubuguDar;
-      localStorage.setItem('fistik_sidebar_dar', this.kenarCubuguDar ? '1' : '0');
+      yerelYaz('fistik_sidebar_dar', this.kenarCubuguDar ? '1' : '0');
+    },
+    /** Menü ikon şeridi olarak mı çiziliyor? Telefonda açılan menü her zaman geniştir (tercih masaüstü içindir). */
+    get menuDar() {
+      return this.kenarCubuguDar && !this.mobilMenuAcik;
     },
     get aktifSekmeAd() {
       return this.sekmeler.find((s) => s.id === this.tab)?.ad || 'Panel';

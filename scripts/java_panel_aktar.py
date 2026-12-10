@@ -12,7 +12,7 @@ from jinja2 import Environment, FileSystemLoader
 
 ROOT = Path(__file__).resolve().parents[1]
 HEDEF = ROOT / "java-backend" / "src" / "main" / "resources" / "static"
-SURUM = "2.17.0"
+SURUM = "2.17.1"
 
 REDOC = """<!doctype html>
 <html lang="tr">
@@ -41,7 +41,8 @@ def main() -> None:
     (HEDEF / "redoc.html").write_text(REDOC, encoding="utf-8")
     (HEDEF / "sw.js").write_text(env.get_template("sw.js").render(surum=SURUM), encoding="utf-8")
     shutil.rmtree(HEDEF / "static", ignore_errors=True)
-    shutil.copytree(ROOT / "app" / "static", HEDEF / "static")
+    # Windows bazen boşalan klasörü bir süre kilitli tutar: üzerine kopyala (eski dosyalar rmtree ile silindi)
+    shutil.copytree(ROOT / "app" / "static", HEDEF / "static", dirs_exist_ok=True)
     print(f"Panel aktarıldı → {HEDEF.relative_to(ROOT)}")
 
 
