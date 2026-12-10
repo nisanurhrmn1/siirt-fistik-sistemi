@@ -1,4 +1,4 @@
-// Siirt Fıstığı Alım Paneli — service worker (sürüm {{ surum }})
+// FıstıkKantar (Siirt Fıstığı Alım Paneli) — service worker (sürüm {{ surum }})
 // Panel kabuğu, yerel kütüphaneler ve fıstık görselleri önbellekte tutulur; bağlantı kopsa da arayüz açılır.
 // API yanıtları (/api/) asla önbelleğe alınmaz: para ve stok verisi her zaman sunucudan gelir.
 const ONBELLEK = 'fistik-panel-{{ surum }}';

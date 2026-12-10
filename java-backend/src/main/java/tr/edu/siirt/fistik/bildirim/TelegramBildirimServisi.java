@@ -229,7 +229,7 @@ public class TelegramBildirimServisi {
         String bot = bilgi != null && bilgi.hasNonNull("username") ? "@" + bilgi.get("username").asText() : null;
         String kim = bot != null ? bot : "bota";
 
-        Yanit y = mesajGonder("✅ <b>Siirt Fıstığı paneli</b>: Telegram bildirimi çalışıyor.\n⏰ "
+        Yanit y = mesajGonder("✅ <b>FıstıkKantar paneli</b>: Telegram bildirimi çalışıyor.\n⏰ "
                 + simdi.atZoneSameInstant(TURKIYE).format(TARIH));
         if (y.basarili())
             return sonuc(true, "BASARILI", "Deneme mesajı gönderildi; Telegram'ı kontrol edin. Hesap talepleri bu sohbete düşecek.",

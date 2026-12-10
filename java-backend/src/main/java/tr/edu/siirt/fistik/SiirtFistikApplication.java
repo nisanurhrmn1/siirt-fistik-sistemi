@@ -5,7 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import tr.edu.siirt.fistik.config.OrtamYukleyici;
 
 /**
- * Siirt Fıstığı Alım ve Üretici Ödeme Sistemi — Spring Boot giriş noktası.
+ * FıstıkKantar — Siirt Fıstığı Alım ve Üretici Ödeme Sistemi — Spring Boot giriş noktası.
  *
  * <pre>
  *   java-backend\mvnw.cmd spring-boot:run      (geliştirme)

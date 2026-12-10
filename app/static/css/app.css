@@ -366,6 +366,8 @@ kbd { font: 600 .7rem ui-monospace, monospace; border: 1px solid #cbd5e0; border
 /* ─── Müstahsil cari hesap dökümü (A4) ─── */
 .dokum { background: #fff; color: #1c1917; font-size: 12px; line-height: 1.4; padding: 8mm; box-shadow: 0 6px 20px -10px rgba(0, 0, 0, .3); }
 .dokum-ust { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; border-bottom: 2px solid #1e4620; padding-bottom: 3mm; }
+.dokum-marka { display: flex; align-items: center; gap: 3mm; }
+.dokum-logo { width: 14mm; height: 14mm; object-fit: contain; }
 .dokum-firma { font-size: 10px; font-weight: 700; letter-spacing: .15em; color: #1e4620; }
 .dokum-baslik { font-size: 18px; font-weight: 800; }
 .dokum-meta div, .dokum-iki dl div { display: flex; gap: .5rem; }

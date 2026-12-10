@@ -1,4 +1,4 @@
-/* Siirt Fıstığı Yönetim Paneli — Alpine.js bileşeni. Tüm veri /api/v1 üzerinden gelir. */
+/* FıstıkKantar · Siirt Fıstığı Yönetim Paneli — Alpine.js bileşeni. Tüm veri /api/v1 üzerinden gelir. */
 const API = '/api/v1';
 const fmtTL = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' });
 const fmtSayi = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });

@@ -235,9 +235,12 @@
       <template x-if="dokum">
         <div class="print-area dokum">
           <header class="dokum-ust">
-            <div>
-              <p class="dokum-firma">SİİRT FISTIĞI ALIM MERKEZİ</p>
-              <h2 class="dokum-baslik">Üretici Cari Hesap Dökümü</h2>
+            <div class="dokum-marka">
+              <img src="{{ url_for('static', path='img/logo-amblem.webp') }}" alt="FıstıkKantar" class="dokum-logo">
+              <div>
+                <p class="dokum-firma">FISTIKKANTAR · SİİRT FISTIĞI ALIM MERKEZİ</p>
+                <h2 class="dokum-baslik">Üretici Cari Hesap Dökümü</h2>
+              </div>
             </div>
             <dl class="dokum-meta">
               <div><dt>Rapor tarihi</dt><dd x-text="tarihYaz(new Date())"></dd></div>
@@ -315,7 +318,7 @@
             Bu döküm iki nüsha düzenlenmiş olup taraflarca kontrol edilerek imzalanmıştır.</p>
           <div class="dokum-imzalar">
             <div><div class="fis-imza"></div>Üretici İmzası<br><span x-text="dokum.uretici.ad_soyad"></span></div>
-            <div><div class="fis-imza"></div>Yetkili İmzası<br>Siirt Fıstığı Alım Merkezi</div>
+            <div><div class="fis-imza"></div>Yetkili İmzası<br>FıstıkKantar Alım Merkezi</div>
           </div>
         </div>
       </template>
@@ -333,7 +336,8 @@
       <template x-if="irsaliye">
         <div class="print-area fis-termal" :class="{ 'fis-58': ayarlar.kagit === '58', 'fis-a5': ayarlar.kagit === 'A5' }">
           <div class="fis-orta">
-            <p class="fis-buyuk">SİİRT FISTIĞI ALIM MERKEZİ</p>
+            <p class="fis-buyuk">FISTIKKANTAR</p>
+            <p class="fis-not">Siirt Fıstığı Alım Merkezi</p>
             <p>KANTAR ÇIKIŞ VE SEVK İRSALİYESİ</p>
           </div>
           <div class="fis-cizgi"></div>
@@ -512,9 +516,12 @@
       <template x-if="musteriEkstre">
         <div class="print-area dokum">
           <header class="dokum-ust">
-            <div>
-              <p class="dokum-firma">SİİRT FISTIĞI ALIM MERKEZİ</p>
-              <h2 class="dokum-baslik">Alıcı Cari Hesap Ekstresi</h2>
+            <div class="dokum-marka">
+              <img src="{{ url_for('static', path='img/logo-amblem.webp') }}" alt="FıstıkKantar" class="dokum-logo">
+              <div>
+                <p class="dokum-firma">FISTIKKANTAR · SİİRT FISTIĞI ALIM MERKEZİ</p>
+                <h2 class="dokum-baslik">Alıcı Cari Hesap Ekstresi</h2>
+              </div>
             </div>
             <dl class="dokum-meta">
               <div><dt>Rapor tarihi</dt><dd x-text="tarihYaz(new Date())"></dd></div>
@@ -580,7 +587,7 @@
             Bakiye: alıcının merkeze borcu. Mutabakat için imzalanıp bir nüshası iade edilmesi rica olunur.</p>
           <div class="dokum-imzalar">
             <div><div class="fis-imza"></div>Alıcı Firma Yetkilisi<br><span x-text="musteriEkstre.musteri.ad"></span></div>
-            <div><div class="fis-imza"></div>Yetkili İmzası<br>Siirt Fıstığı Alım Merkezi</div>
+            <div><div class="fis-imza"></div>Yetkili İmzası<br>FıstıkKantar Alım Merkezi</div>
           </div>
         </div>
       </template>
@@ -606,7 +613,8 @@
       <template x-if="fis">
         <div class="print-area fis-termal" :class="{ 'fis-58': ayarlar.kagit === '58', 'fis-a5': ayarlar.kagit === 'A5' }">
           <div class="fis-orta">
-            <p class="fis-buyuk">SİİRT FISTIĞI ALIM MERKEZİ</p>
+            <p class="fis-buyuk">FISTIKKANTAR</p>
+            <p class="fis-not">Siirt Fıstığı Alım Merkezi</p>
             <p class="fis-not" x-text="fis.kaynak_fis_no ? 'Emanet Bozdurma Fişi' : 'Kantar ve Müstahsil Fişi'"></p>
           </div>
           <!-- İşlem türü: hakediş varsa satış (emanetten bozdurma dahil), yoksa emanet teslimi -->

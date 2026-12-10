@@ -21,7 +21,7 @@ public class WebAyarlari {
     @Bean
     public OpenAPI apiBilgisi() {
         return new OpenAPI().info(new Info()
-                .title("Siirt Fıstığı Alım ve Üretici Ödeme Sistemi")
+                .title("FıstıkKantar — Siirt Fıstığı Alım ve Üretici Ödeme Sistemi")
                 .version("2.0.0")
                 .description("""
                         Kantar, kalite, fiyat, hakediş, avans, ödeme ve depo yönetimi için REST API (Spring Boot).

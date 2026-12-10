@@ -76,7 +76,7 @@ public final class CsvRaporu {
         Yazici y = new Yazici();
         GunlukOzet o = r.ozet();
         KasaOzeti k = r.kasa();
-        y.satir("SİİRT FISTIĞI ALIM MERKEZİ - GÜN SONU KASA VE KANTAR RAPORU");
+        y.satir("FISTIKKANTAR - SİİRT FISTIĞI ALIM MERKEZİ - GÜN SONU KASA VE KANTAR RAPORU");
         y.satir("Rapor günü", r.tarih().format(TARIH));
         y.satir("Oluşturulma", r.olusturulma().atZoneSameInstant(Dogrulama.TR).format(TARIH_SAAT));
         y.bos();

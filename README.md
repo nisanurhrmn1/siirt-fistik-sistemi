@@ -1,4 +1,6 @@
-# Siirt Fıstığı Alım ve Üretici Ödeme Sistemi
+# FıstıkKantar — Siirt Fıstığı Alım ve Üretici Ödeme Sistemi
+
+<p align="center"><img src="app/static/img/logo-tam.webp" alt="FıstıkKantar logosu" width="220"></p>
 
 > Yazılım Mühendisliği Dönem Projesi · Siirt Üniversitesi
 > **Hazırlayanlar:** Nisanur HARMAN (230304014), Vesile KARADEMİR (230304034) · **Danışman:** Prof. Dr. Musa ATAŞ · **Dönem:** 2026–2027 Güz
