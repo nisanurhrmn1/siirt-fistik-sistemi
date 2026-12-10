@@ -8,108 +8,165 @@
   <!-- Tüm kütüphaneler ve görseller yerel: internet bağlantısı olmadan çalışır (app/static/) -->
   <script src="/static/vendor/tailwindcss-3.4.5.js"></script>
   <script>
+    if (localStorage.getItem('fistik_tema') === 'dark') document.documentElement.classList.add('dark');
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           // Kurumsal tema: derin fıstık ağacı yeşili (#1E4620) + olgun kabuk/kehribar vurgu + soğuk gri metin.
           // Hazır ölçekler (emerald, teal, lime, stone) bu palete yeniden tanımlanır; şablonlardaki sınıflar değişmeden uyar.
           colors: {
-            emerald: { 50: '#f1f5ef', 100: '#e1eadc', 200: '#c3d5ba', 300: '#9dba90', 400: '#6f9862',
-                       500: '#4a7a3f', 600: '#2d5a27', 700: '#1e4620', 800: '#173a1a', 900: '#0f291e', 950: '#0a1c14' },
-            fistik:  { 50: '#f3f6ee', 100: '#e4ead8', 200: '#cad6b4', 300: '#a8bb85', 400: '#869e5c',
-                       500: '#6a8443', 600: '#536a34', 700: '#41532a', 800: '#344224', 900: '#2b371f' },
-            teal:    { 50: '#eff5f3', 100: '#dbe9e5', 200: '#b8d4cc', 300: '#8db9ad', 400: '#5f978a',
-                       500: '#41796d', 600: '#326157', 700: '#294f47', 800: '#20403a', 900: '#18302c', 950: '#0e1e1b' },
-            lime:    { 50: '#f6f7ec', 100: '#e9edd2', 200: '#d5dcaa', 300: '#b9c477', 400: '#9daa4e',
-                       500: '#7f8c34', 600: '#646f28', 700: '#4d5622', 800: '#3f461f', 900: '#363c1d', 950: '#1c200c' },
-            stone:   { 50: '#f7f8f6', 100: '#edf2f7', 200: '#e2e8f0', 300: '#cbd5e0', 400: '#a0aec0',
-                       500: '#718096', 600: '#4a5568', 700: '#2d3748', 800: '#1a202c', 900: '#1a202c', 950: '#11151d' },
-            kabuk:   { 50: '#fdf6f0', 100: '#fae8d8', 200: '#f2cba8', 500: '#c05621', 700: '#9c4221' },
+            emerald: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80',
+                       500: '#16a34a', 600: '#15803d', 700: '#14532d', 800: '#14532d', 900: '#0f291e', 950: '#052e16' },
+            fistik:  { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80',
+                       500: '#15803d', 600: '#166534', 700: '#14532d', 800: '#14532d', 900: '#052e16' },
+            teal:    { 50: '#f0fdfa', 100: '#ccfbf1', 200: '#99f6e4', 300: '#5eead4', 400: '#2dd4bf',
+                       500: '#0d9488', 600: '#0f766e', 700: '#115e59', 800: '#134e4a', 900: '#042f2e', 950: '#042f2e' },
+            lime:    { 50: '#f7fee7', 100: '#ecfccb', 200: '#d9f99d', 300: '#bef264', 400: '#a3e635',
+                       500: '#65a30d', 600: '#4d7c0f', 700: '#3f6212', 800: '#365314', 900: '#1a2e05', 950: '#1a2e05' },
+            stone:   { 50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 300: '#cbd5e1', 400: '#94a3b8',
+                       500: '#64748b', 600: '#475569', 700: '#334155', 800: '#1e293b', 900: '#0f172a', 950: '#020617' },
+            kabuk:   { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 500: '#b45309', 700: '#92400e' },
           },
           fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'] },
         },
       },
     };
   </script>
-  <link rel="stylesheet" href="/static/css/app.css?v=2.14.0">
+  <link rel="stylesheet" href="/static/css/app.css?v=2.17.0">
   <!-- Yazdırırken kâğıt genişliği (80 / 58 mm) buraya yazılır: fisYazdir() -->
   <style id="sayfa-boyutu" media="print"></style>
-  <script defer src="/static/js/app.js?v=2.14.0"></script>
+  <script defer src="/static/vendor/lucide.min.js"></script>
+  <script defer src="/static/js/app.js?v=2.17.0"></script>
   <script defer src="/static/vendor/alpinejs-3.14.1.min.js"></script>
 </head>
 <body class="min-h-screen text-stone-600 antialiased"
       x-data="panel" x-cloak @keydown.window="kisayol($event)">
 
-  <!-- ─── Üst bar (cam efekti) ─── -->
-  <header x-show="!girisGerekli" class="ust-bar no-print sticky top-0 z-30">
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 h-[4.5rem] flex items-center gap-3">
-      <img src="/static/img/logo.svg" alt="Siirt Fıstığı amblemi" class="amblem">
-      <div class="min-w-0">
-        <h1 class="font-bold leading-tight truncate text-stone-900">
-          Siirt Fıstığı <span class="text-emerald-700">Alım ve Üretici Ödeme</span> Sistemi
-        </h1>
-        <p class="text-xs text-stone-500 flex items-center gap-1.5">
-          <span class="canli-nokta text-emerald-500"></span><span x-text="saat"></span>
-        </p>
+  <!-- ─── Masaüstü Öncelikli Geniş ERP Kabuğu (Sabit Sol Kenar Çubuğu + Geniş Çalışma Alanı) ─── -->
+  <div x-show="!girisGerekli" class="min-h-screen flex no-print">
+
+    <!-- Mobil kenar çubuğu arka planı -->
+    <div x-show="mobilMenuAcik" x-transition.opacity @click="mobilMenuAcik = false"
+         class="fixed inset-0 z-40 bg-slate-950/50 lg:hidden"></div>
+
+    <!-- Sol sabit ve daraltılabilir kenar çubuğu (Sidebar) -->
+    <aside class="sidebar fixed inset-y-0 left-0 z-40 flex flex-col transition-all duration-200 lg:sticky lg:top-0 lg:h-screen shrink-0"
+           :class="[kenarCubuguDar ? 'w-16' : 'w-60', mobilMenuAcik ? 'translate-x-0' : '-translate-x-full lg:translate-x-0']">
+      <!-- Marka ve daraltma butonu -->
+      <div class="h-14 px-3 flex items-center justify-between gap-2 border-b border-[var(--sidebar-kenar)] shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0" x-show="!kenarCubuguDar">
+          <img src="/static/img/logo.svg" alt="Siirt Fıstığı" class="amblem shrink-0">
+          <div class="min-w-0 leading-tight">
+            <p class="text-sm font-bold text-stone-900 truncate">Siirt Fıstığı</p>
+            <p class="text-[11px] text-stone-500 truncate">Alım & Ödeme ERP</p>
+          </div>
+        </div>
+        <img x-show="kenarCubuguDar" src="/static/img/logo.svg" alt="Siirt Fıstığı" class="amblem mx-auto">
+        <button @click="kenarCubuguDegistir()" class="btn-ghost p-1.5 hidden lg:inline-flex shrink-0"
+                :title="kenarCubuguDar ? 'Menüyü genişlet' : 'Menüyü daralt'">
+          <i x-show="!kenarCubuguDar" data-lucide="panel-left-close" class="h-4 w-4"></i>
+          <i x-show="kenarCubuguDar" data-lucide="panel-left-open" class="h-4 w-4"></i>
+        </button>
       </div>
-      <div class="ml-auto flex items-center gap-1">
-        <!-- Oturumdaki kullanıcı -->
+
+      <!-- Dikey gezinme menüsü -->
+      <nav class="flex-1 overflow-y-auto p-2.5 space-y-1">
+        <template x-for="s in gorunurSekmeler" :key="s.id">
+          <button @click="tab = s.id; mobilMenuAcik = false" class="nav-item"
+                  :class="[tab === s.id ? 'nav-item-aktif' : '', kenarCubuguDar ? 'justify-center px-0' : '']"
+                  :title="kenarCubuguDar ? s.ad : ''">
+            <span class="inline-flex items-center justify-center h-4 w-4 shrink-0" x-html="s.ikon"></span>
+            <span x-show="!kenarCubuguDar" class="truncate" x-text="s.ad"></span>
+            <span x-show="s.id === 'kullanicilar' && bekleyenTalepler.length"
+                  class="ml-auto rounded px-1.5 py-0.5 bg-amber-600 text-white text-[10px] font-bold"
+                  :class="kenarCubuguDar && 'hidden'" x-text="bekleyenTalepler.length"></span>
+          </button>
+        </template>
+      </nav>
+
+      <!-- Kenar çubuğu alt kısım: API & Oturum -->
+      <div class="p-2.5 border-t border-[var(--sidebar-kenar)] space-y-1.5 shrink-0">
+        <a x-show="!kimlikDogrulama || oturum?.rol === 'ADMIN'" href="/docs" target="_blank" rel="noopener"
+           class="nav-item" :class="kenarCubuguDar && 'justify-center px-0'" title="API Dokümanı">
+          <i data-lucide="code-2" class="h-4 w-4 shrink-0"></i>
+          <span x-show="!kenarCubuguDar">API Dokümanı</span>
+        </a>
         <template x-if="oturum">
-          <div class="flex items-center gap-2 mr-1 pr-2 border-r border-stone-200">
-            <span class="avatar h-8 w-8 text-[.7rem]" x-text="basHarfler(oturum.ad_soyad)"></span>
-            <div class="hidden md:block leading-tight">
-              <p class="text-sm font-semibold text-stone-800" x-text="oturum.ad_soyad"></p>
-              <p class="text-[.7rem] font-medium text-emerald-700" x-text="oturum.rol_adi"></p>
+          <div class="pt-1.5 border-t border-[var(--sidebar-kenar)] space-y-1">
+            <div class="flex items-center gap-2.5 px-2 py-1.5" :class="kenarCubuguDar && 'justify-center px-0'">
+              <span class="avatar h-7 w-7 text-[11px] shrink-0" x-text="basHarfler(oturum.ad_soyad)"></span>
+              <div x-show="!kenarCubuguDar" class="min-w-0 leading-tight">
+                <p class="text-xs font-semibold text-stone-900 truncate" x-text="oturum.ad_soyad"></p>
+                <p class="text-[11px] text-emerald-700 truncate" x-text="oturum.rol_adi"></p>
+              </div>
             </div>
-            <button @click="sifreModalAc()" class="btn-ghost" title="Şifremi değiştir">
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.03 5.91c-.57-.1-1.17.03-1.58.44L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.82c0-.6.24-1.17.66-1.6l6.07-6.06c.41-.41.53-1.01.44-1.58A6 6 0 1 1 21.75 8.25Z"/></svg>
-              <span class="hidden lg:inline">Şifre</span>
-            </button>
-            <button @click="cikisYap()" class="btn-ghost" title="Çıkış yap">
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/></svg>
-              <span class="hidden sm:inline">Çıkış</span>
-            </button>
+            <div class="flex gap-1" :class="kenarCubuguDar && 'flex-col'">
+              <button @click="sifreModalAc()" class="btn-ghost flex-1 text-xs" :class="kenarCubuguDar && 'px-0'" title="Şifremi değiştir">
+                <i data-lucide="key-round" class="h-3.5 w-3.5"></i>
+                <span x-show="!kenarCubuguDar">Şifre</span>
+              </button>
+              <button @click="cikisYap()" class="btn-ghost flex-1 text-xs text-rose-600" :class="kenarCubuguDar && 'px-0'" title="Çıkış yap">
+                <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
+                <span x-show="!kenarCubuguDar">Çıkış</span>
+              </button>
+            </div>
           </div>
         </template>
-        <button @click="hepsiniYenile()" class="btn-ghost" title="Verileri yenile">
-          <svg class="h-4 w-4" :class="yenileniyor && 'animate-spin'" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.6m15.4 2A8 8 0 004.6 9M4.6 9H9m11 11v-5h-.6m0 0a8 8 0 01-15.4-2m15.4 2H15"/></svg>
-          <span class="hidden sm:inline">Yenile</span>
-        </button>
-        <!-- API dokümanı bağlantısı yalnızca yöneticiye (girişsiz Python prototipinde herkese) -->
-        <a x-show="!kimlikDogrulama || oturum?.rol === 'ADMIN'" href="/docs" target="_blank" rel="noopener" class="btn-ghost">
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/></svg>
-          <span class="hidden sm:inline">API</span>
-        </a>
       </div>
-    </div>
-  </header>
+    </aside>
 
-  <main x-show="!girisGerekli" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6 no-print">
+    <!-- Sağ: Üst bar + Geniş fluid çalışma alanı -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="ust-bar sticky top-0 z-30 h-14 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button @click="mobilMenuAcik = true" class="btn-ghost p-1.5 lg:hidden" title="Menüyü aç">
+            <i data-lucide="menu" class="h-5 w-5"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-semibold text-stone-900 truncate" x-text="aktifSekmeAd"></h1>
+            <p class="text-[11px] text-stone-500 flex items-center gap-1.5">
+              <span class="canli-nokta text-emerald-500"></span>
+              <span x-text="saat" class="truncate"></span>
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button @click="hepsiniYenile()" class="btn-ghost" title="Verileri yenile">
+            <span class="inline-flex" :class="yenileniyor && 'animate-spin'"><i data-lucide="refresh-cw" class="h-4 w-4"></i></span>
+            <span class="hidden sm:inline">Yenile</span>
+          </button>
+          <button @click="temaDegistir()" class="btn-ghost" :title="koyuTema ? 'Gündüz moduna geç' : 'Gece moduna geç'">
+            <i x-show="!koyuTema" data-lucide="moon" class="h-4 w-4"></i>
+            <i x-show="koyuTema" data-lucide="sun" class="h-4 w-4 text-amber-400"></i>
+            <span class="hidden md:inline" x-text="koyuTema ? 'Gündüz' : 'Gece'"></span>
+          </button>
+        </div>
+      </header>
 
-    <!-- ─── Karşılama şeridi ─── -->
-    <section class="serit px-6 py-5 sm:px-8 sm:py-6">
-      <div class="serit-gorsel hidden sm:block" aria-hidden="true">
-        <img src="/static/img/foto/kavlak-fistik.webp" alt="" width="800" height="450" decoding="async">
+      <main class="flex-1 w-full px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+
+    <!-- ─── Özet başlık şeridi ─── -->
+    <section class="serit px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Siirt · Fıstık Alım Merkezi</p>
+        <h2 class="mt-0.5 text-base sm:text-lg font-semibold tracking-tight" x-text="selamlama"></h2>
       </div>
-      <span class="foto-kunye absolute right-4 bottom-2 z-10 hidden sm:block">Fotoğraf: THOR · CC BY 2.0</span>
-      <div class="relative z-10 max-w-xl">
-        <p class="text-xs font-semibold uppercase tracking-[.2em] text-amber-200">Siirt · Fıstık Alım Merkezi</p>
-        <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight" x-text="selamlama"></h2>
-        <p class="mt-1 text-sm text-emerald-50/90">
-          Bugün <span class="font-semibold text-white" x-text="ozet ? ozet.teslimat_sayisi + ' teslimat' : '—'"></span> alındı ·
-          A sınıfı fiyat <span class="font-semibold text-amber-200" x-text="fiyatAd('A')"></span>
-        </p>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500 tabular-nums">
+        <span>Bugün: <strong class="text-stone-900 font-semibold" x-text="ozet ? ozet.teslimat_sayisi + ' teslimat' : '—'"></strong></span>
+        <span class="hidden sm:inline text-stone-300">|</span>
+        <span>A sınıfı fiyat: <strong class="text-emerald-700 font-semibold" x-text="fiyatAd('A')"></strong></span>
       </div>
     </section>
 
     <!-- ─── Günlük rapor kartları ─── -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
   <!-- Bugünkü alım -->
-  <div class="kart p-4 sm:p-5">
-    <div class="flex items-start justify-between gap-3">
+  <div class="kart p-4">
+    <div class="flex items-center justify-between gap-2">
       <p class="kart-etiket">Bugünkü alım</p>
-      <span class="ikon-kutu bg-gradient-to-br from-emerald-500 to-fistik-600 text-emerald-600">
-        <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.47 0-2.87.3-4.15.84m4.15-.84c1.47 0 2.87.3 4.15.84M18.75 4.97A48.4 48.4 0 0 0 12 4.5c-2.29 0-4.55.16-6.75.47m13.5 0c1.01.14 2.01.31 3 .52m-3-.52 2.62 10.72c.12.5-.12 1.02-.6 1.2a5.99 5.99 0 0 1-2.03.36 5.99 5.99 0 0 1-2.03-.35c-.47-.19-.71-.71-.59-1.21L18.75 4.97Zm-16.5.52c.99-.2 1.99-.38 3-.52m0 0 2.62 10.72c.12.5-.12 1.02-.59 1.2a5.99 5.99 0 0 1-2.03.36 5.99 5.99 0 0 1-2.03-.35c-.47-.19-.71-.71-.59-1.21L5.25 4.97Z"/></svg>
+      <span class="ikon-kutu">
+        <i data-lucide="scale" class="h-4 w-4"></i>
       </span>
     </div>
     <p class="kart-deger" x-text="ozet ? kg(anim.alim) : '—'"></p>
@@ -117,11 +174,11 @@
   </div>
 
   <!-- Brüt alım tutarı -->
-  <div class="kart p-4 sm:p-5">
-    <div class="flex items-start justify-between gap-3">
+  <div class="kart p-4">
+    <div class="flex items-center justify-between gap-2">
       <p class="kart-etiket">Brüt alım tutarı</p>
-      <span class="ikon-kutu bg-gradient-to-br from-amber-400 to-amber-600 text-amber-500">
-        <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.8 2.1c.73.2 1.45-.34 1.45-1.1V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.38c0-.62.5-1.12 1.13-1.12H20.25M2.25 6v9m18-10.5v.75c0 .41.34.75.75.75h.75m-1.5-1.5h.38c.62 0 1.12.5 1.12 1.13v9.75c0 .62-.5 1.12-1.12 1.12h-.38m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.38a1.13 1.13 0 0 1-1.12-1.13V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.01v.01H18v-.01Zm-12 0h.01v.01H6v-.01Z"/></svg>
+      <span class="ikon-kutu">
+        <i data-lucide="banknote" class="h-4 w-4"></i>
       </span>
     </div>
     <p class="kart-deger" x-text="ozet ? tl(anim.brut) : '—'"></p>
@@ -129,11 +186,11 @@
   </div>
 
   <!-- Kasadan çıkan ödeme -->
-  <div class="kart p-4 sm:p-5">
-    <div class="flex items-start justify-between gap-3">
+  <div class="kart p-4">
+    <div class="flex items-center justify-between gap-2">
       <p class="kart-etiket">Kasadan çıkan ödeme</p>
-      <span class="ikon-kutu bg-gradient-to-br from-teal-500 to-emerald-700 text-teal-600">
-        <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 0 0-2.25-2.25H15a3 3 0 1 1-6 0H5.25A2.25 2.25 0 0 0 3 12m18 0v6a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 9m18 0V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v3"/></svg>
+      <span class="ikon-kutu">
+        <i data-lucide="wallet" class="h-4 w-4"></i>
       </span>
     </div>
     <p class="kart-deger" x-text="ozet ? tl(anim.odenen) : '—'"></p>
@@ -141,32 +198,20 @@
   </div>
 
   <!-- Ortalama randıman -->
-  <div class="kart p-4 sm:p-5">
-    <div class="flex items-start justify-between gap-3">
+  <div class="kart p-4">
+    <div class="flex items-center justify-between gap-2">
       <p class="kart-etiket">Ortalama randıman</p>
-      <span class="ikon-kutu bg-gradient-to-br from-lime-500 to-fistik-700 text-lime-600">
-        <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-4.5 1-7.5 5.2-7 10 .4 4.4 3.4 7.4 7 8 3.6-.6 6.6-3.6 7-8 .5-4.8-2.5-9-7-10Zm0 0c-1.8 4.5-2.2 10-.2 18"/></svg>
+      <span class="ikon-kutu">
+        <i data-lucide="sprout" class="h-4 w-4"></i>
       </span>
     </div>
     <p class="kart-deger" x-text="ozet && ozet.ortalama_randiman ? yuzde(anim.randiman) : '—'"></p>
-    <div class="mt-3 h-2 rounded-full bg-stone-200/70 overflow-hidden">
-      <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-fistik-500 to-amber-400 transition-all duration-1000 ease-out"
+    <div class="mt-2.5 h-1.5 rounded-sm bg-stone-100 overflow-hidden">
+      <div class="h-full bg-[var(--birincil)] transition-all duration-700 ease-out"
            :style="`width: ${ozet && ozet.ortalama_randiman ? Math.min(100, Number(ozet.ortalama_randiman)) : 0}%`"></div>
     </div>
   </div>
 </div>
-
-    <!-- ─── Sekmeler ─── -->
-    <nav class="sekme-cubugu w-full sm:w-fit overflow-x-auto">
-      <template x-for="s in gorunurSekmeler" :key="s.id">
-        <button @click="tab = s.id" class="tab" :class="tab === s.id ? 'tab-aktif' : ''">
-          <span class="h-4 w-4" x-html="s.ikon"></span>
-          <span x-text="s.ad"></span>
-          <span x-show="s.id === 'kullanicilar' && bekleyenTalepler.length"
-                class="ml-0.5 rounded-full bg-amber-500 text-white text-[.65rem] font-bold px-1.5" x-text="bekleyenTalepler.length"></span>
-        </button>
-      </template>
-    </nav>
 
     <!-- Sekme içerikleri: girişte yumuşak kayarak belirir (çıkış anlık, iki sekme üst üste binmez) -->
     <section x-show="tab === 'kantar'"
@@ -180,9 +225,7 @@
         @submit.prevent="fisKesKisayol()" @keydown="kantarTus($event)">
     <div class="flex items-center justify-between gap-3 flex-wrap">
       <h2 class="baslik flex items-center gap-2">
-        <span class="ikon-kutu h-8 w-8 rounded-lg bg-gradient-to-br from-emerald-500 to-fistik-600 text-emerald-600">
-          <svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.47 0-2.87.3-4.15.84m4.15-.84c1.47 0 2.87.3 4.15.84M5.25 4.97 2.63 15.7c-.12.5.12 1.02.59 1.2a6 6 0 0 0 4.06 0c.47-.18.71-.7.59-1.2L5.25 4.97Zm13.5 0-2.62 10.72c-.12.5.12 1.02.59 1.2a6 6 0 0 0 4.06 0c.47-.18.71-.7.59-1.2L18.75 4.97ZM5.25 4.97A48.4 48.4 0 0 1 12 4.5c2.29 0 4.55.16 6.75.47"/></svg>
-        </span>
+        <i data-lucide="scale" class="h-4 w-4 text-[#14532D]"></i>
         Kantar Tartımı
       </h2>
       <!-- Kantar indikatörü bağlantısı ve saha ayarları -->
@@ -197,7 +240,9 @@
         </span>
         <button type="button" tabindex="-1" class="btn-ghost text-xs" x-show="kantarDestek"
                 @click="kantarDurum.bagli ? kantarKes() : kantarBaglan()" x-text="kantarDurum.bagli ? 'Kes' : 'Bağlan'"></button>
-        <button type="button" tabindex="-1" class="btn-ghost text-xs" @click="sahaAyarAcik = !sahaAyarAcik" title="Saha ayarları">⚙</button>
+        <button type="button" tabindex="-1" class="btn-ghost text-xs" @click="sahaAyarAcik = !sahaAyarAcik" title="Saha ayarları">
+          <i data-lucide="settings" class="h-4 w-4"></i>
+        </button>
       </div>
     </div>
 
@@ -303,7 +348,7 @@
               <label class="etiket" :for="'k_' + a.alan" x-text="a.ad"></label>
               <button type="button" tabindex="-1" class="text-[.7rem] font-semibold text-emerald-700 hover:underline disabled:opacity-50"
                       :disabled="kantarOkunan !== ''" @click="kantardanOku(a.alan)"
-                      x-text="kantarOkunan === a.alan ? 'okunuyor…' : `⚖ Oku (${a.tus})`"></button>
+                      x-text="kantarOkunan === a.alan ? 'okunuyor…' : `Oku (${a.tus})`"></button>
             </div>
             <div class="relative">
               <input :id="'k_' + a.alan" type="number" step="0.01" min="0" inputmode="decimal"
@@ -312,8 +357,8 @@
                      :class="[hata(a.alan + '_kg') && 'girdi-hata', kantar[a.alan + '_kaynagi'] === 'SCALE' && 'bg-emerald-50 border-emerald-300 text-emerald-900']">
               <span class="birim">kg</span>
             </div>
-            <p class="mt-1 text-[.7rem]" x-show="kantar[a.alan + '_kaynagi'] === 'SCALE'">
-              <span class="text-emerald-700 font-semibold">🔒 Kantardan</span>
+            <p class="mt-1 text-[.7rem] flex items-center gap-1" x-show="kantar[a.alan + '_kaynagi'] === 'SCALE'">
+              <span class="text-emerald-700 font-semibold inline-flex items-center gap-1"><i data-lucide="lock" class="h-3 w-3"></i>Kantardan</span>
               <button type="button" tabindex="-1" class="ml-1 text-stone-500 underline" @click="agirlikKilidiAc(a.alan)">elle düzelt</button>
             </p>
             <p class="hata-yazi" x-text="hata(a.alan + '_kg')"></p>
@@ -326,10 +371,10 @@
           <p class="mt-1 text-[.7rem] text-stone-500" x-text="`× ${ayarlar.cuval_darasi || 0} kg = ${kg(cuvalDarasiToplam)}`"></p>
           <p class="hata-yazi" x-text="hata('cuval_sayisi')"></p>
         </div>
-        <div class="rounded-xl bg-gradient-to-br from-emerald-50 to-lime-50 border border-emerald-200/70 px-3 py-2 transition-shadow"
+        <div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 transition-colors"
              x-effect="netKg; if (netKg !== null) parlat($el)">
-          <p class="text-xs font-medium text-emerald-700">Net</p>
-          <p class="text-xl font-bold text-emerald-800 tabular-nums" x-text="netKg !== null ? kg(netKg) : '—'"></p>
+          <p class="text-xs font-medium text-slate-600">Net</p>
+          <p class="text-xl font-bold text-[#14532D] tabular-nums" x-text="netKg !== null ? kg(netKg) : '—'"></p>
         </div>
       </div>
       <p class="hata-yazi" x-text="hata('istek')"></p>
@@ -420,9 +465,8 @@
 
   <!-- Canlı hesaplama -->
   <aside class="lg:col-span-2">
-    <div class="panel-kutu rounded-2xl lg:sticky lg:top-24 space-y-4 relative overflow-hidden"
+    <div class="panel-kutu lg:sticky lg:top-20 space-y-4 relative overflow-hidden"
          x-effect="onizleme; if (onizleme) parlat($el)">
-      <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-fistik-500 to-amber-400"></div>
       <div class="flex items-center justify-between">
         <h2 class="baslik">Tahmini Hakediş</h2>
         <span class="text-xs font-semibold rounded-full px-2.5 py-1 inline-flex items-center gap-1.5"
@@ -474,9 +518,9 @@
               <dt>Avans mahsubu</dt><dd class="tabular-nums" x-text="'− ' + tl(onizleme.avans_mahsubu)"></dd>
             </div>
           </dl>
-          <div class="rounded-xl bg-gradient-to-br from-emerald-600 to-fistik-600 text-white px-4 py-3 flex items-baseline justify-between shadow-md shadow-emerald-900/10">
-            <span class="text-sm text-emerald-50/90">Tahmini net ödeme</span>
-            <span class="text-2xl font-bold tabular-nums" x-effect="onizleme.tahmini_net_odenecek; parlat($el, 'sayi-parla')"
+          <div class="rounded-lg bg-[#14532D] text-white px-4 py-3 flex items-baseline justify-between">
+            <span class="text-sm text-emerald-100">Tahmini net ödeme</span>
+            <span class="text-xl font-bold tabular-nums" x-effect="onizleme.tahmini_net_odenecek; parlat($el, 'sayi-parla')"
                   x-text="tl(anim.net)"></span>
           </div>
           <template x-for="u in onizleme.uyarilar">
@@ -496,10 +540,10 @@
       <span class="text-sm text-stone-500" x-text="`${tartimlar.length} kayıt`"></span>
     </div>
     <!-- Gün sonu: Excel'de açılan CSV (teslimatlar, kasa, kalan hakediş, silo girişleri) -->
-    <div class="flex items-center gap-2" x-show="kimlikDogrulama">
+    <div class="flex flex-wrap items-center gap-2" x-show="kimlikDogrulama">
       <input type="date" x-model="gunSonuTarihi" :max="bugunIso()" aria-label="Rapor günü" class="girdi py-1.5 text-sm w-40">
       <button type="button" class="btn-ikincil text-sm" @click="gunSonuIndir()" :disabled="gunSonuIniyor">
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+        <i data-lucide="download" class="h-4 w-4"></i>
         <span x-text="gunSonuIniyor ? 'Hazırlanıyor…' : 'Gün Sonu Raporu Al'"></span>
       </button>
     </div>
@@ -584,12 +628,15 @@
               <p class="text-xs text-stone-500 font-mono mt-0.5" x-show="secili.banka_hesaplari.length"
                  x-text="secili.banka_hesaplari[0] && `${secili.banka_hesaplari[0].banka_adi} · ${ibanYaz(secili.banka_hesaplari[0].iban)}`"></p>
             </div>
-            <div class="ml-auto flex gap-2">
+            <div class="ml-auto flex flex-wrap gap-2">
               <button class="btn-ikincil" x-show="kimlikDogrulama" @click="dokumAc()" title="Yazdırılabilir / PDF cari hesap dökümü">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.63a3.38 3.38 0 0 0-3.38-3.37h-1.5A1.13 1.13 0 0 1 13.5 7.13v-1.5a3.38 3.38 0 0 0-3.38-3.38H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.63c-.62 0-1.13.5-1.13 1.13v17.25c0 .62.5 1.12 1.13 1.12h12.75c.62 0 1.12-.5 1.12-1.12V11.25a9 9 0 0 0-9-9Z"/></svg>
+                <i data-lucide="file-text" class="h-4 w-4"></i>
                 Cari Hesap Ekstresi Al
               </button>
-              <button class="btn-ikincil" @click="avansModalAc()" :disabled="!yetkili('avans_ver')" :title="yetkiYok('avans_ver')">Avans Ver</button>
+              <button class="btn-ikincil" @click="avansModalAc()" :disabled="!yetkili('avans_ver')" :title="yetkiYok('avans_ver')">
+                <i data-lucide="coins" class="h-4 w-4"></i>
+                Avans Ver
+              </button>
             </div>
           </div>
 
@@ -650,7 +697,7 @@
                             x-text="t.emanet && !t.hakedis_id ? (Number(t.emanet_kalan_kg) > 0 ? 'Emanette' : 'Tamamı satıldı') : durumAd(t.hakedis_durumu)"></span>
                     </td>
                     <td class="text-right">
-                      <button class="btn-kucuk bg-gradient-to-br from-amber-500 to-amber-600" x-show="t.emanet && !t.hakedis_id && Number(t.emanet_kalan_kg) > 0" @click="emanetCevirAc(t)"
+                      <button class="btn-kucuk bg-amber-700 hover:bg-amber-800" x-show="t.emanet && !t.hakedis_id && Number(t.emanet_kalan_kg) > 0" @click="emanetCevirAc(t)"
                               :disabled="!yetkili('emanet_cevir')" :title="yetkiYok('emanet_cevir')">Satışa Çevir</button>
                       <button class="btn-kucuk" x-show="t.hakedis_id && Number(t.kalan) > 0" @click="odemeModalAc(t)" :disabled="!yetkili('odeme_yap')" :title="yetkiYok('odeme_yap')">Ödeme Yap</button>
                     </td>
@@ -872,9 +919,7 @@
   <form x-ref="sevkForm" class="lg:col-span-3 panel-kutu space-y-6" @submit.prevent="sevkiyatKaydet()" @keydown="kantarTus($event)">
     <div class="flex items-center justify-between gap-3 flex-wrap">
       <h2 class="baslik flex items-center gap-2">
-        <span class="ikon-kutu h-8 w-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600">
-          <svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.38a1.13 1.13 0 0 1-1.13-1.13V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.13c.62 0 1.13-.5 1.13-1.13v-5.07a2.25 2.25 0 0 0-.44-1.34l-2.71-3.62a1.13 1.13 0 0 0-.9-.44H14.25M16.5 18.75h-2.25m0-11.25v11.25m0-11.25V4.88c0-.62-.5-1.13-1.13-1.13H3.38c-.62 0-1.13.5-1.13 1.13v9.37m12 0H2.25"/></svg>
-        </span>
+        <i data-lucide="truck" class="h-4 w-4 text-[#14532D]"></i>
         Satış ve Sevkiyat
       </h2>
       <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold"
@@ -933,7 +978,7 @@
               <label class="etiket" :for="'s_' + a.alan" x-text="a.ad"></label>
               <button type="button" tabindex="-1" class="text-[.7rem] font-semibold text-emerald-700 hover:underline disabled:opacity-50"
                       :disabled="kantarOkunan !== ''" @click="kantardanOku(a.alan)"
-                      x-text="kantarOkunan === a.alan ? 'okunuyor…' : `⚖ Oku (${a.tus})`"></button>
+                      x-text="kantarOkunan === a.alan ? 'okunuyor…' : `Oku (${a.tus})`"></button>
             </div>
             <div class="relative">
               <input :id="'s_' + a.alan" type="number" step="0.01" min="0" inputmode="decimal"
@@ -942,16 +987,16 @@
                      :class="[hata(a.alan + '_kg') && 'girdi-hata', sevk[a.alan + '_kaynagi'] === 'SCALE' && 'bg-emerald-50 border-emerald-300 text-emerald-900']">
               <span class="birim">kg</span>
             </div>
-            <p class="mt-1 text-[.7rem]" x-show="sevk[a.alan + '_kaynagi'] === 'SCALE'">
-              <span class="text-emerald-700 font-semibold">🔒 Kantardan</span>
+            <p class="mt-1 text-[.7rem] flex items-center gap-1" x-show="sevk[a.alan + '_kaynagi'] === 'SCALE'">
+              <span class="text-emerald-700 font-semibold inline-flex items-center gap-1"><i data-lucide="lock" class="h-3 w-3"></i>Kantardan</span>
               <button type="button" tabindex="-1" class="ml-1 text-stone-500 underline" @click="agirlikKilidiAc(a.alan)">elle düzelt</button>
             </p>
             <p class="hata-yazi" x-text="hata(a.alan + '_kg')"></p>
           </div>
         </template>
-        <div class="rounded-xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200/70 px-3 py-2">
-          <p class="text-xs font-medium text-amber-800">Net çıkış</p>
-          <p class="text-xl font-bold text-amber-900 tabular-nums" x-text="sevkNetKg !== null ? kg(sevkNetKg) : '—'"></p>
+        <div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2">
+          <p class="text-xs font-medium text-slate-600">Net çıkış</p>
+          <p class="text-xl font-bold text-slate-900 tabular-nums" x-text="sevkNetKg !== null ? kg(sevkNetKg) : '—'"></p>
         </div>
       </div>
       <p class="hata-yazi" x-text="hata('istek')"></p>
@@ -1489,10 +1534,12 @@
 </div>
     </section>
 
-    <footer class="pt-2 pb-4 text-center text-xs text-stone-400">
-      Siirt Fıstığı Alım ve Üretici Ödeme Sistemi · v2.14.0 · çevrimdışı çalışır
+    <footer class="pt-4 pb-2 text-center text-xs text-stone-400">
+      Siirt Fıstığı Alım ve Üretici Ödeme Sistemi · v2.17.0 · çevrimdışı çalışır
     </footer>
-  </main>
+      </main>
+    </div>
+  </div>
 
   <div x-show="modal" x-transition.opacity class="modal-katman fixed inset-0 z-40 bg-stone-900/40 flex items-start sm:items-center justify-center p-4 overflow-y-auto"
      @keydown.escape.window="modal = null" @click.self="modal = null">
@@ -2198,41 +2245,79 @@
     </div>
   </div>
 </div>
-  <!-- ─── Giriş ekranı (yalnızca kimlik doğrulamalı sunucuda: Java sürümü) ─── -->
+  <!-- ─── Giriş ekranı: masaüstü öncelikli iki kolonlu kurumsal düzen ─── -->
 <div x-show="girisGerekli" x-transition.opacity class="fixed inset-0 z-50 overflow-y-auto giris-zemin">
-  <div class="min-h-full flex items-center justify-center p-4 sm:p-8">
-    <div class="w-full max-w-4xl grid lg:grid-cols-5 gap-6 items-stretch">
+  <div class="min-h-screen grid lg:grid-cols-12">
 
-      <!-- Sol: tanıtım -->
-      <div class="serit lg:col-span-2 p-8 flex-col" :class="girisModu === 'sorgu' ? 'hidden lg:flex' : 'flex'">
-        <img src="/static/img/foto/dalda-fistik.webp" alt="" class="serit-foto" width="480" height="640"
-             fetchpriority="high" decoding="async">
-        <div class="serit-perde serit-perde-dikey"></div>
-        <img src="/static/img/logo.svg" alt="Siirt Fıstığı amblemi" class="amblem relative z-10 h-14 w-14">
-        <div class="relative z-10 mt-6">
-          <p class="text-xs font-semibold uppercase tracking-[.2em] text-amber-200">Siirt · Fıstık Alım Merkezi</p>
-          <h1 class="mt-2 text-2xl font-bold leading-tight">Alım ve Üretici Ödeme Sistemi</h1>
-          <p class="mt-3 text-sm text-emerald-50/90 leading-relaxed">
-            Kantar tartımı, kalite analizi, günlük fiyat, hakediş, avans ve ödemeler tek sistemde.
-            Her kullanıcı yalnızca kendi rolünün işlemlerini yapabilir.
-          </p>
+    <!-- Sol kolon: sade, kurumsal koyu arduvaz tanıtım -->
+    <div class="hidden lg:flex lg:col-span-5 flex-col justify-between bg-[#0F172A] text-white p-10 xl:p-14 border-r border-slate-800">
+      <div class="flex items-center gap-3">
+        <img src="/static/img/logo.svg" alt="Siirt Fıstığı" class="h-9 w-9 rounded-md border border-slate-700 bg-white/5 p-0.5">
+        <div>
+          <p class="text-sm font-bold tracking-tight text-white">Siirt Fıstığı ERP</p>
+          <p class="text-xs text-slate-400">Alım, Kantar ve Finans Yönetimi</p>
         </div>
-        <ul class="relative z-10 mt-auto pt-8 space-y-2 text-sm text-emerald-50/90">
-          <li class="flex items-center gap-2"><span class="text-amber-200">✓</span> Tartım anında kilitlenen fiyat</li>
-          <li class="flex items-center gap-2"><span class="text-amber-200">✓</span> Otomatik avans mahsubu</li>
-          <li class="flex items-center gap-2"><span class="text-amber-200">✓</span> Rol bazlı yetkilendirme</li>
-        </ul>
-        <p class="foto-kunye relative z-10 mt-4">Fotoğraf: Sarah Stierch · CC BY 4.0</p>
       </div>
 
-      <!-- Sağ: giriş formu ve demo hesapları -->
-      <div x-show="girisModu === 'giris'" class="panel-kutu lg:col-span-3 p-6 sm:p-8 space-y-6">
+      <div class="max-w-md space-y-6">
         <div>
-          <h2 class="text-xl font-bold text-stone-900">Giriş yap</h2>
-          <p class="text-sm text-stone-500 mt-1">Kullanıcı adınız ve şifrenizle oturum açın.</p>
+          <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Kurumsal Yönetim Platformu</p>
+          <h1 class="mt-2 text-3xl font-bold tracking-tight text-white leading-snug">
+            Alım ve Üretici Ödeme Sistemi
+          </h1>
+          <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+            Kantar tartımı, kalite analizi, günlük fiyatlandırma, hakediş, avans mahsubu ve depo sevkiyat süreçleri tek merkezden yönetilir.
+          </p>
         </div>
 
-        <form class="space-y-4" @submit.prevent="girisYap()">
+        <ul class="space-y-3 border-t border-slate-800 pt-6 text-sm text-slate-300">
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="check" class="h-4 w-4 text-emerald-400 shrink-0"></i>
+            <span>Tartım anında kilitlenen günlük fiyatlar</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="check" class="h-4 w-4 text-emerald-400 shrink-0"></i>
+            <span>Otomatik avans mahsubu ve cari hesap takibi</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="check" class="h-4 w-4 text-emerald-400 shrink-0"></i>
+            <span>Rol bazlı yetkilendirme ve denetim kaydı</span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="text-xs text-slate-500">Siirt Fıstığı Alım Merkezi · v2.17.0</p>
+    </div>
+
+    <!-- Sağ kolon: geniş merkezli form alanı + sağ üstte Gece/Gündüz modu -->
+    <div class="lg:col-span-7 flex flex-col justify-center p-6 sm:p-10 lg:p-14 relative">
+      <!-- Sağ üst: Gece / Gündüz Modu geçişi -->
+      <div class="absolute top-4 right-4 sm:top-6 sm:right-6 flex items-center gap-2">
+        <button type="button" @click="temaDegistir()" class="btn-ikincil text-xs py-1.5 px-2.5"
+                :title="koyuTema ? 'Gündüz moduna geç' : 'Gece moduna geç'">
+          <i x-show="!koyuTema" data-lucide="moon" class="h-4 w-4"></i>
+          <i x-show="koyuTema" data-lucide="sun" class="h-4 w-4 text-amber-400"></i>
+          <span x-text="koyuTema ? 'Gündüz Modu' : 'Gece Modu'"></span>
+        </button>
+      </div>
+
+      <!-- Mobil marka başlığı -->
+      <div class="flex items-center gap-2.5 mb-6 lg:hidden">
+        <img src="/static/img/logo.svg" alt="Siirt Fıstığı" class="amblem">
+        <div>
+          <p class="text-sm font-bold text-stone-900">Siirt Fıstığı ERP</p>
+          <p class="text-xs text-stone-500">Alım ve Üretici Ödeme Sistemi</p>
+        </div>
+      </div>
+
+      <!-- Giriş formu -->
+      <div x-show="girisModu === 'giris'" class="w-full max-w-md mx-auto space-y-5">
+        <div>
+          <h2 class="text-2xl font-bold text-stone-900 tracking-tight">Oturum Aç</h2>
+          <p class="text-sm text-stone-500 mt-1">Devam etmek için kullanıcı adınızı ve şifrenizi girin.</p>
+        </div>
+
+        <form class="panel-kutu p-5 sm:p-6 space-y-4" @submit.prevent="girisYap()">
           <div>
             <label class="etiket" for="kullanici_adi">Kullanıcı adı</label>
             <input id="kullanici_adi" x-model="girisForm.kullanici_adi" autocomplete="username" class="girdi">
@@ -2241,48 +2326,46 @@
             <label class="etiket" for="sifre">Şifre</label>
             <input id="sifre" type="password" x-model="girisForm.sifre" autocomplete="current-password" class="girdi">
           </div>
-          <p x-show="girisHata" x-text="girisHata" class="text-sm rounded-lg bg-rose-50 text-rose-700 px-3 py-2"></p>
-          <p x-show="girisBilgi" x-text="girisBilgi" class="text-sm rounded-lg bg-emerald-50 text-emerald-800 px-3 py-2"></p>
-          <button type="submit" class="btn-birincil w-full h-11" :disabled="girisYapiliyor">
+          <p x-show="girisHata" x-text="girisHata" class="text-xs rounded border border-rose-200 bg-rose-50 text-rose-700 px-3 py-2"></p>
+          <p x-show="girisBilgi" x-text="girisBilgi" class="text-xs rounded border border-emerald-200 bg-emerald-50 text-emerald-800 px-3 py-2"></p>
+          <button type="submit" class="btn-birincil w-full h-10" :disabled="girisYapiliyor">
+            <i data-lucide="log-in" class="h-4 w-4"></i>
             <span x-text="girisYapiliyor ? 'Giriş yapılıyor…' : 'Giriş yap'"></span>
           </button>
-          <p class="text-sm text-center text-stone-500">
-            Hesabınız yok mu? <button type="button" class="link text-sm" @click="talepEkraniAc()">Hesap talep edin</button>
-          </p>
         </form>
 
-        <button type="button" x-show="sorguVar" @click="sorguEkraniAc()"
-                class="w-full rounded-xl border border-amber-200 bg-amber-50/70 hover:bg-amber-50 px-4 py-3 text-left flex items-center gap-3 transition">
-          <span class="h-9 w-9 shrink-0 rounded-lg bg-amber-500 text-white flex items-center justify-center">₺</span>
-          <span><span class="block font-semibold text-sm text-amber-900">Üretici Bakiye ve Emanet Sorgula</span>
-            <span class="block text-xs text-amber-800/80">Şifresiz: T.C. Kimlik No + telefonun son 4 hanesi</span></span>
-        </button>
+        <div class="flex items-center justify-between text-xs text-stone-500">
+          <button type="button" x-show="sorguVar" @click="sorguEkraniAc()" class="inline-flex items-center gap-1.5 font-semibold text-stone-700 hover:underline">
+            <i data-lucide="search" class="h-3.5 w-3.5"></i>
+            Üretici Bakiye Sorgula
+          </button>
+          <button type="button" class="link text-xs" @click="talepEkraniAc()">Hesap talep et</button>
+        </div>
 
+        <!-- Kompakt açılır hızlı demo girişi -->
         <template x-if="demoHesaplar.length">
-          <div>
-            <div class="flex items-center gap-3 text-xs text-stone-400 uppercase tracking-wider">
-              <span class="h-px flex-1 bg-stone-200"></span>Demo: tek tıkla dene<span class="h-px flex-1 bg-stone-200"></span>
-            </div>
-            <div class="mt-4 grid sm:grid-cols-2 gap-3">
+          <div class="border border-[var(--kenar)] rounded-md bg-[var(--kart)]">
+            <button type="button" @click="demoAcik = !demoAcik"
+                    class="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold text-stone-600 hover:text-stone-900">
+              <span class="inline-flex items-center gap-2">
+                <i data-lucide="zap" class="h-3.5 w-3.5 text-emerald-600"></i>
+                Hızlı Demo Girişi (<span x-text="demoHesaplar.length"></span> rol)
+              </span>
+              <i data-lucide="chevron-down" class="h-4 w-4 transition-transform" :class="demoAcik && 'rotate-180'"></i>
+            </button>
+            <div x-show="demoAcik" x-transition class="px-3 pb-3 pt-1 border-t border-[var(--kenar)] flex flex-wrap gap-1.5">
               <template x-for="h in demoHesaplar" :key="h.kullanici_adi">
                 <button type="button" @click="demoGiris(h.kullanici_adi)" :disabled="girisYapiliyor"
-                        class="mini-kart text-left flex items-center gap-3 hover:border-emerald-300 disabled:opacity-50">
-                  <span class="h-10 w-10 shrink-0 rounded-xl bg-gradient-to-br text-white flex items-center justify-center font-bold text-sm shadow"
-                        :class="rolBilgisi[h.rol]?.renk" x-text="basHarfler(h.rol_adi)"></span>
-                  <span class="min-w-0">
-                    <span class="block font-semibold text-sm text-stone-800" x-text="h.rol_adi"></span>
-                    <span class="block text-xs text-stone-500" x-text="rolBilgisi[h.rol]?.aciklama"></span>
-                  </span>
-                </button>
+                        class="btn-ikincil text-xs py-1.5 px-2.5 disabled:opacity-50"
+                        :title="rolBilgisi[h.rol]?.aciklama" x-text="h.rol_adi"></button>
               </template>
             </div>
-            <p class="mt-3 text-xs text-stone-400">Demo hesapları sunum içindir; gerçek kullanımda kapatılır.</p>
           </div>
         </template>
       </div>
 
-      <!-- Sağ: üretici bakiye ve emanet sorgulama (şifresiz, T.C. + telefonun son 4 hanesi) -->
-      <div x-show="girisModu === 'sorgu'" class="panel-kutu lg:col-span-3 p-6 sm:p-8 space-y-5">
+      <!-- Üretici bakiye ve emanet sorgulama -->
+      <div x-show="girisModu === 'sorgu'" class="panel-kutu w-full max-w-md mx-auto p-6 space-y-5">
         <template x-if="!sorguSonuc">
           <form class="space-y-4" @submit.prevent="ureticiSorgula()">
             <div>
@@ -2320,8 +2403,8 @@
               <button type="button" class="btn-ghost text-xs" @click="sorguKapat()">Kapat ✕</button>
             </div>
 
-            <div class="rounded-2xl p-4 text-white"
-                 :class="Number(sorguSonuc.net_bakiye) < 0 ? 'bg-gradient-to-br from-rose-600 to-rose-700' : 'bg-gradient-to-br from-emerald-600 to-fistik-700'">
+            <div class="rounded-lg p-4 text-white"
+                 :class="Number(sorguSonuc.net_bakiye) < 0 ? 'bg-rose-700' : 'bg-[#14532D]'">
               <p class="text-sm text-white/80" x-text="Number(sorguSonuc.net_bakiye) > 0 ? 'Alacağınız (merkezin size borcu)'
                  : Number(sorguSonuc.net_bakiye) < 0 ? 'Avans borcunuz' : 'Hesabınız kapalı'"></p>
               <p class="text-3xl font-bold tabular-nums" x-text="tl(Math.abs(Number(sorguSonuc.net_bakiye)))"></p>
@@ -2364,8 +2447,8 @@
         </p>
       </div>
 
-      <!-- Sağ: hesap talebi (yönetici onaylayınca giriş yapılabilir) -->
-      <form x-show="girisModu === 'talep'" class="panel-kutu lg:col-span-3 p-6 sm:p-8 space-y-4" @submit.prevent="talepGonder()">
+      <!-- Hesap talebi -->
+      <form x-show="girisModu === 'talep'" class="panel-kutu w-full max-w-lg mx-auto p-6 space-y-4" @submit.prevent="talepGonder()">
         <div>
           <h2 class="text-xl font-bold text-stone-900">Hesap talep et</h2>
           <p class="text-sm text-stone-500 mt-1">
@@ -2424,7 +2507,7 @@
       <div x-transition:enter="transition ease-out duration-300 transform"
            x-transition:enter-start="opacity-0 translate-y-3 scale-95" x-transition:enter-end="opacity-100 translate-y-0 scale-100"
            x-transition:leave="transition ease-in duration-200" x-transition:leave-end="opacity-0 translate-x-4"
-           class="cam rounded-2xl shadow-lg px-4 py-3 text-sm"
+           class="bg-white border border-slate-200 rounded-lg shadow-sm px-4 py-3 text-sm"
            :class="t.tur === 'hata' ? 'border-rose-200' : 'border-emerald-200'">
         <div class="flex gap-2.5">
           <span class="mt-0.5 h-5 w-5 rounded-full shrink-0 flex items-center justify-center text-white text-[.65rem] font-bold"

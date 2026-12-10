@@ -6,9 +6,7 @@
         @submit.prevent="fisKesKisayol()" @keydown="kantarTus($event)">
     <div class="flex items-center justify-between gap-3 flex-wrap">
       <h2 class="baslik flex items-center gap-2">
-        <span class="ikon-kutu h-8 w-8 rounded-lg bg-gradient-to-br from-emerald-500 to-fistik-600 text-emerald-600">
-          <svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.47 0-2.87.3-4.15.84m4.15-.84c1.47 0 2.87.3 4.15.84M5.25 4.97 2.63 15.7c-.12.5.12 1.02.59 1.2a6 6 0 0 0 4.06 0c.47-.18.71-.7.59-1.2L5.25 4.97Zm13.5 0-2.62 10.72c-.12.5.12 1.02.59 1.2a6 6 0 0 0 4.06 0c.47-.18.71-.7.59-1.2L18.75 4.97ZM5.25 4.97A48.4 48.4 0 0 1 12 4.5c2.29 0 4.55.16 6.75.47"/></svg>
-        </span>
+        <i data-lucide="scale" class="h-4 w-4 text-[#14532D]"></i>
         Kantar Tartımı
       </h2>
       <!-- Kantar indikatörü bağlantısı ve saha ayarları -->
@@ -23,7 +21,9 @@
         </span>
         <button type="button" tabindex="-1" class="btn-ghost text-xs" x-show="kantarDestek"
                 @click="kantarDurum.bagli ? kantarKes() : kantarBaglan()" x-text="kantarDurum.bagli ? 'Kes' : 'Bağlan'"></button>
-        <button type="button" tabindex="-1" class="btn-ghost text-xs" @click="sahaAyarAcik = !sahaAyarAcik" title="Saha ayarları">⚙</button>
+        <button type="button" tabindex="-1" class="btn-ghost text-xs" @click="sahaAyarAcik = !sahaAyarAcik" title="Saha ayarları">
+          <i data-lucide="settings" class="h-4 w-4"></i>
+        </button>
       </div>
     </div>
 
@@ -129,7 +129,7 @@
               <label class="etiket" :for="'k_' + a.alan" x-text="a.ad"></label>
               <button type="button" tabindex="-1" class="text-[.7rem] font-semibold text-emerald-700 hover:underline disabled:opacity-50"
                       :disabled="kantarOkunan !== ''" @click="kantardanOku(a.alan)"
-                      x-text="kantarOkunan === a.alan ? 'okunuyor…' : `⚖ Oku (${a.tus})`"></button>
+                      x-text="kantarOkunan === a.alan ? 'okunuyor…' : `Oku (${a.tus})`"></button>
             </div>
             <div class="relative">
               <input :id="'k_' + a.alan" type="number" step="0.01" min="0" inputmode="decimal"
@@ -138,8 +138,8 @@
                      :class="[hata(a.alan + '_kg') && 'girdi-hata', kantar[a.alan + '_kaynagi'] === 'SCALE' && 'bg-emerald-50 border-emerald-300 text-emerald-900']">
               <span class="birim">kg</span>
             </div>
-            <p class="mt-1 text-[.7rem]" x-show="kantar[a.alan + '_kaynagi'] === 'SCALE'">
-              <span class="text-emerald-700 font-semibold">🔒 Kantardan</span>
+            <p class="mt-1 text-[.7rem] flex items-center gap-1" x-show="kantar[a.alan + '_kaynagi'] === 'SCALE'">
+              <span class="text-emerald-700 font-semibold inline-flex items-center gap-1"><i data-lucide="lock" class="h-3 w-3"></i>Kantardan</span>
               <button type="button" tabindex="-1" class="ml-1 text-stone-500 underline" @click="agirlikKilidiAc(a.alan)">elle düzelt</button>
             </p>
             <p class="hata-yazi" x-text="hata(a.alan + '_kg')"></p>
@@ -152,10 +152,10 @@
           <p class="mt-1 text-[.7rem] text-stone-500" x-text="`× ${ayarlar.cuval_darasi || 0} kg = ${kg(cuvalDarasiToplam)}`"></p>
           <p class="hata-yazi" x-text="hata('cuval_sayisi')"></p>
         </div>
-        <div class="rounded-xl bg-gradient-to-br from-emerald-50 to-lime-50 border border-emerald-200/70 px-3 py-2 transition-shadow"
+        <div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 transition-colors"
              x-effect="netKg; if (netKg !== null) parlat($el)">
-          <p class="text-xs font-medium text-emerald-700">Net</p>
-          <p class="text-xl font-bold text-emerald-800 tabular-nums" x-text="netKg !== null ? kg(netKg) : '—'"></p>
+          <p class="text-xs font-medium text-slate-600">Net</p>
+          <p class="text-xl font-bold text-[#14532D] tabular-nums" x-text="netKg !== null ? kg(netKg) : '—'"></p>
         </div>
       </div>
       <p class="hata-yazi" x-text="hata('istek')"></p>
@@ -246,9 +246,8 @@
 
   <!-- Canlı hesaplama -->
   <aside class="lg:col-span-2">
-    <div class="panel-kutu rounded-2xl lg:sticky lg:top-24 space-y-4 relative overflow-hidden"
+    <div class="panel-kutu lg:sticky lg:top-20 space-y-4 relative overflow-hidden"
          x-effect="onizleme; if (onizleme) parlat($el)">
-      <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-fistik-500 to-amber-400"></div>
       <div class="flex items-center justify-between">
         <h2 class="baslik">Tahmini Hakediş</h2>
         <span class="text-xs font-semibold rounded-full px-2.5 py-1 inline-flex items-center gap-1.5"
@@ -300,9 +299,9 @@
               <dt>Avans mahsubu</dt><dd class="tabular-nums" x-text="'− ' + tl(onizleme.avans_mahsubu)"></dd>
             </div>
           </dl>
-          <div class="rounded-xl bg-gradient-to-br from-emerald-600 to-fistik-600 text-white px-4 py-3 flex items-baseline justify-between shadow-md shadow-emerald-900/10">
-            <span class="text-sm text-emerald-50/90">Tahmini net ödeme</span>
-            <span class="text-2xl font-bold tabular-nums" x-effect="onizleme.tahmini_net_odenecek; parlat($el, 'sayi-parla')"
+          <div class="rounded-lg bg-[#14532D] text-white px-4 py-3 flex items-baseline justify-between">
+            <span class="text-sm text-emerald-100">Tahmini net ödeme</span>
+            <span class="text-xl font-bold tabular-nums" x-effect="onizleme.tahmini_net_odenecek; parlat($el, 'sayi-parla')"
                   x-text="tl(anim.net)"></span>
           </div>
           <template x-for="u in onizleme.uyarilar">
@@ -322,10 +321,10 @@
       <span class="text-sm text-stone-500" x-text="`${tartimlar.length} kayıt`"></span>
     </div>
     <!-- Gün sonu: Excel'de açılan CSV (teslimatlar, kasa, kalan hakediş, silo girişleri) -->
-    <div class="flex items-center gap-2" x-show="kimlikDogrulama">
+    <div class="flex flex-wrap items-center gap-2" x-show="kimlikDogrulama">
       <input type="date" x-model="gunSonuTarihi" :max="bugunIso()" aria-label="Rapor günü" class="girdi py-1.5 text-sm w-40">
       <button type="button" class="btn-ikincil text-sm" @click="gunSonuIndir()" :disabled="gunSonuIniyor">
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+        <i data-lucide="download" class="h-4 w-4"></i>
         <span x-text="gunSonuIniyor ? 'Hazırlanıyor…' : 'Gün Sonu Raporu Al'"></span>
       </button>
     </div>

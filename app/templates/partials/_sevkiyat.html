@@ -5,9 +5,7 @@
   <form x-ref="sevkForm" class="lg:col-span-3 panel-kutu space-y-6" @submit.prevent="sevkiyatKaydet()" @keydown="kantarTus($event)">
     <div class="flex items-center justify-between gap-3 flex-wrap">
       <h2 class="baslik flex items-center gap-2">
-        <span class="ikon-kutu h-8 w-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600">
-          <svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.38a1.13 1.13 0 0 1-1.13-1.13V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.13c.62 0 1.13-.5 1.13-1.13v-5.07a2.25 2.25 0 0 0-.44-1.34l-2.71-3.62a1.13 1.13 0 0 0-.9-.44H14.25M16.5 18.75h-2.25m0-11.25v11.25m0-11.25V4.88c0-.62-.5-1.13-1.13-1.13H3.38c-.62 0-1.13.5-1.13 1.13v9.37m12 0H2.25"/></svg>
-        </span>
+        <i data-lucide="truck" class="h-4 w-4 text-[#14532D]"></i>
         Satış ve Sevkiyat
       </h2>
       <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold"
@@ -66,7 +64,7 @@
               <label class="etiket" :for="'s_' + a.alan" x-text="a.ad"></label>
               <button type="button" tabindex="-1" class="text-[.7rem] font-semibold text-emerald-700 hover:underline disabled:opacity-50"
                       :disabled="kantarOkunan !== ''" @click="kantardanOku(a.alan)"
-                      x-text="kantarOkunan === a.alan ? 'okunuyor…' : `⚖ Oku (${a.tus})`"></button>
+                      x-text="kantarOkunan === a.alan ? 'okunuyor…' : `Oku (${a.tus})`"></button>
             </div>
             <div class="relative">
               <input :id="'s_' + a.alan" type="number" step="0.01" min="0" inputmode="decimal"
@@ -75,16 +73,16 @@
                      :class="[hata(a.alan + '_kg') && 'girdi-hata', sevk[a.alan + '_kaynagi'] === 'SCALE' && 'bg-emerald-50 border-emerald-300 text-emerald-900']">
               <span class="birim">kg</span>
             </div>
-            <p class="mt-1 text-[.7rem]" x-show="sevk[a.alan + '_kaynagi'] === 'SCALE'">
-              <span class="text-emerald-700 font-semibold">🔒 Kantardan</span>
+            <p class="mt-1 text-[.7rem] flex items-center gap-1" x-show="sevk[a.alan + '_kaynagi'] === 'SCALE'">
+              <span class="text-emerald-700 font-semibold inline-flex items-center gap-1"><i data-lucide="lock" class="h-3 w-3"></i>Kantardan</span>
               <button type="button" tabindex="-1" class="ml-1 text-stone-500 underline" @click="agirlikKilidiAc(a.alan)">elle düzelt</button>
             </p>
             <p class="hata-yazi" x-text="hata(a.alan + '_kg')"></p>
           </div>
         </template>
-        <div class="rounded-xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200/70 px-3 py-2">
-          <p class="text-xs font-medium text-amber-800">Net çıkış</p>
-          <p class="text-xl font-bold text-amber-900 tabular-nums" x-text="sevkNetKg !== null ? kg(sevkNetKg) : '—'"></p>
+        <div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2">
+          <p class="text-xs font-medium text-slate-600">Net çıkış</p>
+          <p class="text-xl font-bold text-slate-900 tabular-nums" x-text="sevkNetKg !== null ? kg(sevkNetKg) : '—'"></p>
         </div>
       </div>
       <p class="hata-yazi" x-text="hata('istek')"></p>

@@ -8,6 +8,7 @@ const ON_YUKLE = [
   '/static/js/app.js?v={{ surum }}',
   '/static/vendor/tailwindcss-3.4.5.js',
   '/static/vendor/alpinejs-3.14.1.min.js',
+  '/static/vendor/lucide.min.js',
   '/static/vendor/fonts/inter-latin-ext-wght-normal.woff2',
   '/static/img/logo.svg',
   '/static/img/fistik-desen.svg',

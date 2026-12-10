@@ -251,15 +251,31 @@ const bosUretici = () => ({
 document.addEventListener('alpine:init', () => {
   Alpine.data('panel', () => ({
     sekmeler: [
-      { id: 'kantar', ad: 'Kantar & Teslimat', ikon: '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25M5.25 4.97 2.63 15.7a6 6 0 0 0 5.25 1.56L5.25 4.97Zm13.5 0-2.62 10.72a6 6 0 0 0 5.25 1.56L18.75 4.97ZM5.25 4.97A48.4 48.4 0 0 1 18.75 4.97"/></svg>' },
-      { id: 'uretici', ad: 'Üretici & Finans', ikon: '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.13a9.38 9.38 0 0 0 2.63.37 9.34 9.34 0 0 0 4.12-.95 4.13 4.13 0 0 0-7.53-2.49M15 19.13v-.01c0-1.11-.29-2.16-.79-3.07M15 19.13v.11A12.32 12.32 0 0 1 8.62 21c-2.33 0-4.51-.65-6.37-1.76v-.11a6.38 6.38 0 0 1 11.96-3.08M12 6.38a3.38 3.38 0 1 1-6.75 0 3.38 3.38 0 0 1 6.75 0Zm8.25 2.25a2.63 2.63 0 1 1-5.25 0 2.63 2.63 0 0 1 5.25 0Z"/></svg>' },
-      { id: 'fiyat', ad: 'Fiyat & Depo', ikon: '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.13C3 12.5 3.5 12 4.13 12h2.25c.62 0 1.12.5 1.12 1.13v6.75C7.5 20.5 7 21 6.38 21H4.13C3.5 21 3 20.5 3 19.88v-6.75ZM9.75 8.63c0-.63.5-1.13 1.13-1.13h2.25c.62 0 1.12.5 1.12 1.13v11.25c0 .62-.5 1.12-1.12 1.12h-2.25c-.63 0-1.13-.5-1.13-1.12V8.63ZM16.5 4.13c0-.63.5-1.13 1.13-1.13h2.25C20.5 3 21 3.5 21 4.13v15.75c0 .62-.5 1.12-1.12 1.12h-2.25c-.63 0-1.13-.5-1.13-1.12V4.13Z"/></svg>' },
-      { id: 'sevkiyat', ad: 'Sevkiyat', yalnizJava: true, ikon: '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.38a1.13 1.13 0 0 1-1.13-1.13V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.13c.62 0 1.13-.5 1.13-1.13v-5.07a2.25 2.25 0 0 0-.44-1.34l-2.71-3.62a1.13 1.13 0 0 0-.9-.44H14.25M16.5 18.75h-2.25m0-11.25v11.25m0-11.25V4.88c0-.62-.5-1.13-1.13-1.13H3.38c-.62 0-1.13.5-1.13 1.13v9.37m12 0H2.25"/></svg>' },
-      { id: 'alicilar', ad: 'Alıcılar', yalnizJava: true, ikon: '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.8 2.1c.73.2 1.45-.34 1.45-1.1V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.38c0-.62.5-1.12 1.13-1.12H20.25M2.25 6v9m18-10.5v.75c0 .41.34.75.75.75h.75m-1.5-1.5h.38c.62 0 1.12.5 1.12 1.13v9.75c0 .62-.5 1.12-1.12 1.12h-.38m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.38c-.62 0-1.12-.5-1.12-1.12V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.01v.01H18v-.01Zm-12 0h.01v.01H6v-.01Z"/></svg>' },
-      { id: 'raporlar', ad: 'Raporlar', yetki: 'rapor_analiz', ikon: '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v16.5A1.5 1.5 0 0 0 4.5 21H21M7.5 15l3.75-4.5 3 3L19.5 7.5"/></svg>' },
-      { id: 'kullanicilar', ad: 'Kullanıcılar', yetki: 'kullanici_yonet', ikon: '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.13a3.38 3.38 0 1 1-6.75 0 3.38 3.38 0 0 1 6.75 0ZM3 19.24v-.12a6.38 6.38 0 0 1 12.75 0v.12A12.32 12.32 0 0 1 9.37 21 12.3 12.3 0 0 1 3 19.24Z"/></svg>' },
+      { id: 'kantar', ad: 'Kantar & Teslimat', ikon: '<i data-lucide="scale" class="h-4 w-4"></i>' },
+      { id: 'uretici', ad: 'Üretici & Finans', ikon: '<i data-lucide="users" class="h-4 w-4"></i>' },
+      { id: 'fiyat', ad: 'Fiyat & Depo', ikon: '<i data-lucide="bar-chart-3" class="h-4 w-4"></i>' },
+      { id: 'sevkiyat', ad: 'Sevkiyat', yalnizJava: true, ikon: '<i data-lucide="truck" class="h-4 w-4"></i>' },
+      { id: 'alicilar', ad: 'Alıcılar', yalnizJava: true, ikon: '<i data-lucide="building-2" class="h-4 w-4"></i>' },
+      { id: 'raporlar', ad: 'Raporlar', yetki: 'rapor_analiz', ikon: '<i data-lucide="trending-up" class="h-4 w-4"></i>' },
+      { id: 'kullanicilar', ad: 'Kullanıcılar', yetki: 'kullanici_yonet', ikon: '<i data-lucide="user-cog" class="h-4 w-4"></i>' },
     ],
     tab: 'kantar',
+    koyuTema: localStorage.getItem('fistik_tema') === 'dark',
+    kenarCubuguDar: localStorage.getItem('fistik_sidebar_dar') === '1',
+    mobilMenuAcik: false,
+    demoAcik: false,
+    temaDegistir() {
+      this.koyuTema = !this.koyuTema;
+      document.documentElement.classList.toggle('dark', this.koyuTema);
+      localStorage.setItem('fistik_tema', this.koyuTema ? 'dark' : 'light');
+    },
+    kenarCubuguDegistir() {
+      this.kenarCubuguDar = !this.kenarCubuguDar;
+      localStorage.setItem('fistik_sidebar_dar', this.kenarCubuguDar ? '1' : '0');
+    },
+    get aktifSekmeAd() {
+      return this.sekmeler.find((s) => s.id === this.tab)?.ad || 'Panel';
+    },
     // Ekranda sayarak değişen sayılar (özet kartları ve tahmini net ödeme)
     anim: { alim: 0, brut: 0, odenen: 0, randiman: 0, net: 0 },
     _animKare: {},
@@ -354,12 +370,12 @@ document.addEventListener('alpine:init', () => {
     _sorguZamanlayici: null,
     demoHesaplar: [],
     rolBilgisi: {
-      ADMIN: { ad: 'Yönetici', aciklama: 'Tüm işlemler', sekme: 'kantar', renk: 'from-emerald-600 to-fistik-700' },
-      SCALE_OPERATOR: { ad: 'Kantar memuru', aciklama: 'Tartım ve fiş kesme', sekme: 'kantar', renk: 'from-emerald-500 to-teal-600' },
-      QUALITY: { ad: 'Kalite sorumlusu', aciklama: 'Kalite analizlerini izleme', sekme: 'kantar', renk: 'from-sky-500 to-indigo-600' },
-      ACCOUNTING: { ad: 'Muhasebe', aciklama: 'Üretici, avans ve ödeme', sekme: 'uretici', renk: 'from-teal-500 to-cyan-700' },
-      WAREHOUSE: { ad: 'Depo sorumlusu', aciklama: 'Sevkiyat ve stok', sekme: 'sevkiyat', renk: 'from-lime-500 to-fistik-600' },
-      PRICE_MANAGER: { ad: 'Fiyat yöneticisi', aciklama: 'Günlük fiyat belirleme', sekme: 'fiyat', renk: 'from-amber-400 to-amber-600' },
+      ADMIN: { ad: 'Yönetici', aciklama: 'Tüm işlemler', sekme: 'kantar', renk: 'bg-[#14532D] text-white' },
+      SCALE_OPERATOR: { ad: 'Kantar memuru', aciklama: 'Tartım ve fiş kesme', sekme: 'kantar', renk: 'bg-slate-800 text-white' },
+      QUALITY: { ad: 'Kalite sorumlusu', aciklama: 'Kalite analizlerini izleme', sekme: 'kantar', renk: 'bg-slate-700 text-white' },
+      ACCOUNTING: { ad: 'Muhasebe', aciklama: 'Üretici, avans ve ödeme', sekme: 'uretici', renk: 'bg-emerald-900 text-white' },
+      WAREHOUSE: { ad: 'Depo sorumlusu', aciklama: 'Sevkiyat ve stok', sekme: 'sevkiyat', renk: 'bg-slate-600 text-white' },
+      PRICE_MANAGER: { ad: 'Fiyat yöneticisi', aciklama: 'Günlük fiyat belirleme', sekme: 'fiyat', renk: 'bg-amber-800 text-white' },
     },
 
     // kullanıcı yönetimi
@@ -1490,3 +1506,21 @@ document.addEventListener('alpine:init', () => {
     bakiyeDurumAd(d) { return ({ ALACAKLI: 'Üreticiye borçluyuz', BORCLU: 'Üretici avans borçlu', KAPALI: 'Hesap kapalı' })[d] || ''; },
   }));
 });
+
+// Lucide ikonlarını Alpine.js dinamik şablonları dahil otomatik oluştur
+(() => {
+  let zamanlayici = null;
+  const ikonlariOlustur = () => {
+    zamanlayici = null;
+    if (window.lucide && document.querySelector('[data-lucide]')) {
+      window.lucide.createIcons({ attrs: { 'stroke-width': 2 } });
+    }
+  };
+  const planla = () => {
+    if (!zamanlayici) zamanlayici = requestAnimationFrame(ikonlariOlustur);
+  };
+  document.addEventListener('alpine:initialized', () => {
+    planla();
+    new MutationObserver(planla).observe(document.body, { childList: true, subtree: true });
+  });
+})();

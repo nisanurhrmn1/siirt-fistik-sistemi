@@ -8,23 +8,25 @@
   <!-- Tüm kütüphaneler ve görseller yerel: internet bağlantısı olmadan çalışır (app/static/) -->
   <script src="{{ url_for('static', path='vendor/tailwindcss-3.4.5.js') }}"></script>
   <script>
+    if (localStorage.getItem('fistik_tema') === 'dark') document.documentElement.classList.add('dark');
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           // Kurumsal tema: derin fıstık ağacı yeşili (#1E4620) + olgun kabuk/kehribar vurgu + soğuk gri metin.
           // Hazır ölçekler (emerald, teal, lime, stone) bu palete yeniden tanımlanır; şablonlardaki sınıflar değişmeden uyar.
           colors: {
-            emerald: { 50: '#f1f5ef', 100: '#e1eadc', 200: '#c3d5ba', 300: '#9dba90', 400: '#6f9862',
-                       500: '#4a7a3f', 600: '#2d5a27', 700: '#1e4620', 800: '#173a1a', 900: '#0f291e', 950: '#0a1c14' },
-            fistik:  { 50: '#f3f6ee', 100: '#e4ead8', 200: '#cad6b4', 300: '#a8bb85', 400: '#869e5c',
-                       500: '#6a8443', 600: '#536a34', 700: '#41532a', 800: '#344224', 900: '#2b371f' },
-            teal:    { 50: '#eff5f3', 100: '#dbe9e5', 200: '#b8d4cc', 300: '#8db9ad', 400: '#5f978a',
-                       500: '#41796d', 600: '#326157', 700: '#294f47', 800: '#20403a', 900: '#18302c', 950: '#0e1e1b' },
-            lime:    { 50: '#f6f7ec', 100: '#e9edd2', 200: '#d5dcaa', 300: '#b9c477', 400: '#9daa4e',
-                       500: '#7f8c34', 600: '#646f28', 700: '#4d5622', 800: '#3f461f', 900: '#363c1d', 950: '#1c200c' },
-            stone:   { 50: '#f7f8f6', 100: '#edf2f7', 200: '#e2e8f0', 300: '#cbd5e0', 400: '#a0aec0',
-                       500: '#718096', 600: '#4a5568', 700: '#2d3748', 800: '#1a202c', 900: '#1a202c', 950: '#11151d' },
-            kabuk:   { 50: '#fdf6f0', 100: '#fae8d8', 200: '#f2cba8', 500: '#c05621', 700: '#9c4221' },
+            emerald: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80',
+                       500: '#16a34a', 600: '#15803d', 700: '#14532d', 800: '#14532d', 900: '#0f291e', 950: '#052e16' },
+            fistik:  { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80',
+                       500: '#15803d', 600: '#166534', 700: '#14532d', 800: '#14532d', 900: '#052e16' },
+            teal:    { 50: '#f0fdfa', 100: '#ccfbf1', 200: '#99f6e4', 300: '#5eead4', 400: '#2dd4bf',
+                       500: '#0d9488', 600: '#0f766e', 700: '#115e59', 800: '#134e4a', 900: '#042f2e', 950: '#042f2e' },
+            lime:    { 50: '#f7fee7', 100: '#ecfccb', 200: '#d9f99d', 300: '#bef264', 400: '#a3e635',
+                       500: '#65a30d', 600: '#4d7c0f', 700: '#3f6212', 800: '#365314', 900: '#1a2e05', 950: '#1a2e05' },
+            stone:   { 50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 300: '#cbd5e1', 400: '#94a3b8',
+                       500: '#64748b', 600: '#475569', 700: '#334155', 800: '#1e293b', 900: '#0f172a', 950: '#020617' },
+            kabuk:   { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 500: '#b45309', 700: '#92400e' },
           },
           fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'] },
         },
@@ -34,88 +36,131 @@
   <link rel="stylesheet" href="{{ url_for('static', path='css/app.css') }}?v={{ surum }}">
   <!-- Yazdırırken kâğıt genişliği (80 / 58 mm) buraya yazılır: fisYazdir() -->
   <style id="sayfa-boyutu" media="print"></style>
+  <script defer src="{{ url_for('static', path='vendor/lucide.min.js') }}"></script>
   <script defer src="{{ url_for('static', path='js/app.js') }}?v={{ surum }}"></script>
   <script defer src="{{ url_for('static', path='vendor/alpinejs-3.14.1.min.js') }}"></script>
 </head>
 <body class="min-h-screen text-stone-600 antialiased"
       x-data="panel" x-cloak @keydown.window="kisayol($event)">
 
-  <!-- ─── Üst bar (cam efekti) ─── -->
-  <header x-show="!girisGerekli" class="ust-bar no-print sticky top-0 z-30">
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 h-[4.5rem] flex items-center gap-3">
-      <img src="{{ url_for('static', path='img/logo.svg') }}" alt="Siirt Fıstığı amblemi" class="amblem">
-      <div class="min-w-0">
-        <h1 class="font-bold leading-tight truncate text-stone-900">
-          Siirt Fıstığı <span class="text-emerald-700">Alım ve Üretici Ödeme</span> Sistemi
-        </h1>
-        <p class="text-xs text-stone-500 flex items-center gap-1.5">
-          <span class="canli-nokta text-emerald-500"></span><span x-text="saat"></span>
-        </p>
+  <!-- ─── Masaüstü Öncelikli Geniş ERP Kabuğu (Sabit Sol Kenar Çubuğu + Geniş Çalışma Alanı) ─── -->
+  <div x-show="!girisGerekli" class="min-h-screen flex no-print">
+
+    <!-- Mobil kenar çubuğu arka planı -->
+    <div x-show="mobilMenuAcik" x-transition.opacity @click="mobilMenuAcik = false"
+         class="fixed inset-0 z-40 bg-slate-950/50 lg:hidden"></div>
+
+    <!-- Sol sabit ve daraltılabilir kenar çubuğu (Sidebar) -->
+    <aside class="sidebar fixed inset-y-0 left-0 z-40 flex flex-col transition-all duration-200 lg:sticky lg:top-0 lg:h-screen shrink-0"
+           :class="[kenarCubuguDar ? 'w-16' : 'w-60', mobilMenuAcik ? 'translate-x-0' : '-translate-x-full lg:translate-x-0']">
+      <!-- Marka ve daraltma butonu -->
+      <div class="h-14 px-3 flex items-center justify-between gap-2 border-b border-[var(--sidebar-kenar)] shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0" x-show="!kenarCubuguDar">
+          <img src="{{ url_for('static', path='img/logo.svg') }}" alt="Siirt Fıstığı" class="amblem shrink-0">
+          <div class="min-w-0 leading-tight">
+            <p class="text-sm font-bold text-stone-900 truncate">Siirt Fıstığı</p>
+            <p class="text-[11px] text-stone-500 truncate">Alım & Ödeme ERP</p>
+          </div>
+        </div>
+        <img x-show="kenarCubuguDar" src="{{ url_for('static', path='img/logo.svg') }}" alt="Siirt Fıstığı" class="amblem mx-auto">
+        <button @click="kenarCubuguDegistir()" class="btn-ghost p-1.5 hidden lg:inline-flex shrink-0"
+                :title="kenarCubuguDar ? 'Menüyü genişlet' : 'Menüyü daralt'">
+          <i x-show="!kenarCubuguDar" data-lucide="panel-left-close" class="h-4 w-4"></i>
+          <i x-show="kenarCubuguDar" data-lucide="panel-left-open" class="h-4 w-4"></i>
+        </button>
       </div>
-      <div class="ml-auto flex items-center gap-1">
-        <!-- Oturumdaki kullanıcı -->
+
+      <!-- Dikey gezinme menüsü -->
+      <nav class="flex-1 overflow-y-auto p-2.5 space-y-1">
+        <template x-for="s in gorunurSekmeler" :key="s.id">
+          <button @click="tab = s.id; mobilMenuAcik = false" class="nav-item"
+                  :class="[tab === s.id ? 'nav-item-aktif' : '', kenarCubuguDar ? 'justify-center px-0' : '']"
+                  :title="kenarCubuguDar ? s.ad : ''">
+            <span class="inline-flex items-center justify-center h-4 w-4 shrink-0" x-html="s.ikon"></span>
+            <span x-show="!kenarCubuguDar" class="truncate" x-text="s.ad"></span>
+            <span x-show="s.id === 'kullanicilar' && bekleyenTalepler.length"
+                  class="ml-auto rounded px-1.5 py-0.5 bg-amber-600 text-white text-[10px] font-bold"
+                  :class="kenarCubuguDar && 'hidden'" x-text="bekleyenTalepler.length"></span>
+          </button>
+        </template>
+      </nav>
+
+      <!-- Kenar çubuğu alt kısım: API & Oturum -->
+      <div class="p-2.5 border-t border-[var(--sidebar-kenar)] space-y-1.5 shrink-0">
+        <a x-show="!kimlikDogrulama || oturum?.rol === 'ADMIN'" href="/docs" target="_blank" rel="noopener"
+           class="nav-item" :class="kenarCubuguDar && 'justify-center px-0'" title="API Dokümanı">
+          <i data-lucide="code-2" class="h-4 w-4 shrink-0"></i>
+          <span x-show="!kenarCubuguDar">API Dokümanı</span>
+        </a>
         <template x-if="oturum">
-          <div class="flex items-center gap-2 mr-1 pr-2 border-r border-stone-200">
-            <span class="avatar h-8 w-8 text-[.7rem]" x-text="basHarfler(oturum.ad_soyad)"></span>
-            <div class="hidden md:block leading-tight">
-              <p class="text-sm font-semibold text-stone-800" x-text="oturum.ad_soyad"></p>
-              <p class="text-[.7rem] font-medium text-emerald-700" x-text="oturum.rol_adi"></p>
+          <div class="pt-1.5 border-t border-[var(--sidebar-kenar)] space-y-1">
+            <div class="flex items-center gap-2.5 px-2 py-1.5" :class="kenarCubuguDar && 'justify-center px-0'">
+              <span class="avatar h-7 w-7 text-[11px] shrink-0" x-text="basHarfler(oturum.ad_soyad)"></span>
+              <div x-show="!kenarCubuguDar" class="min-w-0 leading-tight">
+                <p class="text-xs font-semibold text-stone-900 truncate" x-text="oturum.ad_soyad"></p>
+                <p class="text-[11px] text-emerald-700 truncate" x-text="oturum.rol_adi"></p>
+              </div>
             </div>
-            <button @click="sifreModalAc()" class="btn-ghost" title="Şifremi değiştir">
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.03 5.91c-.57-.1-1.17.03-1.58.44L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.82c0-.6.24-1.17.66-1.6l6.07-6.06c.41-.41.53-1.01.44-1.58A6 6 0 1 1 21.75 8.25Z"/></svg>
-              <span class="hidden lg:inline">Şifre</span>
-            </button>
-            <button @click="cikisYap()" class="btn-ghost" title="Çıkış yap">
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/></svg>
-              <span class="hidden sm:inline">Çıkış</span>
-            </button>
+            <div class="flex gap-1" :class="kenarCubuguDar && 'flex-col'">
+              <button @click="sifreModalAc()" class="btn-ghost flex-1 text-xs" :class="kenarCubuguDar && 'px-0'" title="Şifremi değiştir">
+                <i data-lucide="key-round" class="h-3.5 w-3.5"></i>
+                <span x-show="!kenarCubuguDar">Şifre</span>
+              </button>
+              <button @click="cikisYap()" class="btn-ghost flex-1 text-xs text-rose-600" :class="kenarCubuguDar && 'px-0'" title="Çıkış yap">
+                <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
+                <span x-show="!kenarCubuguDar">Çıkış</span>
+              </button>
+            </div>
           </div>
         </template>
-        <button @click="hepsiniYenile()" class="btn-ghost" title="Verileri yenile">
-          <svg class="h-4 w-4" :class="yenileniyor && 'animate-spin'" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.6m15.4 2A8 8 0 004.6 9M4.6 9H9m11 11v-5h-.6m0 0a8 8 0 01-15.4-2m15.4 2H15"/></svg>
-          <span class="hidden sm:inline">Yenile</span>
-        </button>
-        <!-- API dokümanı bağlantısı yalnızca yöneticiye (girişsiz Python prototipinde herkese) -->
-        <a x-show="!kimlikDogrulama || oturum?.rol === 'ADMIN'" href="/docs" target="_blank" rel="noopener" class="btn-ghost">
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/></svg>
-          <span class="hidden sm:inline">API</span>
-        </a>
       </div>
-    </div>
-  </header>
+    </aside>
 
-  <main x-show="!girisGerekli" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6 no-print">
+    <!-- Sağ: Üst bar + Geniş fluid çalışma alanı -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="ust-bar sticky top-0 z-30 h-14 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button @click="mobilMenuAcik = true" class="btn-ghost p-1.5 lg:hidden" title="Menüyü aç">
+            <i data-lucide="menu" class="h-5 w-5"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-semibold text-stone-900 truncate" x-text="aktifSekmeAd"></h1>
+            <p class="text-[11px] text-stone-500 flex items-center gap-1.5">
+              <span class="canli-nokta text-emerald-500"></span>
+              <span x-text="saat" class="truncate"></span>
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button @click="hepsiniYenile()" class="btn-ghost" title="Verileri yenile">
+            <span class="inline-flex" :class="yenileniyor && 'animate-spin'"><i data-lucide="refresh-cw" class="h-4 w-4"></i></span>
+            <span class="hidden sm:inline">Yenile</span>
+          </button>
+          <button @click="temaDegistir()" class="btn-ghost" :title="koyuTema ? 'Gündüz moduna geç' : 'Gece moduna geç'">
+            <i x-show="!koyuTema" data-lucide="moon" class="h-4 w-4"></i>
+            <i x-show="koyuTema" data-lucide="sun" class="h-4 w-4 text-amber-400"></i>
+            <span class="hidden md:inline" x-text="koyuTema ? 'Gündüz' : 'Gece'"></span>
+          </button>
+        </div>
+      </header>
 
-    <!-- ─── Karşılama şeridi ─── -->
-    <section class="serit px-6 py-5 sm:px-8 sm:py-6">
-      <div class="serit-gorsel hidden sm:block" aria-hidden="true">
-        <img src="{{ url_for('static', path='img/foto/kavlak-fistik.webp') }}" alt="" width="800" height="450" decoding="async">
+      <main class="flex-1 w-full px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+
+    <!-- ─── Özet başlık şeridi ─── -->
+    <section class="serit px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Siirt · Fıstık Alım Merkezi</p>
+        <h2 class="mt-0.5 text-base sm:text-lg font-semibold tracking-tight" x-text="selamlama"></h2>
       </div>
-      <span class="foto-kunye absolute right-4 bottom-2 z-10 hidden sm:block">Fotoğraf: THOR · CC BY 2.0</span>
-      <div class="relative z-10 max-w-xl">
-        <p class="text-xs font-semibold uppercase tracking-[.2em] text-amber-200">Siirt · Fıstık Alım Merkezi</p>
-        <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight" x-text="selamlama"></h2>
-        <p class="mt-1 text-sm text-emerald-50/90">
-          Bugün <span class="font-semibold text-white" x-text="ozet ? ozet.teslimat_sayisi + ' teslimat' : '—'"></span> alındı ·
-          A sınıfı fiyat <span class="font-semibold text-amber-200" x-text="fiyatAd('A')"></span>
-        </p>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500 tabular-nums">
+        <span>Bugün: <strong class="text-stone-900 font-semibold" x-text="ozet ? ozet.teslimat_sayisi + ' teslimat' : '—'"></strong></span>
+        <span class="hidden sm:inline text-stone-300">|</span>
+        <span>A sınıfı fiyat: <strong class="text-emerald-700 font-semibold" x-text="fiyatAd('A')"></strong></span>
       </div>
     </section>
 
     <!-- ─── Günlük rapor kartları ─── -->
     {% include "partials/_ozet_kartlari.html" %}
-
-    <!-- ─── Sekmeler ─── -->
-    <nav class="sekme-cubugu w-full sm:w-fit overflow-x-auto">
-      <template x-for="s in gorunurSekmeler" :key="s.id">
-        <button @click="tab = s.id" class="tab" :class="tab === s.id ? 'tab-aktif' : ''">
-          <span class="h-4 w-4" x-html="s.ikon"></span>
-          <span x-text="s.ad"></span>
-          <span x-show="s.id === 'kullanicilar' && bekleyenTalepler.length"
-                class="ml-0.5 rounded-full bg-amber-500 text-white text-[.65rem] font-bold px-1.5" x-text="bekleyenTalepler.length"></span>
-        </button>
-      </template>
-    </nav>
 
     <!-- Sekme içerikleri: girişte yumuşak kayarak belirir (çıkış anlık, iki sekme üst üste binmez) -->
     <section x-show="tab === 'kantar'"
@@ -154,10 +199,12 @@
       {% include "partials/_kullanicilar.html" %}
     </section>
 
-    <footer class="pt-2 pb-4 text-center text-xs text-stone-400">
+    <footer class="pt-4 pb-2 text-center text-xs text-stone-400">
       Siirt Fıstığı Alım ve Üretici Ödeme Sistemi · v{{ surum }} · çevrimdışı çalışır
     </footer>
-  </main>
+      </main>
+    </div>
+  </div>
 
   {% include "partials/_modallar.html" %}
   {% include "partials/_giris.html" %}
@@ -168,7 +215,7 @@
       <div x-transition:enter="transition ease-out duration-300 transform"
            x-transition:enter-start="opacity-0 translate-y-3 scale-95" x-transition:enter-end="opacity-100 translate-y-0 scale-100"
            x-transition:leave="transition ease-in duration-200" x-transition:leave-end="opacity-0 translate-x-4"
-           class="cam rounded-2xl shadow-lg px-4 py-3 text-sm"
+           class="bg-white border border-slate-200 rounded-lg shadow-sm px-4 py-3 text-sm"
            :class="t.tur === 'hata' ? 'border-rose-200' : 'border-emerald-200'">
         <div class="flex gap-2.5">
           <span class="mt-0.5 h-5 w-5 rounded-full shrink-0 flex items-center justify-center text-white text-[.65rem] font-bold"
