@@ -12,7 +12,7 @@ from jinja2 import Environment, FileSystemLoader
 
 ROOT = Path(__file__).resolve().parents[1]
 HEDEF = ROOT / "java-backend" / "src" / "main" / "resources" / "static"
-SURUM = "2.18.0"
+SURUM = "2.18.1"
 
 REDOC = """<!doctype html>
 <html lang="tr">
@@ -20,7 +20,7 @@ REDOC = """<!doctype html>
   <meta charset="utf-8">
   <title>Siirt Fıstığı Alım ve Üretici Ödeme Sistemi — ReDoc</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="/static/img/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/static/img/favicon-64.png" type="image/png">
   <style>body { margin: 0; padding: 0; }</style>
 </head>
 <body>

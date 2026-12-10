@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Siirt Fıstığı Alım Paneli</title>
-  <link rel="icon" href="{{ url_for('static', path='img/logo.svg') }}" type="image/svg+xml">
+  <link rel="icon" href="{{ url_for('static', path='img/favicon-64.png') }}" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="{{ url_for('static', path='img/apple-touch-icon.png') }}">
+  <link rel="manifest" href="/static/manifest.json">
+  <meta name="theme-color" content="#1e3a2f">
   <!-- Tüm kütüphaneler ve görseller yerel: internet bağlantısı olmadan çalışır (app/static/) -->
   <script src="{{ url_for('static', path='vendor/tailwindcss-3.4.5.js') }}"></script>
   <script>
@@ -57,10 +60,10 @@
       <div class="h-14 flex items-center gap-2 border-b border-[var(--sidebar-kenar)] shrink-0"
            :class="menuDar ? 'justify-center px-0' : 'justify-between px-3'">
         <div class="flex items-center gap-2.5 min-w-0" x-show="!menuDar">
-          <img src="{{ url_for('static', path='img/logo.svg') }}" alt="Siirt Fıstığı" class="amblem shrink-0">
+          <img src="{{ url_for('static', path='img/logo-amblem.webp') }}" alt="FıstıkKantar" class="amblem shrink-0">
           <div class="min-w-0 leading-tight">
-            <p class="text-sm font-bold text-stone-900 truncate">Siirt Fıstığı</p>
-            <p class="text-[11px] text-stone-500 truncate">Alım & Ödeme ERP</p>
+            <p class="text-sm font-bold text-stone-900 truncate">FıstıkKantar</p>
+            <p class="text-[11px] text-stone-500 truncate">Siirt Fıstığı Alım & Ödeme</p>
           </div>
         </div>
         <!-- İkonlar Alpine'in yönettiği span'lerin içinde: Lucide <i>'yi <svg> ile değiştirse de x-show bozulmaz -->

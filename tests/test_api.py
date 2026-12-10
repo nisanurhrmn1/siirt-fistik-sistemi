@@ -281,3 +281,18 @@ def test_stok_durumu_ve_gunluk_ozet(client, uretici):
     assert client.get(f"{API}/raporlar/gunluk-ozet", params={"tarih": "2020-01-01"}).json()["teslimat_sayisi"] == 0
     assert client.get(f"{API}/raporlar/gunluk-ozet", params={"tarih": "dun"}).status_code == 422
     assert client.get(f"{API}/depo/stok-durumu", params={"gruplama": "x"}).status_code == 422
+
+
+def test_fistikkantar_logosu_ve_uygulama_ikonlari(client):
+    """Panel FıstıkKantar logosunu kullanır; favicon, ana ekran ikonları ve manifest sunulur."""
+    html = client.get("/").text
+    menu = html[html.index("<aside"):html.index("</aside>")]
+    assert "img/logo-amblem.webp" in menu and "FıstıkKantar" in menu
+    assert "img/logo-tam.webp" in html and "img/favicon-64.png" in html and "/static/manifest.json" in html
+    for yol, tur in [("/static/img/logo-amblem.webp", "image/webp"), ("/static/img/logo-tam.webp", "image/webp"),
+                     ("/static/img/favicon-64.png", "image/png"), ("/static/img/apple-touch-icon.png", "image/png"),
+                     ("/static/img/ikon-192.png", "image/png"), ("/static/img/ikon-512.png", "image/png")]:
+        r = client.get(yol)
+        assert r.status_code == 200 and r.headers["content-type"].startswith(tur), (yol, r.status_code)
+    m = client.get("/static/manifest.json").json()
+    assert m["short_name"] == "FıstıkKantar" and {i["sizes"] for i in m["icons"]} == {"192x192", "512x512"}

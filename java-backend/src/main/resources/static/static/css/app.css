@@ -106,7 +106,10 @@ h1, h2, h3, h4 { color: var(--baslik-renk); letter-spacing: -.015em; }
 .amblem {
   height: 2rem; width: 2rem; border-radius: .375rem;
   border: 1px solid var(--kenar);
+  background: #fff;            /* logo beyaz zeminli: gece modunda da beyaz kutucukta durur */
+  object-fit: contain;
 }
+.amblem-buyuk { height: 2.75rem; width: 2.75rem; }
 
 /* ─── Karşılama şeridi: düz kurumsal özet çubuğu ─── */
 .serit {

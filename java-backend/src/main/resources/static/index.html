@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Siirt Fıstığı Alım Paneli</title>
-  <link rel="icon" href="/static/img/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/static/img/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+  <link rel="manifest" href="/static/manifest.json">
+  <meta name="theme-color" content="#1e3a2f">
   <!-- Tüm kütüphaneler ve görseller yerel: internet bağlantısı olmadan çalışır (app/static/) -->
   <script src="/static/vendor/tailwindcss-3.4.5.js"></script>
   <script>
@@ -33,11 +36,11 @@
       },
     };
   </script>
-  <link rel="stylesheet" href="/static/css/app.css?v=2.18.0">
+  <link rel="stylesheet" href="/static/css/app.css?v=2.18.1">
   <!-- Yazdırırken kâğıt genişliği (80 / 58 mm) buraya yazılır: fisYazdir() -->
   <style id="sayfa-boyutu" media="print"></style>
   <script defer src="/static/vendor/lucide.min.js"></script>
-  <script defer src="/static/js/app.js?v=2.18.0"></script>
+  <script defer src="/static/js/app.js?v=2.18.1"></script>
   <script defer src="/static/vendor/alpinejs-3.14.1.min.js"></script>
 </head>
 <body class="min-h-screen text-stone-600 antialiased"
@@ -57,10 +60,10 @@
       <div class="h-14 flex items-center gap-2 border-b border-[var(--sidebar-kenar)] shrink-0"
            :class="menuDar ? 'justify-center px-0' : 'justify-between px-3'">
         <div class="flex items-center gap-2.5 min-w-0" x-show="!menuDar">
-          <img src="/static/img/logo.svg" alt="Siirt Fıstığı" class="amblem shrink-0">
+          <img src="/static/img/logo-amblem.webp" alt="FıstıkKantar" class="amblem shrink-0">
           <div class="min-w-0 leading-tight">
-            <p class="text-sm font-bold text-stone-900 truncate">Siirt Fıstığı</p>
-            <p class="text-[11px] text-stone-500 truncate">Alım & Ödeme ERP</p>
+            <p class="text-sm font-bold text-stone-900 truncate">FıstıkKantar</p>
+            <p class="text-[11px] text-stone-500 truncate">Siirt Fıstığı Alım & Ödeme</p>
           </div>
         </div>
         <!-- İkonlar Alpine'in yönettiği span'lerin içinde: Lucide <i>'yi <svg> ile değiştirse de x-show bozulmaz -->
@@ -475,7 +478,7 @@
 
       <template x-if="!onizleme">
         <div class="py-6 text-center">
-          <img src="/static/img/logo.svg" alt="" class="mx-auto h-14 w-14 opacity-25 grayscale">
+          <img src="/static/img/logo-amblem.webp" alt="" class="mx-auto h-14 w-14 opacity-25 grayscale">
           <p class="mt-3 text-sm text-stone-500" x-text="onizlemeMesaj"></p>
         </div>
       </template>
@@ -1532,7 +1535,7 @@
     </section>
 
     <footer class="pt-4 pb-2 text-center text-xs text-stone-400">
-      Siirt Fıstığı Alım ve Üretici Ödeme Sistemi · v2.18.0 · çevrimdışı çalışır
+      Siirt Fıstığı Alım ve Üretici Ödeme Sistemi · v2.18.1 · çevrimdışı çalışır
     </footer>
       </main>
     </div>
@@ -2260,11 +2263,9 @@
 
     <!-- Sol kolon: sade, kurumsal koyu arduvaz tanıtım -->
     <div class="hidden lg:flex lg:col-span-5 flex-col justify-between bg-[#0F172A] text-white p-10 xl:p-14 border-r border-slate-800">
-      <div class="flex items-center gap-3">
-        <img src="/static/img/logo.svg" alt="Siirt Fıstığı" class="h-9 w-9 rounded-md border border-slate-700 bg-white/5 p-0.5">
-        <div>
-          <p class="text-sm font-bold tracking-tight text-white">Siirt Fıstığı ERP</p>
-          <p class="text-xs text-slate-400">Alım, Kantar ve Finans Yönetimi</p>
+      <div>
+        <div class="inline-flex rounded-xl bg-white p-2.5 shadow-sm">
+          <img src="/static/img/logo-tam.webp" alt="FıstıkKantar — Siirt Fıstığı Alım & Ödeme Sistemi" class="h-36 w-auto" width="604" height="640">
         </div>
       </div>
 
@@ -2295,7 +2296,7 @@
         </ul>
       </div>
 
-      <p class="text-xs text-slate-500">Siirt Fıstığı Alım Merkezi · v2.18.0</p>
+      <p class="text-xs text-slate-500">Siirt Fıstığı Alım Merkezi · v2.18.1</p>
     </div>
 
     <!-- Sağ kolon: geniş merkezli form alanı + sağ üstte Gece/Gündüz modu -->
@@ -2312,9 +2313,9 @@
 
       <!-- Mobil marka başlığı -->
       <div class="flex items-center gap-2.5 mb-6 lg:hidden">
-        <img src="/static/img/logo.svg" alt="Siirt Fıstığı" class="amblem">
+        <img src="/static/img/logo-amblem.webp" alt="FıstıkKantar" class="amblem amblem-buyuk">
         <div>
-          <p class="text-sm font-bold text-stone-900">Siirt Fıstığı ERP</p>
+          <p class="text-sm font-bold text-stone-900">FıstıkKantar</p>
           <p class="text-xs text-stone-500">Alım ve Üretici Ödeme Sistemi</p>
         </div>
       </div>

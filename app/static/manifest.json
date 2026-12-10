@@ -1,0 +1,13 @@
+{
+  "name": "FıstıkKantar — Siirt Fıstığı Alım & Ödeme Sistemi",
+  "short_name": "FıstıkKantar",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1e3a2f",
+  "lang": "tr",
+  "icons": [
+    { "src": "/static/img/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/static/img/ikon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -16,7 +16,7 @@ templates = Jinja2Templates(directory=BASE_DIR / "templates")
 router = APIRouter(include_in_schema=False)
 
 VENDOR = "/static/vendor"
-LOGO = "/static/img/logo.svg"
+LOGO = "/static/img/favicon-64.png"
 
 
 @router.get("/", response_class=HTMLResponse)

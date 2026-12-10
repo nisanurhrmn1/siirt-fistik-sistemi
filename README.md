@@ -37,7 +37,7 @@ Bu proje yalnızca çalışan bir kod değildir; arkasında açıkça yazılmı�
 | 3 | **Durum makineleri ve sözleşmeler** (Hafta 6) | Geçiş tablosundaki "?" hücreleri soruldu mu? Değişmezler yazıldı mı? | ✅ | [04 §2.2–2.3](docs/04_DURUM_MAKINELERI_VE_SOZLESMELER.md): geçiş tablosu ve tasarımda "?" olan 7 hücrenin her biri için sorulan soru ve akıbeti (4 KAPALI, 3 AÇIK). §5: 3 işlem için ön / son koşul, değişmez, dokunulmayanlar. §6: 4 temel değişmez (D1–D4). |
 | 4 | **Modül listesi ve C4 çizimleri** (Hafta 7–9) | Her modülün gizlediği karar tek cümleyle yazılı mı? | ✅ | [05 §3](docs/05_MODULERLIK_VE_MIMARI_C4.md): 7 modül, her birinin gizlediği karar **tek cümle**, kalıbı ve koddaki karşılığı. §2: C4 Seviye 2 kapsayıcı diyagramı; Seviye 1 [01](docs/01_KAPSAM_VE_AKTORLER.md)'de. |
 | 5 | **Karar kayıtları** (Hafta 9) | En az üç kayıt; seçenekler, gerekçe ve olumsuz sonuçlar var mı? | ✅ | [06](docs/06_MIMARI_KARAR_KAYITLARI_ADR.md): 4 ADR; her birinde 3–4 değerlendirilen seçenek, gerekçe ve **olumsuz** sonuçlar. ADR-003 yazılırken bulunan kilitlenme hatası düzeltildi ve testle korunuyor. |
-| 6 | **Kara kutu doğrulama paketi** (Hafta 5–6) | Testler arayüz sözleşmesi üzerinden, kabul kriterleri ve durum makinelerinden türetildi mi? | ✅ | `tests/test_kabul.py` (15) kabul kriterlerinden, `tests/test_durum_makinesi.py` (18) geçiş tablosunun yasak hücrelerinden türetildi; ikisi de sistemi yalnızca **REST API sözleşmesi** üzerinden dener (iç sınıflara erişmez). Ek olarak SQL testleri veritabanı kısıtlarını, `DurumMakinesiTest` (JUnit) geçiş tablosunu doğrular. Toplam **143 sözleşme testi + 42 birim testi**, hepsi geçiyor. |
+| 6 | **Kara kutu doğrulama paketi** (Hafta 5–6) | Testler arayüz sözleşmesi üzerinden, kabul kriterleri ve durum makinelerinden türetildi mi? | ✅ | `tests/test_kabul.py` (15) kabul kriterlerinden, `tests/test_durum_makinesi.py` (18) geçiş tablosunun yasak hücrelerinden türetildi; ikisi de sistemi yalnızca **REST API sözleşmesi** üzerinden dener (iç sınıflara erişmez). Ek olarak SQL testleri veritabanı kısıtlarını, `DurumMakinesiTest` (JUnit) geçiş tablosunu doğrular. Toplam **144 sözleşme testi + 42 birim testi**, hepsi geçiyor. |
 
 📄 **Proje raporu (PDF, 17 sayfa):** [docs/Siirt_Fistik_Proje_Raporu.pdf](docs/Siirt_Fistik_Proje_Raporu.pdf) — kapak, mimari, ekranlar, BMH-405 çerçevesi ve test sonuçları; kaynakları ve yeniden üretme adımları [docs/rapor/](docs/rapor/README.md).
 
@@ -594,12 +594,12 @@ cd java-backend
 ```bash
 # Java sunucusunu test veritabanına bağlı başlatın (ayrı bir terminalde):
 #   $env:DATABASE_URL = "<.env içindeki TEST_DATABASE_URL>"; java -jar java-backend\target\siirt-fistik.jar --server.port=8020
-.\.venv\Scripts\python.exe -m pytest -q --java http://127.0.0.1:8020   # Java (143 test: 29 + 10 güvenlik + 9 kullanıcı + 8 saha + 4 rapor + 8 sevkiyat + 4 SMS + 11 emanet/prim + 7 tahsilat/kesinti + 5 sorgu + 7 Telegram + 4 analiz + 15 kabul + 18 durum makinesi + 4 fiş)
+.\.venv\Scripts\python.exe -m pytest -q --java http://127.0.0.1:8020   # Java (144 test: 30 + 10 güvenlik + 9 kullanıcı + 8 saha + 4 rapor + 8 sevkiyat + 4 SMS + 11 emanet/prim + 7 tahsilat/kesinti + 5 sorgu + 7 Telegram + 4 analiz + 15 kabul + 18 durum makinesi + 4 fiş)
 .\.venv\Scripts\python.exe -m pytest -q --pg                           # Python + PostgreSQL (30 test)
-.\.venv\Scripts\python.exe -m pytest -q                                # Python + SQLite (22 test)
+.\.venv\Scripts\python.exe -m pytest -q                                # Python + SQLite (23 test)
 ```
 
-- **`tests/test_api.py`** (21 test): Uç noktaların hepsini HTTP üzerinden dener. Kapsam:
+- **`tests/test_api.py`** (22 test): Uç noktaların hepsini HTTP üzerinden dener. Kapsam:
   - doğrulama hataları (negatif kg, %100'ü aşan oran, geçersiz TC/IBAN)
   - fiyat kilidi ve aynı gün çoklu teslimat
   - avansın teslimattan büyük olması ve sonradan verilen avansın mahsubu

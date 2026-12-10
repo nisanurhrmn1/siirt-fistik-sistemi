@@ -1,16 +1,18 @@
-// Siirt Fıstığı Alım Paneli — service worker (sürüm 2.18.0)
+// Siirt Fıstığı Alım Paneli — service worker (sürüm 2.18.1)
 // Panel kabuğu, yerel kütüphaneler ve fıstık görselleri önbellekte tutulur; bağlantı kopsa da arayüz açılır.
 // API yanıtları (/api/) asla önbelleğe alınmaz: para ve stok verisi her zaman sunucudan gelir.
-const ONBELLEK = 'fistik-panel-2.18.0';
+const ONBELLEK = 'fistik-panel-2.18.1';
 const ON_YUKLE = [
   '/',
-  '/static/css/app.css?v=2.18.0',
-  '/static/js/app.js?v=2.18.0',
+  '/static/css/app.css?v=2.18.1',
+  '/static/js/app.js?v=2.18.1',
   '/static/vendor/tailwindcss-3.4.5.js',
   '/static/vendor/alpinejs-3.14.1.min.js',
   '/static/vendor/lucide.min.js',
   '/static/vendor/fonts/inter-latin-ext-wght-normal.woff2',
-  '/static/img/logo.svg',
+  '/static/img/logo-amblem.webp',
+  '/static/img/logo-tam.webp',
+  '/static/img/favicon-64.png',
   '/static/img/fistik-desen.svg',
   '/static/img/foto/dalda-fistik.webp',
   '/static/img/foto/kavlak-fistik.webp',
