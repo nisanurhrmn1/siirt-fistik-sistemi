@@ -59,6 +59,7 @@ flowchart LR
     A["🏭 Alıcı Firma (Tüccar)"]
     N["📱 Netgsm SMS API"]
     T["✈️ Telegram Bot API"]
+    Y["🖨️ Termal Fiş Yazıcısı<br/>(80 mm ESC/POS)"]
 
     U -- "Fıstık teslimatı, emanet talebi,<br/>bakiye sorgusu (T.C. + tel. son 4)" --> S
     S -- "Kantar fişi, SMS bilgilendirmesi,<br/>hakediş ödemesi, cari döküm" --> U
@@ -85,6 +86,8 @@ flowchart LR
 
     S -- "Yeni personel hesap talebi bildirimi<br/>(sendMessage)" --> T
     T -- "Gönderim sonucu (ok / hata)" --> S
+
+    S -- "Kantar / emanet fişi: tarayıcı yazdırma<br/>(window.print, 80 mm rulo)" --> Y
 ```
 
 **Okuma notları**
@@ -92,6 +95,7 @@ flowchart LR
 - **Kantar indikatörü** seri porttan (RS-232, bilgisayarda USB-seri dönüştürücü ile) sürekli ağırlık satırı gönderir (ör. `ST,GS,+004800kg`). Sistem `ST` (kararlı) satırını bekler, `US` (kararsız, araç sallanıyor) satırını kullanmaz. Okuma tarayıcıdaki Web Serial API ile kantar bilgisayarında yapılır; ağırlık sunucuya tartım kaydıyla birlikte gider.
 - **Alıcı firma** sisteme doğrudan giriş yapmaz; aracı kantara geldiğinde depo sorumlusu sevkiyatı kaydeder, muhasebe tahsilatı işler. Okun "alıcı → sistem" yönü bu fiziksel girdiyi gösterir.
 - **Üretici** yalnızca kendi bakiye / emanet özetini görebildiği sorgu ekranıyla sisteme doğrudan dokunur; başka hiçbir veriye erişemez.
+- **Termal fiş yazıcısı** (80 mm, ESC/POS komut setli yazıcılar) sisteme doğrudan bağlanmaz: fiş tarayıcıda çizilir, `window.print()` ile işletim sisteminin yazıcı sürücüsüne gönderilir; ESC/POS komutlarını sürücü üretir. Ok tek yönlüdür; yazıcının kâğıt bitti / bağlı değil durumu sisteme dönmez. Fişte işlem türü (`[ SATIŞ / KESİM FİŞİ ]` / `[ EMANET TESLİM FİŞİ ]`), net kg, kilitli birim fiyat, maskeli telefon ve imza / kaşe alanları vardır; "tartım dijital kantar indikatöründen kilitlenerek alınmıştır" ibaresi yalnızca brüt ve dara kantardan okunduysa basılır.
 - **Netgsm** ve **Telegram** hata verirse veya ulaşılamazsa asıl işlem (tartım, hesap talebi) yine tamamlanır; bildirim işlem kaydedildikten sonra gönderilir.
 
 ### 2.1 Aktör listesi
@@ -109,6 +113,7 @@ flowchart LR
 | Kantar indikatörü | Dış donanım | RS-232 seri hat → Web Serial API | — |
 | Netgsm SMS API | Dış sistem | HTTPS GET | — |
 | Telegram Bot API | Dış sistem | HTTPS POST `sendMessage` | — |
+| Termal fiş yazıcısı (80 mm ESC/POS) | Dış donanım (çıktı) | Tarayıcı yazdırma (`window.print`), 72 mm basılabilir alan | — |
 
 ---
 

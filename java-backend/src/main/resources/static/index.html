@@ -33,11 +33,11 @@
       },
     };
   </script>
-  <link rel="stylesheet" href="/static/css/app.css?v=2.17.1">
+  <link rel="stylesheet" href="/static/css/app.css?v=2.18.0">
   <!-- Yazdırırken kâğıt genişliği (80 / 58 mm) buraya yazılır: fisYazdir() -->
   <style id="sayfa-boyutu" media="print"></style>
   <script defer src="/static/vendor/lucide.min.js"></script>
-  <script defer src="/static/js/app.js?v=2.17.1"></script>
+  <script defer src="/static/js/app.js?v=2.18.0"></script>
   <script defer src="/static/vendor/alpinejs-3.14.1.min.js"></script>
 </head>
 <body class="min-h-screen text-stone-600 antialiased"
@@ -268,7 +268,7 @@
       </div>
       <label class="flex items-center gap-2 self-end pb-2">
         <input type="checkbox" x-model="ayarlar.otomatik_yazdir" tabindex="-1" class="h-4 w-4 accent-emerald-600">
-        Kaydedince fişi yazdır
+        Tartım onaylandığında yazdırma penceresini otomatik aç
       </label>
       <p class="sm:col-span-4 text-xs text-stone-500">
         Kısayollar: <kbd>Enter</kbd> sonraki alan · <kbd>F2</kbd> brüt oku · <kbd>F3</kbd> dara oku ·
@@ -1532,7 +1532,7 @@
     </section>
 
     <footer class="pt-4 pb-2 text-center text-xs text-stone-400">
-      Siirt Fıstığı Alım ve Üretici Ödeme Sistemi · v2.17.1 · çevrimdışı çalışır
+      Siirt Fıstığı Alım ve Üretici Ödeme Sistemi · v2.18.0 · çevrimdışı çalışır
     </footer>
       </main>
     </div>
@@ -2147,14 +2147,16 @@
         <div class="print-area fis-termal" :class="{ 'fis-58': ayarlar.kagit === '58', 'fis-a5': ayarlar.kagit === 'A5' }">
           <div class="fis-orta">
             <p class="fis-buyuk">SİİRT FISTIĞI ALIM MERKEZİ</p>
-            <p x-text="fis.kaynak_fis_no ? 'EMANET BOZDURMA FİŞİ' : fis.emanet && !fis.hakedis ? 'KANTAR VE EMANET FİŞİ' : 'Kantar ve Müstahsil Fişi'"></p>
+            <p class="fis-not" x-text="fis.kaynak_fis_no ? 'Emanet Bozdurma Fişi' : 'Kantar ve Müstahsil Fişi'"></p>
           </div>
-          <div class="fis-cizgi"></div>
-          <div class="fis-satir"><span>Fiş No</span><b x-text="fis.fis_no"></b></div>
+          <!-- İşlem türü: hakediş varsa satış (emanetten bozdurma dahil), yoksa emanet teslimi -->
+          <p class="fis-tur" data-fis-alan="islem-turu" x-text="fisIslemTuru(fis)"></p>
+          <div class="fis-satir"><span>Fiş No</span><b data-fis-alan="fis-no" x-text="fis.fis_no"></b></div>
           <div class="fis-satir"><span>Lot No</span><span x-text="fis.lot_no || '—'"></span></div>
           <div class="fis-satir"><span>Tarih</span><span x-text="tarihYaz(fis.tartim_zamani)"></span></div>
           <div class="fis-cizgi"></div>
           <div class="fis-satir"><span>Müstahsil</span><b class="fis-sag" x-text="fis.uretici_adi"></b></div>
+          <div class="fis-satir" x-show="fis.uretici_telefon_maskeli"><span>Telefon</span><span x-text="fis.uretici_telefon_maskeli"></span></div>
           <div class="fis-satir"><span>Plaka</span><span x-text="fis.plaka"></span></div>
           <div class="fis-satir" x-show="fis.sofor_adi"><span>Şoför</span><span x-text="fis.sofor_adi"></span></div>
           <div class="fis-satir" x-show="fis.urun_turu_adi"><span>Ürün</span><span x-text="fis.urun_turu_adi"></span></div>
@@ -2170,7 +2172,7 @@
             <span x-text="`Çuval ${fis.cuval_sayisi} × ${kg(fis.cuval_darasi_kg)}`"></span>
             <span x-text="'− ' + kg(fis.cuval_sayisi * Number(fis.cuval_darasi_kg))"></span></div>
           </div></template>
-          <div class="fis-satir fis-buyuk"><span x-text="fis.kaynak_fis_no ? 'SATILAN' : 'NET'"></span><span x-text="kg(fis.net_kg)"></span></div>
+          <div class="fis-satir fis-buyuk"><span x-text="fis.kaynak_fis_no ? 'SATILAN' : 'NET'"></span><span data-fis-alan="net-kg" x-text="kg(fis.net_kg)"></span></div>
           <p class="fis-not" x-show="fis.kaynak_fis_no" x-text="`Kalan emanet: ${kg(fis.emanet_kalan_kg)}`"></p>
           <p class="fis-not" x-show="fis.emanet && !fis.hakedis" x-text="`Kalan emanet: ${kg(fis.emanet_kalan_kg)}`"></p>
           <p class="fis-not" x-show="fis.brut_kaynagi && !fis.kaynak_fis_no">K: kantardan okundu · E: elle girildi</p>
@@ -2178,7 +2180,10 @@
           <template x-if="fis.kalite">
             <div>
               <div class="fis-satir"><span>Kalite</span><b x-text="`${fis.kalite.sinif_kodu} · ${fis.kalite.sinif_adi}${fis.kalite.manuel_atama ? ' (M)' : ''}`"></b></div>
-              <p class="fis-not" x-text="`Çatlak ${yuzde(fis.kalite.catlak_orani)} Randıman ${yuzde(fis.kalite.randiman)} Nem ${yuzde(fis.kalite.nem_orani)} Boş ${yuzde(fis.kalite.bos_orani)} Çürük ${yuzde(fis.kalite.curuk_orani)}`"></p>
+              <div class="fis-satir"><span>Ana çatlak</span><b x-text="yuzde(fis.kalite.catlak_orani)"></b></div>
+              <div class="fis-satir"><span>Boş / kör tane</span><b x-text="yuzde(fis.kalite.bos_orani)"></b></div>
+              <div class="fis-satir"><span>Randıman</span><span x-text="yuzde(fis.kalite.randiman)"></span></div>
+              <p class="fis-not" x-text="`Nem ${yuzde(fis.kalite.nem_orani)} · Çürük ${yuzde(fis.kalite.curuk_orani)}`"></p>
               <p class="fis-not" x-show="fis.kalite.catlak_gram !== null && fis.kalite.catlak_gram !== undefined"
                  x-text="`Numune ${sayi(fis.kalite.numune_gram)} g: çatlak ${sayi(fis.kalite.catlak_gram)} g, kör/boş ${sayi(fis.kalite.bos_gram ?? 0)} g`"></p>
             </div>
@@ -2195,8 +2200,8 @@
                     <span x-text="'− ' + tl(fis.fiyat.bos_iskontosu) + '/kg'"></span></div>
                 </div>
               </template>
-              <div class="fis-satir"><span>Birim fiyat</span><span x-text="tl(fis.fiyat?.birim_fiyat) + '/kg'"></span></div>
-              <div class="fis-satir"><span>Brüt tutar</span><span x-text="tl(fis.hakedis.brut_tutar)"></span></div>
+              <div class="fis-satir"><span>Birim fiyat (kilitli)</span><b data-fis-alan="kilitli-fiyat" x-text="tl(fis.fiyat?.birim_fiyat) + '/kg'"></b></div>
+              <div class="fis-satir"><span>Brüt hakediş</span><span x-text="tl(fis.hakedis.brut_tutar)"></span></div>
               <template x-for="k in fis.hakedis.kesintiler" :key="k.kod">
                 <div class="fis-satir"><span x-text="k.hesaplama === 'PERCENT' ? `${k.ad} ${yuzde(k.oran)}` : k.ad"></span><span x-text="'− ' + tl(k.tutar)"></span></div>
               </template>
@@ -2216,29 +2221,36 @@
           <template x-if="fis.emanet && !fis.hakedis">
             <div>
               <div class="fis-cizgi"></div>
-              <p class="fis-not"><b>Bu fıstık EMANET olarak teslim alınmıştır.</b> Fiyat ve hakediş, müstahsil satışa çevirdiği gün
-                o günün fiyatıyla belirlenir. Bu fiş emanet belgesidir; saklayınız.</p>
+              <p class="fis-not" data-fis-alan="emanet-notu"><b>Fiyat kesilmemiştir. Ürün üretici adına emanet stokta tutulmaktadır.</b>
+                Fiyat ve hakediş, müstahsil satışa çevirdiği gün o günün fiyatıyla belirlenir. Bu fiş emanet belgesidir; saklayınız.</p>
             </div>
           </template>
           <div class="fis-cizgi"></div>
           <p class="fis-not" x-text="`Depo: ${fis.stok.map((s) => s.silo_kodu + ' ' + kg(s.miktar_kg)).join(', ') || '—'}`"></p>
           <p class="fis-not" x-text="`Cari bakiye: ${tl(fis.uretici_guncel_bakiye)}`"></p>
+          <!-- Yalnızca doğruysa basılır: ağırlık elle düzeltildiyse (E) fiş bunu söyler -->
+          <p class="fis-not" data-fis-alan="tartim-ibaresi" x-show="fisTartimIbaresi(fis)" x-text="fisTartimIbaresi(fis)"></p>
           <div class="fis-imzalar">
-            <div><div class="fis-imza"></div>Müstahsil İmzası</div>
-            <div><div class="fis-imza"></div>Kantar Görevlisi İmzası</div>
+            <div><div class="fis-imza"></div><b>Teslim Eden</b><br>(Üretici İmza)</div>
+            <div><div class="fis-imza"></div><b>Teslim Alan</b><br>(Kantar Memuru İmza/Kaşe)</div>
           </div>
-          <p class="fis-orta fis-not">Fiyat tartım anında kilitlenmiştir. Bu fişi saklayınız.</p>
+          <p class="fis-orta fis-not" x-text="fis.hakedis ? 'Fiyat tartım anında kilitlenmiştir. Bu fişi saklayınız.' : 'Bu fişi saklayınız.'"></p>
         </div>
       </template>
     </div>
-    <div class="modal-alt no-print">
+    <div class="modal-alt no-print flex-wrap">
+      <label class="w-full flex items-center gap-2 text-xs text-stone-600">
+        <input type="checkbox" x-model="ayarlar.otomatik_yazdir" class="h-4 w-4 accent-emerald-600">
+        Tartım onaylandığında yazdırma penceresini otomatik aç
+      </label>
       <select x-model="ayarlar.kagit" class="girdi w-36 py-1.5 text-sm mr-auto" aria-label="Kâğıt genişliği">
         <option value="80">80 mm rulo</option>
         <option value="58">58 mm rulo</option>
         <option value="A5">A5 sayfa</option>
       </select>
       <button type="button" class="btn-ghost" @click="modal = null">Kapat</button>
-      <button type="button" class="btn-birincil" @click="fisYazdir()">Yazdır</button>
+      <button type="button" class="btn-birincil" data-fis-alan="yazdir" @click="fisYazdir()"
+              x-text="ayarlar.kagit === 'A5' ? '🖨️ Fiş Yazdır (A5)' : `🖨️ Termal Fiş Yazdır (${ayarlar.kagit}mm)`">🖨️ Termal Fiş Yazdır (80mm)</button>
     </div>
   </div>
 </div>
@@ -2283,7 +2295,7 @@
         </ul>
       </div>
 
-      <p class="text-xs text-slate-500">Siirt Fıstığı Alım Merkezi · v2.17.1</p>
+      <p class="text-xs text-slate-500">Siirt Fıstığı Alım Merkezi · v2.18.0</p>
     </div>
 
     <!-- Sağ kolon: geniş merkezli form alanı + sağ üstte Gece/Gündüz modu -->

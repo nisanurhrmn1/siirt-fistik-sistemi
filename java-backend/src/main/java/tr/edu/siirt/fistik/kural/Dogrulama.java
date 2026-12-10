@@ -102,6 +102,18 @@ public final class Dogrulama {
         return d;
     }
 
+    /**
+     * Fişe basılan telefon: '05321234567' → '0532 *** ** 67'. Fiş üreticiye verilir ama başkalarının da
+     * eline geçebilir; numaranın tamamı basılmaz. Boşsa null, beklenmeyen biçimde yalnızca son 2 hane görünür.
+     */
+    public static String telefonMaskele(String telefon) {
+        if (telefon == null || telefon.isBlank()) return null;
+        String d = telefon.replaceAll("\\D", "");
+        if (d.length() < 4) return "***";
+        if (d.length() == 11) return d.substring(0, 4) + " *** ** " + d.substring(9);
+        return "*** " + d.substring(d.length() - 2);
+    }
+
     /** 55432.5 → "55.432,50 TL" (kullanıcıya dönen mesajlar için). */
     public static String tl(BigDecimal deger) {
         String s = String.format(java.util.Locale.ROOT, "%,.2f", para(deger));

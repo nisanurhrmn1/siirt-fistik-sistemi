@@ -183,7 +183,8 @@ public class TartimServisi {
                 t.getProductType(), t.getProductType().getAd(), aracDarasi(t), t.getSackCount(), t.getSackTareKg(),
                 t.getGrossSource(), t.getTareSource(), sonSms(t), t.getSaleMode() == SaleMode.DEPOSIT,
                 t.getParentTicketId() != null ? "Emanetten satış" : t.getSaleMode().getAd(), t.getDepositConvertedAt(),
-                ana != null ? ana.getTicketNo() : null, Kurallar.emanetKalan(ana != null ? ana : t));
+                ana != null ? ana.getTicketNo() : null, Kurallar.emanetKalan(ana != null ? ana : t),
+                Dogrulama.telefonMaskele(u.getPhone()));
     }
 
     /** Fişte gösterilen SMS: satışa çevrildiyse çevirme bildirimi, değilse teslimat bildirimi. */

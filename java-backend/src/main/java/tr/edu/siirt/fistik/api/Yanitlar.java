@@ -126,7 +126,8 @@ public final class Yanitlar {
                                ProductType urunTuru, String urunTuruAdi, BigDecimal aracDarasiKg, int cuvalSayisi,
                                BigDecimal cuvalDarasiKg, WeightSource brutKaynagi, WeightSource daraKaynagi,
                                SmsServisi.SmsBildirimi sms, boolean emanet, String teslimSekliAdi,
-                               OffsetDateTime emanettenSatisZamani, String kaynakFisNo, BigDecimal emanetKalanKg) {
+                               OffsetDateTime emanettenSatisZamani, String kaynakFisNo, BigDecimal emanetKalanKg,
+                               String ureticiTelefonMaskeli) {
     }
 
     public record KesintiOnizleme(String kod, String ad, BigDecimal tutar) {

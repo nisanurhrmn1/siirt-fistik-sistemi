@@ -1311,10 +1311,32 @@ document.addEventListener('alpine:init', () => {
     },
 
     // ─── Termal fiş ───
+    /** Fişin üstündeki büyük işlem türü etiketi. Hakediş varsa satıştır (emanetten bozdurma dahil);
+        yoksa ve teslim emanetse emanet fişidir. Durum (status) değil hakediş esas alınır: ödenmemiş satış da satıştır. */
+    fisIslemTuru(f) {
+      return f.emanet && !f.hakedis ? '[ EMANET TESLİM FİŞİ ]' : '[ SATIŞ / KESİM FİŞİ ]';
+    },
+    /** Tartımın nasıl alındığı. "Kantardan kilitlendi" ancak brüt ve dara ikisi de indikatörden okunduysa basılır. */
+    fisTartimIbaresi(f) {
+      if (f.kaynak_fis_no) return `Tartım ${f.kaynak_fis_no} numaralı emanet fişinde yapılmıştır.`;
+      if (!f.brut_kaynagi) return '';
+      return f.brut_kaynagi === 'SCALE' && f.dara_kaynagi === 'SCALE'
+        ? 'Tartım dijital kantar indikatöründen kilitlenerek alınmıştır.'
+        : 'Ağırlık elle girilmiştir (E ile işaretli satırlar).';
+    },
+    /** Termal rulo için sayfa boyutu: genişlik rulo (80 / 58 mm), yükseklik fişin kendisi kadar.
+        "80mm auto" geçerli CSS değildir (tarayıcı kuralı tümden yok sayar, yazıcının varsayılan A4/Letter
+        kâğıdına basar); bu yüzden fişin ekrandaki yüksekliği ölçülür ve mm olarak verilir. Rulo boş akmaz. */
+    termalSayfaKurali(fisEl) {
+      const genislik = this.ayarlar.kagit === '58' ? 58 : 80;
+      const mm = fisEl ? Math.ceil(fisEl.getBoundingClientRect().height * 25.4 / 96) + 4 : 200;
+      return `@page { size: ${genislik}mm ${Math.max(mm, 60)}mm; margin: 0; }`;
+    },
     fisYazdir() {
+      const fisEl = [...document.querySelectorAll('.print-area.fis-termal')].find((e) => e.offsetParent);
       document.getElementById('sayfa-boyutu').textContent = this.ayarlar.kagit === 'A5'
         ? '@page { size: A5 portrait; margin: 10mm; }'
-        : `@page { size: ${this.ayarlar.kagit === '58' ? '58mm' : '80mm'} auto; margin: 0; }`;
+        : this.termalSayfaKurali(fisEl);
       window.print();
     },
     /** Müstahsile giden bilgilendirme SMS'ini bildirim olarak gösterir. */

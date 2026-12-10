@@ -44,6 +44,16 @@ class KurallarTest {
     }
 
     @Test
+    void fiseBasilanTelefonMaskelenir() {
+        assertEquals("0532 *** ** 67", Dogrulama.telefonMaskele("05321234567"));
+        assertEquals("0484 *** ** 67", Dogrulama.telefonMaskele(Dogrulama.telefonNormalize("0484-223-4567")));
+        assertEquals("*** 89", Dogrulama.telefonMaskele("+44 20 7946 0789"));   // beklenmeyen biçim: yalnızca son 2 hane
+        assertEquals("***", Dogrulama.telefonMaskele("12"));
+        assertNull(Dogrulama.telefonMaskele(null));
+        assertNull(Dogrulama.telefonMaskele("  "));
+    }
+
+    @Test
     void paraKurusaYuvarlanirVeTurkceBicimlenir() {
         assertEquals(new BigDecimal("10.01"), Dogrulama.para(new BigDecimal("10.005")));
         assertEquals("55.432,00 TL", Dogrulama.tl(new BigDecimal("55432")));
