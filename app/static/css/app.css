@@ -103,6 +103,10 @@ h1, h2, h3, h4 { color: var(--baslik-renk); letter-spacing: -.015em; }
   background: var(--sidebar-bg);
   border-right: 1px solid var(--sidebar-kenar);
 }
+/* Lucide ikonları (svg) tıklamayı yakalamaz, tıklamayı her zaman çevreleyen düğme alır.
+   Aksi halde ikonun çizgisine basıp fare hafifçe kayınca tarayıcı tıklamayı düşürüyordu
+   (yan menü daraltma düğmesi "tam üstüne basınca çalışmıyor" hatası). */
+.lucide, .lucide * { pointer-events: none; }
 .amblem {
   height: 2rem; width: 2rem; border-radius: .375rem;
   border: 1px solid var(--kenar);

@@ -1,11 +1,11 @@
-// FıstıkKantar (Siirt Fıstığı Alım Paneli) — service worker (sürüm 2.18.2)
+// FıstıkKantar (Siirt Fıstığı Alım Paneli) — service worker (sürüm 2.18.3)
 // Panel kabuğu, yerel kütüphaneler ve fıstık görselleri önbellekte tutulur; bağlantı kopsa da arayüz açılır.
 // API yanıtları (/api/) asla önbelleğe alınmaz: para ve stok verisi her zaman sunucudan gelir.
-const ONBELLEK = 'fistik-panel-2.18.2';
+const ONBELLEK = 'fistik-panel-2.18.3';
 const ON_YUKLE = [
   '/',
-  '/static/css/app.css?v=2.18.2',
-  '/static/js/app.js?v=2.18.2',
+  '/static/css/app.css?v=2.18.3',
+  '/static/js/app.js?v=2.18.3',
   '/static/vendor/tailwindcss-3.4.5.js',
   '/static/vendor/alpinejs-3.14.1.min.js',
   '/static/vendor/lucide.min.js',

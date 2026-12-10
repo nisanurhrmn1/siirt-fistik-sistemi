@@ -296,3 +296,9 @@ def test_fistikkantar_logosu_ve_uygulama_ikonlari(client):
         assert r.status_code == 200 and r.headers["content-type"].startswith(tur), (yol, r.status_code)
     m = client.get("/static/manifest.json").json()
     assert m["short_name"] == "FıstıkKantar" and {i["sizes"] for i in m["icons"]} == {"192x192", "512x512"}
+
+
+def test_ikonlar_tiklamayi_yakalamaz(client):
+    """İkona basıp hafifçe kayınca tıklama düşmesin: svg ikonlar tıklamayı düğmeye bırakır."""
+    css = client.get("/static/css/app.css").text
+    assert ".lucide, .lucide * { pointer-events: none; }" in css
