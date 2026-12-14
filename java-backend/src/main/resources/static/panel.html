@@ -23,14 +23,14 @@
   <meta name="theme-color" content="#1e3a2f">
   <!-- Tüm kütüphaneler ve görseller yerel: internet bağlantısı olmadan çalışır (app/static/) -->
   <!-- Gece modu boyanmadan önce uygulanır (yanıp sönme olmasın) -->
-  <script src="/static/js/tema.js?v=2.23.1"></script>
-  <link rel="stylesheet" href="/static/css/app.css?v=2.23.1">
+  <script src="/static/js/tema.js?v=2.24.0"></script>
+  <link rel="stylesheet" href="/static/css/app.css?v=2.24.0">
   <!-- Tailwind: derleme anında üretilir (npm run derle:css) -->
-  <link rel="stylesheet" href="/static/css/tailwind.css?v=2.23.1">
+  <link rel="stylesheet" href="/static/css/tailwind.css?v=2.24.0">
   <!-- Yazdırırken kâğıt genişliği (80 / 58 mm) buraya yazılır: fisYazdir() -->
   <style id="sayfa-boyutu" media="print"></style>
-  <script defer src="/static/js/ikonlar.js?v=2.23.1"></script>
-  <script defer src="/static/js/app.js?v=2.23.1"></script>
+  <script defer src="/static/js/ikonlar.js?v=2.24.0"></script>
+  <script defer src="/static/js/app.js?v=2.24.0"></script>
   <script defer src="/static/vendor/alpinejs-3.14.1.min.js"></script>
 </head>
 <body class="min-h-screen text-stone-600 antialiased"
@@ -207,11 +207,11 @@
     <section x-show="tab === 'kantar'"
              x-transition:enter="transition ease-out duration-300 transform"
              x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
-      <div class="grid lg:grid-cols-5 gap-6">
+      <div class="grid xl:grid-cols-5 gap-6">
 
   <!-- Klavye akışı: Plaka → Üretici → Ürün türü → Brüt → Dara → Çuval → Kalite → Kaydet.
        Enter bir sonraki alana geçer; Ctrl+Enter / F9 fişi keser; F2 / F3 kantardan brüt / dara okur. -->
-  <form x-ref="kantarForm" class="lg:col-span-3 panel-kutu rounded-2xl space-y-6"
+  <form x-ref="kantarForm" class="xl:col-span-3 panel-kutu rounded-2xl space-y-6"
         @submit.prevent="fisKesKisayol()" @keydown="kantarTus($event)">
     <div class="flex items-center justify-between gap-3 flex-wrap">
       <h2 class="baslik flex items-center gap-2">
@@ -454,8 +454,8 @@
   </form>
 
   <!-- Canlı hesaplama -->
-  <aside class="lg:col-span-2">
-    <div class="panel-kutu lg:sticky lg:top-20 space-y-4 relative overflow-hidden"
+  <aside class="xl:col-span-2">
+    <div class="panel-kutu xl:sticky xl:top-20 space-y-4 relative overflow-hidden"
          x-effect="onizleme; if (onizleme) parlat($el)">
       <div class="flex items-center justify-between">
         <h2 class="baslik">Tahmini Hakediş</h2>
@@ -568,7 +568,7 @@
     <section x-show="tab === 'uretici'"
              x-transition:enter="transition ease-out duration-300 transform"
              x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
-      <div class="grid lg:grid-cols-3 gap-6">
+      <div class="grid xl:grid-cols-3 gap-6">
 
   <!-- Liste -->
   <div class="panel-kutu">
@@ -577,7 +577,7 @@
       <button class="btn-birincil" @click="ureticiModalAc()" :disabled="!yetkili('uretici_ekle')" :title="yetkiYok('uretici_ekle')">+ Yeni Üretici</button>
     </div>
     <input type="search" x-model="ureticiArama" placeholder="Ad, TC veya telefon ara…" class="girdi mb-3">
-    <ul class="divide-y divide-stone-100 -mx-2 max-h-[34rem] overflow-y-auto">
+    <ul class="divide-y divide-stone-100 -mx-2 max-h-80 xl:max-h-[34rem] overflow-y-auto">
       <template x-for="u in listelenenUreticiler" :key="u.id">
         <li>
           <button @click="ureticiSec(u)" class="w-full text-left px-2 py-3 rounded-lg flex items-center gap-3 hover:bg-stone-50"
@@ -585,7 +585,7 @@
             <span class="avatar" x-text="basHarfler(u.ad_soyad)"></span>
             <div class="min-w-0 flex-1">
               <p class="font-medium truncate" x-text="u.ad_soyad"></p>
-              <p class="text-xs text-stone-500" x-text="`${u.ilce || u.il} · ${u.telefon}`"></p>
+              <p class="text-xs text-stone-500 truncate" x-text="`${u.ilce || u.il} · ${u.telefon}`"></p>
             </div>
             <div class="text-right shrink-0">
               <p class="text-sm font-medium tabular-nums" :class="bakiyeRenk(bakiyeler[u.id]?.bakiye)"
@@ -601,7 +601,7 @@
   </div>
 
   <!-- Detay -->
-  <div class="lg:col-span-2 space-y-6">
+  <div class="xl:col-span-2 space-y-6">
     <template x-if="!secili">
       <div class="panel-kutu text-center text-stone-500 py-20">Detay ve finans işlemleri için soldan bir üretici seçin.</div>
     </template>
@@ -730,10 +730,10 @@
     <section x-show="tab === 'fiyat'"
              x-transition:enter="transition ease-out duration-300 transform"
              x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
-      <div class="grid lg:grid-cols-5 gap-6">
+      <div class="grid xl:grid-cols-5 gap-6">
 
   <!-- Fiyat paneli -->
-  <div class="lg:col-span-2 space-y-6">
+  <div class="xl:col-span-2 space-y-6">
   <form class="panel-kutu space-y-4" @submit.prevent="fiyatYayinla()">
     <div>
       <h2 class="baslik">Günlük Taban Fiyat</h2>
@@ -755,7 +755,7 @@
                x-text="k.fiyat ? `Şu an ${tl(k.fiyat.birim_fiyat)}/kg · ${saatYaz(k.fiyat.gecerlilik_baslangici)} itibarıyla` : 'Geçerli fiyat yok'"></p>
           </div>
           <div class="relative w-32">
-            <input type="number" step="0.01" min="0" x-model="yeniFiyatlar[k.kalite_kodu]"
+            <input type="number" step="0.01" min="0" x-model="yeniFiyatlar[k.kalite_kodu]" :aria-label="`${k.kalite_adi} yeni taban fiyatı (₺/kg)`"
                    :placeholder="k.fiyat ? Number(k.fiyat.birim_fiyat).toFixed(2) : '0,00'" class="girdi pr-12 text-right">
             <span class="birim">₺/kg</span>
           </div>
@@ -845,7 +845,7 @@
   </div>
 
   <!-- Depo -->
-  <div class="lg:col-span-3 space-y-6">
+  <div class="xl:col-span-3 space-y-6">
     <div class="panel-kutu">
       <div class="flex items-center justify-between mb-4">
         <h2 class="baslik">Silo Doluluk</h2>
@@ -902,11 +902,11 @@
     <section x-show="tab === 'sevkiyat'"
              x-transition:enter="transition ease-out duration-300 transform"
              x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
-      <div class="grid lg:grid-cols-5 gap-6">
+      <div class="grid xl:grid-cols-5 gap-6">
 
   <!-- Sevkiyat formu. Klavye: Alıcı → Plaka → Şoför → Silo → Dara (boş araç) → Brüt (dolu araç) → Fiyat → Tahsilat → Onayla.
        Enter sonraki alan; F3 / F2 kantardan dara / brüt okur; F9 veya Ctrl+Enter onaylar. -->
-  <form x-ref="sevkForm" class="lg:col-span-3 panel-kutu space-y-6" @submit.prevent="sevkiyatKaydet()" @keydown="kantarTus($event)">
+  <form x-ref="sevkForm" class="xl:col-span-3 panel-kutu space-y-6" @submit.prevent="sevkiyatKaydet()" @keydown="kantarTus($event)">
     <div class="flex items-center justify-between gap-3 flex-wrap">
       <h2 class="baslik flex items-center gap-2">
         <i data-lucide="truck" class="h-4 w-4 text-[#14532D]"></i>
@@ -1028,14 +1028,14 @@
     <p x-show="sevkUyari" x-text="sevkUyari" class="text-sm rounded-lg bg-amber-50 text-amber-800 px-3 py-2"></p>
     <p x-show="!sevkUyari && sevkEmanetUyari" x-text="sevkEmanetUyari" class="text-sm rounded-lg bg-orange-50 text-orange-800 px-3 py-2"></p>
     <button type="submit" class="btn-birincil w-full h-11" :class="(sevkUyari || sevkKaydediliyor) && 'opacity-50'"
-            :aria-disabled="!!sevkUyari || sevkKaydediliyor">
+            :aria-disabled="!!sevkUyari || sevkKaydediliyor" :disabled="sevkKaydediliyor">
       <span x-show="!sevkKaydediliyor">Sevkiyatı Onayla ve İrsaliye Bas <kbd class="ml-1 text-[.65rem] opacity-80">F9</kbd></span>
       <span x-show="sevkKaydediliyor">Kaydediliyor…</span>
     </button>
   </form>
 
   <!-- Seçili silo ve müşteriler -->
-  <aside class="lg:col-span-2 space-y-6">
+  <aside class="xl:col-span-2 space-y-6">
     <div class="panel-kutu space-y-3">
       <h2 class="baslik">Çıkış Özeti</h2>
       <template x-if="!sevkSilo">
@@ -1489,7 +1489,7 @@
                 <p class="text-xs text-stone-500 font-mono" x-text="'@' + u.kullanici_adi"></p>
               </td>
               <td>
-                <select class="girdi py-1.5 text-sm w-44" :value="u.rol" :disabled="islemde || u.demo_hesabi || u.id === oturum?.id"
+                <select class="girdi py-1.5 text-sm w-44" :aria-label="`${u.ad_soyad} rolü`" :value="u.rol" :disabled="islemde || u.demo_hesabi || u.id === oturum?.id"
                         :title="u.demo_hesabi ? 'Demo hesapları değiştirilemez' : ''"
                         @change="kullaniciGuncelle(u, { rol: $event.target.value }, `${u.ad_soyad}: rol değiştirildi.`)">
                   <template x-for="r in roller" :key="r.rol"><option :value="r.rol" x-text="r.rol_adi" :selected="r.rol === u.rol"></option></template>
@@ -1525,7 +1525,7 @@
     </section>
 
     <footer class="pt-4 pb-2 text-center text-xs text-stone-400">
-      FıstıkKantar · Siirt Fıstığı Alım ve Üretici Ödeme Sistemi · v2.23.1 · çevrimdışı çalışır
+      FıstıkKantar · Siirt Fıstığı Alım ve Üretici Ödeme Sistemi · v2.24.0 · çevrimdışı çalışır
     </footer>
       </main>
     </div>
@@ -1535,8 +1535,8 @@
      @keydown.escape.window="modal = null" @click.self="modal = null">
 
   <!-- ─── Yeni üretici ─── -->
-  <form x-show="modal === 'uretici'" class="modal-kutu max-w-2xl no-print" @submit.prevent="ureticiKaydet()">
-    <div class="modal-baslik"><h3>Yeni Üretici</h3><button type="button" @click="modal = null">✕</button></div>
+  <form x-show="modal === 'uretici'" role="dialog" aria-modal="true" class="modal-kutu max-w-2xl no-print" @submit.prevent="ureticiKaydet()">
+    <div class="modal-baslik"><h3>Yeni Üretici</h3><button type="button" @click="modal = null" aria-label="Pencereyi kapat">✕</button></div>
     <div class="p-6 grid sm:grid-cols-2 gap-4">
       <div class="sm:col-span-2 flex gap-2">
         <button type="button" class="secim" :class="yeniUretici.tip === 'INDIVIDUAL' && 'secim-aktif'" @click="yeniUretici.tip = 'INDIVIDUAL'">Gerçek kişi</button>
@@ -1598,8 +1598,8 @@
   </form>
 
   <!-- ─── Avans ─── -->
-  <form x-show="modal === 'avans'" class="modal-kutu max-w-md no-print" @submit.prevent="avansVer()">
-    <div class="modal-baslik"><h3>Avans Ver</h3><button type="button" @click="modal = null">✕</button></div>
+  <form x-show="modal === 'avans'" role="dialog" aria-modal="true" class="modal-kutu max-w-md no-print" @submit.prevent="avansVer()">
+    <div class="modal-baslik"><h3>Avans Ver</h3><button type="button" @click="modal = null" aria-label="Pencereyi kapat">✕</button></div>
     <div class="p-6 space-y-4" x-show="secili">
       <p class="text-sm text-stone-600">
         <span class="font-medium" x-text="secili?.ad_soyad"></span> için avans. Mevcut bakiye:
@@ -1632,8 +1632,8 @@
   </form>
 
   <!-- ─── Ödeme ─── -->
-  <form x-show="modal === 'odeme'" class="modal-kutu max-w-md no-print" @submit.prevent="odemeYap()">
-    <div class="modal-baslik"><h3>Hakediş Ödemesi</h3><button type="button" @click="modal = null">✕</button></div>
+  <form x-show="modal === 'odeme'" role="dialog" aria-modal="true" class="modal-kutu max-w-md no-print" @submit.prevent="odemeYap()">
+    <div class="modal-baslik"><h3>Hakediş Ödemesi</h3><button type="button" @click="modal = null" aria-label="Pencereyi kapat">✕</button></div>
     <div class="p-6 space-y-4" x-show="odemeForm.hakedis">
       <dl class="text-sm rounded-lg bg-stone-50 p-3 space-y-1">
         <div class="satir"><dt>Fiş</dt><dd class="font-medium" x-text="odemeForm.hakedis?.fis_no"></dd></div>
@@ -1669,8 +1669,8 @@
   </form>
 
   <!-- ─── Yeni kullanıcı (Yönetici) ─── -->
-  <form x-show="modal === 'kullanici'" class="modal-kutu max-w-md no-print" @submit.prevent="kullaniciEkle()">
-    <div class="modal-baslik"><h3>Yeni Kullanıcı</h3><button type="button" @click="modal = null">✕</button></div>
+  <form x-show="modal === 'kullanici'" role="dialog" aria-modal="true" class="modal-kutu max-w-md no-print" @submit.prevent="kullaniciEkle()">
+    <div class="modal-baslik"><h3>Yeni Kullanıcı</h3><button type="button" @click="modal = null" aria-label="Pencereyi kapat">✕</button></div>
     <div class="p-6 space-y-4">
       <div>
         <label class="etiket">Ad soyad</label>
@@ -1702,8 +1702,8 @@
   </form>
 
   <!-- ─── Şifre sıfırlama (Yönetici) ─── -->
-  <form x-show="modal === 'sifre-sifirla'" class="modal-kutu max-w-md no-print" @submit.prevent="sifreSifirla()">
-    <div class="modal-baslik"><h3>Şifre Sıfırla</h3><button type="button" @click="modal = null">✕</button></div>
+  <form x-show="modal === 'sifre-sifirla'" role="dialog" aria-modal="true" class="modal-kutu max-w-md no-print" @submit.prevent="sifreSifirla()">
+    <div class="modal-baslik"><h3>Şifre Sıfırla</h3><button type="button" @click="modal = null" aria-label="Pencereyi kapat">✕</button></div>
     <div class="p-6 space-y-4">
       <p class="text-sm text-stone-600"><span class="font-medium" x-text="sifirlamaForm.kullanici?.ad_soyad"></span> için yeni geçici şifre.
         Kullanıcı ilk girişte kendi şifresini belirleyecek.</p>
@@ -1720,8 +1720,8 @@
   </form>
 
   <!-- ─── Şifremi değiştir (herkes) ─── -->
-  <form x-show="modal === 'sifre'" class="modal-kutu max-w-md no-print" @submit.prevent="sifreDegistir()">
-    <div class="modal-baslik"><h3>Şifremi Değiştir</h3><button type="button" @click="modal = null">✕</button></div>
+  <form x-show="modal === 'sifre'" role="dialog" aria-modal="true" class="modal-kutu max-w-md no-print" @submit.prevent="sifreDegistir()">
+    <div class="modal-baslik"><h3>Şifremi Değiştir</h3><button type="button" @click="modal = null" aria-label="Pencereyi kapat">✕</button></div>
     <div class="p-6 space-y-4">
       <p x-show="oturum?.sifre_degistirmeli" class="text-sm rounded-lg bg-amber-50 text-amber-800 px-3 py-2">
         Yöneticinin verdiği geçici şifreyle giriş yaptınız. Lütfen yalnızca sizin bildiğiniz yeni bir şifre belirleyin.
@@ -1749,8 +1749,8 @@
   </form>
 
   <!-- ─── Üretici cari hesap dökümü: A4, yazdırılabilir / PDF olarak kaydedilebilir ─── -->
-  <div x-show="modal === 'dokum'" class="modal-kutu yazdir-kutu max-w-5xl">
-    <div class="modal-baslik no-print"><h3>Cari Hesap Ekstresi</h3><button type="button" @click="modal = null">✕</button></div>
+  <div x-show="modal === 'dokum'" role="dialog" aria-modal="true" class="modal-kutu yazdir-kutu max-w-5xl">
+    <div class="modal-baslik no-print"><h3>Cari Hesap Ekstresi</h3><button type="button" @click="modal = null" aria-label="Pencereyi kapat">✕</button></div>
     <div class="no-print px-6 pt-4 flex flex-wrap items-end gap-3 text-sm">
       <div>
         <label class="etiket">Başlangıç</label>
@@ -1863,8 +1863,8 @@
   </div>
 
   <!-- ─── Kantar çıkış ve sevk irsaliyesi: 80 / 58 mm termal veya A5 ─── -->
-  <div x-show="modal === 'irsaliye'" class="modal-kutu yazdir-kutu max-w-xl">
-    <div class="modal-baslik no-print"><h3>Kantar Çıkış ve Sevk İrsaliyesi</h3><button type="button" @click="modal = null">✕</button></div>
+  <div x-show="modal === 'irsaliye'" role="dialog" aria-modal="true" class="modal-kutu yazdir-kutu max-w-xl">
+    <div class="modal-baslik no-print"><h3>Kantar Çıkış ve Sevk İrsaliyesi</h3><button type="button" @click="modal = null" aria-label="Pencereyi kapat">✕</button></div>
     <div class="yazdir-zemin p-4 sm:p-6 bg-stone-100/70 flex justify-center">
       <template x-if="irsaliye">
         <div class="print-area fis-termal" :class="{ 'fis-58': ayarlar.kagit === '58', 'fis-a5': ayarlar.kagit === 'A5' }">
@@ -1923,8 +1923,8 @@
   </div>
 
   <!-- ─── Emaneti satışa çevir ─── -->
-  <div x-show="modal === 'emanet'" class="modal-kutu max-w-md no-print">
-    <div class="modal-baslik"><h3>Emaneti Satışa Çevir</h3><button type="button" @click="modal = null">✕</button></div>
+  <div x-show="modal === 'emanet'" role="dialog" aria-modal="true" class="modal-kutu max-w-md no-print">
+    <div class="modal-baslik"><h3>Emaneti Satışa Çevir</h3><button type="button" @click="modal = null" aria-label="Pencereyi kapat">✕</button></div>
     <template x-if="emanetForm.tartim">
       <div class="p-6 space-y-4 text-sm">
         <dl class="rounded-lg bg-stone-50 p-3 space-y-1">
@@ -1937,7 +1937,7 @@
           <label class="etiket" for="e_miktar">Satılacak miktar</label>
           <div class="relative">
             <input id="e_miktar" type="number" step="0.01" min="0.01" :max="emanetForm.tartim.emanet_kalan_kg" inputmode="decimal"
-                   x-model="emanetForm.miktar" @input.debounce.400ms="emanetOnizle()" class="girdi pr-9 text-lg tabular-nums"
+                   x-model="emanetForm.miktar" @beforeinput="emanetForm.onizleme = null" @input.debounce.400ms="emanetOnizle()" class="girdi pr-9 text-lg tabular-nums"
                    :class="emanetMiktarHata && 'girdi-hata'">
             <span class="birim">kg</span>
           </div>
@@ -1977,8 +1977,8 @@
   </div>
 
   <!-- ─── Alıcıdan tahsilat ─── -->
-  <form x-show="modal === 'tahsilat'" class="modal-kutu max-w-md no-print" @submit.prevent="tahsilatKaydet()">
-    <div class="modal-baslik"><h3>Tahsilat Ekle</h3><button type="button" @click="modal = null">✕</button></div>
+  <form x-show="modal === 'tahsilat'" role="dialog" aria-modal="true" class="modal-kutu max-w-md no-print" @submit.prevent="tahsilatKaydet()">
+    <div class="modal-baslik"><h3>Tahsilat Ekle</h3><button type="button" @click="modal = null" aria-label="Pencereyi kapat">✕</button></div>
     <div class="p-6 space-y-4">
       <div>
         <label class="etiket" for="t_alici">Alıcı firma</label>
@@ -2035,8 +2035,8 @@
   </form>
 
   <!-- ─── Alıcı cari hesap ekstresi: A4, yazdırılabilir / PDF ─── -->
-  <div x-show="modal === 'musteri-ekstre'" class="modal-kutu yazdir-kutu max-w-5xl">
-    <div class="modal-baslik no-print"><h3>Alıcı Cari Hesap Ekstresi</h3><button type="button" @click="modal = null">✕</button></div>
+  <div x-show="modal === 'musteri-ekstre'" role="dialog" aria-modal="true" class="modal-kutu yazdir-kutu max-w-5xl">
+    <div class="modal-baslik no-print"><h3>Alıcı Cari Hesap Ekstresi</h3><button type="button" @click="modal = null" aria-label="Pencereyi kapat">✕</button></div>
     <div class="no-print px-6 pt-4 flex flex-wrap items-end gap-3 text-sm">
       <div><label class="etiket">Başlangıç</label>
         <input type="date" x-model="musteriEkstreForm.baslangic" :max="musteriEkstreForm.bitis || bugunIso()" class="girdi py-1.5"></div>
@@ -2132,8 +2132,8 @@
   </div>
 
   <!-- ─── Kantar fişi: 80 / 58 mm termal rulo için (ekranda da aynı görünüm) ─── -->
-  <div x-show="modal === 'fis'" class="modal-kutu yazdir-kutu max-w-md">
-    <div class="modal-baslik no-print"><h3>Kantar Fişi</h3><button type="button" @click="modal = null">✕</button></div>
+  <div x-show="modal === 'fis'" role="dialog" aria-modal="true" class="modal-kutu yazdir-kutu max-w-md">
+    <div class="modal-baslik no-print"><h3>Kantar Fişi</h3><button type="button" @click="modal = null" aria-label="Pencereyi kapat">✕</button></div>
     <!-- Müstahsile giden bilgilendirme SMS'i (yazdırılmaz) -->
     <div class="no-print px-6 pt-3" x-show="fis?.sms">
       <p class="text-sm rounded-lg px-3 py-2" :title="fis?.sms?.mesaj"
@@ -2294,7 +2294,7 @@
         </ul>
       </div>
 
-      <p class="text-xs text-slate-500">FıstıkKantar · Siirt Fıstığı Alım Merkezi · v2.23.1</p>
+      <p class="text-xs text-slate-500">FıstıkKantar · Siirt Fıstığı Alım Merkezi · v2.24.0</p>
     </div>
 
     <!-- Sağ kolon: geniş merkezli form alanı + sağ üstte Gece/Gündüz modu -->
@@ -2523,7 +2523,7 @@
 </div>
 
   <!-- ─── Bildirimler ─── -->
-  <div class="no-print fixed bottom-4 right-4 z-50 space-y-2 w-[22rem] max-w-[calc(100vw-2rem)]">
+  <div class="no-print fixed bottom-4 right-4 z-50 space-y-2 w-[22rem] max-w-[calc(100vw-2rem)]" role="status" aria-live="polite">
     <template x-for="t in toasts" :key="t.id">
       <div x-transition:enter="transition ease-out duration-300 transform"
            x-transition:enter-start="opacity-0 translate-y-3 scale-95" x-transition:enter-end="opacity-100 translate-y-0 scale-100"
@@ -2539,7 +2539,7 @@
               <template x-for="d in t.detaylar"><li x-text="d"></li></template>
             </ul>
           </div>
-          <button class="ml-auto text-stone-400 hover:text-stone-600" @click="toastKapat(t.id)">✕</button>
+          <button class="ml-auto text-stone-400 hover:text-stone-600" @click="toastKapat(t.id)" aria-label="Bildirimi kapat">✕</button>
         </div>
       </div>
     </template>

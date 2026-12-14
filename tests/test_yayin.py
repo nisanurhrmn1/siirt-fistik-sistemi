@@ -177,7 +177,7 @@ def test_panel_derlenmis_tailwind_ve_kucuk_ikon_paketi_kullanir(client):
     assert html.index("css/app.css") < html.index("css/tailwind.css")
     css = client.get("/static/css/tailwind.css?v=1")
     assert css.status_code == 200 and len(css.content) < 80_000
-    for sinif in (".lg\\:col-span-3", ".text-emerald-400", ".text-emerald-700", ".hover\\:text-emerald-700"):
+    for sinif in (".xl\\:col-span-3", ".text-emerald-400", ".text-emerald-700", ".hover\\:text-emerald-700"):
         assert sinif in css.text, sinif
     ikon = client.get("/static/js/ikonlar.js?v=1")
     assert ikon.status_code == 200 and len(ikon.content) < 40_000 and "createIcons" in ikon.text
@@ -199,3 +199,18 @@ def test_icerik_guvenlik_politikasi(client):
             assert "src=" in etiket or "application/ld+json" in etiket, (yol, etiket)
         assert not re.search(r"\son[a-z]+=\"", html), yol                     # onclick= vb. yok
     assert "content-security-policy" not in client.get("/redoc").headers
+
+
+def test_panel_cift_gonderim_ve_dar_ekran_korumalari(client):
+    """v2.24.0: sevkiyat işlem sürerken kilitli; iki sütun ancak geniş ekranda; bildirimler ekran okuyucuya duyurulur."""
+    html = client.get("/panel").text
+    assert ':disabled="sevkKaydediliyor"' in html
+    assert 'role="status" aria-live="polite"' in html and 'aria-label="Bildirimi kapat"' in html
+    assert html.count('aria-label="Pencereyi kapat"') == html.count('role="dialog"') >= 10
+    assert 'lg:grid-cols-5' not in html and 'lg:grid-cols-3 gap-6' not in html   # 1024 px'te iki sütun yazıları kırıyordu
+    js = client.get("/static/js/app.js").text
+    assert "if (this.sevkKaydediliyor) return;" in js and "if (this.kaydediliyor) return;" in js
+    assert "async tumUreticiler()" in js                      # 100'den fazla üretici sayfalanarak gelir
+    assert "if (sira !== this._analizSira) return;" in js     # geç gelen eski rapor yanıtı yok sayılır
+    css = client.get("/static/css/tailwind.css").text
+    assert ".xl\\:grid-cols-5" in css and ".xl\\:col-span-3" in css and ".xl\\:sticky" in css

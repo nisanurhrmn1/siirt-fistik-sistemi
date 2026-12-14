@@ -1,7 +1,7 @@
-<div class="grid lg:grid-cols-5 gap-6">
+<div class="grid xl:grid-cols-5 gap-6">
 
   <!-- Fiyat paneli -->
-  <div class="lg:col-span-2 space-y-6">
+  <div class="xl:col-span-2 space-y-6">
   <form class="panel-kutu space-y-4" @submit.prevent="fiyatYayinla()">
     <div>
       <h2 class="baslik">Günlük Taban Fiyat</h2>
@@ -23,7 +23,7 @@
                x-text="k.fiyat ? `Şu an ${tl(k.fiyat.birim_fiyat)}/kg · ${saatYaz(k.fiyat.gecerlilik_baslangici)} itibarıyla` : 'Geçerli fiyat yok'"></p>
           </div>
           <div class="relative w-32">
-            <input type="number" step="0.01" min="0" x-model="yeniFiyatlar[k.kalite_kodu]"
+            <input type="number" step="0.01" min="0" x-model="yeniFiyatlar[k.kalite_kodu]" :aria-label="`${k.kalite_adi} yeni taban fiyatı (₺/kg)`"
                    :placeholder="k.fiyat ? Number(k.fiyat.birim_fiyat).toFixed(2) : '0,00'" class="girdi pr-12 text-right">
             <span class="birim">₺/kg</span>
           </div>
@@ -113,7 +113,7 @@
   </div>
 
   <!-- Depo -->
-  <div class="lg:col-span-3 space-y-6">
+  <div class="xl:col-span-3 space-y-6">
     <div class="panel-kutu">
       <div class="flex items-center justify-between mb-4">
         <h2 class="baslik">Silo Doluluk</h2>

@@ -1,4 +1,4 @@
-<div class="grid lg:grid-cols-3 gap-6">
+<div class="grid xl:grid-cols-3 gap-6">
 
   <!-- Liste -->
   <div class="panel-kutu">
@@ -7,7 +7,7 @@
       <button class="btn-birincil" @click="ureticiModalAc()" :disabled="!yetkili('uretici_ekle')" :title="yetkiYok('uretici_ekle')">+ Yeni Üretici</button>
     </div>
     <input type="search" x-model="ureticiArama" placeholder="Ad, TC veya telefon ara…" class="girdi mb-3">
-    <ul class="divide-y divide-stone-100 -mx-2 max-h-[34rem] overflow-y-auto">
+    <ul class="divide-y divide-stone-100 -mx-2 max-h-80 xl:max-h-[34rem] overflow-y-auto">
       <template x-for="u in listelenenUreticiler" :key="u.id">
         <li>
           <button @click="ureticiSec(u)" class="w-full text-left px-2 py-3 rounded-lg flex items-center gap-3 hover:bg-stone-50"
@@ -15,7 +15,7 @@
             <span class="avatar" x-text="basHarfler(u.ad_soyad)"></span>
             <div class="min-w-0 flex-1">
               <p class="font-medium truncate" x-text="u.ad_soyad"></p>
-              <p class="text-xs text-stone-500" x-text="`${u.ilce || u.il} · ${u.telefon}`"></p>
+              <p class="text-xs text-stone-500 truncate" x-text="`${u.ilce || u.il} · ${u.telefon}`"></p>
             </div>
             <div class="text-right shrink-0">
               <p class="text-sm font-medium tabular-nums" :class="bakiyeRenk(bakiyeler[u.id]?.bakiye)"
@@ -31,7 +31,7 @@
   </div>
 
   <!-- Detay -->
-  <div class="lg:col-span-2 space-y-6">
+  <div class="xl:col-span-2 space-y-6">
     <template x-if="!secili">
       <div class="panel-kutu text-center text-stone-500 py-20">Detay ve finans işlemleri için soldan bir üretici seçin.</div>
     </template>

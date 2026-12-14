@@ -1,8 +1,8 @@
-<div class="grid lg:grid-cols-5 gap-6">
+<div class="grid xl:grid-cols-5 gap-6">
 
   <!-- Sevkiyat formu. Klavye: Alıcı → Plaka → Şoför → Silo → Dara (boş araç) → Brüt (dolu araç) → Fiyat → Tahsilat → Onayla.
        Enter sonraki alan; F3 / F2 kantardan dara / brüt okur; F9 veya Ctrl+Enter onaylar. -->
-  <form x-ref="sevkForm" class="lg:col-span-3 panel-kutu space-y-6" @submit.prevent="sevkiyatKaydet()" @keydown="kantarTus($event)">
+  <form x-ref="sevkForm" class="xl:col-span-3 panel-kutu space-y-6" @submit.prevent="sevkiyatKaydet()" @keydown="kantarTus($event)">
     <div class="flex items-center justify-between gap-3 flex-wrap">
       <h2 class="baslik flex items-center gap-2">
         <i data-lucide="truck" class="h-4 w-4 text-[#14532D]"></i>
@@ -124,14 +124,14 @@
     <p x-show="sevkUyari" x-text="sevkUyari" class="text-sm rounded-lg bg-amber-50 text-amber-800 px-3 py-2"></p>
     <p x-show="!sevkUyari && sevkEmanetUyari" x-text="sevkEmanetUyari" class="text-sm rounded-lg bg-orange-50 text-orange-800 px-3 py-2"></p>
     <button type="submit" class="btn-birincil w-full h-11" :class="(sevkUyari || sevkKaydediliyor) && 'opacity-50'"
-            :aria-disabled="!!sevkUyari || sevkKaydediliyor">
+            :aria-disabled="!!sevkUyari || sevkKaydediliyor" :disabled="sevkKaydediliyor">
       <span x-show="!sevkKaydediliyor">Sevkiyatı Onayla ve İrsaliye Bas <kbd class="ml-1 text-[.65rem] opacity-80">F9</kbd></span>
       <span x-show="sevkKaydediliyor">Kaydediliyor…</span>
     </button>
   </form>
 
   <!-- Seçili silo ve müşteriler -->
-  <aside class="lg:col-span-2 space-y-6">
+  <aside class="xl:col-span-2 space-y-6">
     <div class="panel-kutu space-y-3">
       <h2 class="baslik">Çıkış Özeti</h2>
       <template x-if="!sevkSilo">

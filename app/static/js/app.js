@@ -612,17 +612,20 @@ document.addEventListener('alpine:init', () => {
     },
     async yukleAnaliz() {
       if (!this.analizBas || !this.analizSon) return;
+      const sira = this._analizSira = (this._analizSira || 0) + 1;
       this.analizYukleniyor = true;
       this.analizHata = '';
       try {
-        this.analiz = await api('/raporlar/analiz', { params: { baslangic: this.analizBas, bitis: this.analizSon } });
+        const analiz = await api('/raporlar/analiz', { params: { baslangic: this.analizBas, bitis: this.analizSon } });
+        if (sira !== this._analizSira) return;   // sonra seçilen aralığın yanıtı esas
+        this.analiz = analiz;
         this.grafikIpucu = null;
         if (!this.analiz.fiyatlar.some((f) => f.kalite_kodu === this.analizFiyatSinifi))
           this.analizFiyatSinifi = this.analiz.fiyatlar[0]?.kalite_kodu || 'A';
       } catch (e) {
-        this.analizHata = e.message;
+        if (sira === this._analizSira) this.analizHata = e.message;
       } finally {
-        this.analizYukleniyor = false;
+        if (sira === this._analizSira) this.analizYukleniyor = false;
       }
     },
     olcu(grafik) {
@@ -679,6 +682,7 @@ document.addEventListener('alpine:init', () => {
       const D = this.olcu('fiyat'), { W, H, L, R, T, B } = D, n = f.noktalar.length, gw = (W - L - R) / n;
       const v = f.noktalar.map((p) => (p.fiyat === null ? null : Number(p.fiyat)));
       const dolu = v.filter((x) => x !== null);
+      if (!dolu.length) return '<p class="text-sm text-stone-500 text-center py-12">Bu aralıkta bu sınıf için fiyat girilmemiş.</p>';
       const o = olcekAralik(Math.min(...dolu), Math.max(...dolu));
       const y = (x) => T + (H - T - B) * (1 - (x - o.alt) / (o.ust - o.alt));
       const adimlar = [];
@@ -821,12 +825,19 @@ document.addEventListener('alpine:init', () => {
     async yukleTartimlar() { this.tartimlar = await api('/tartimlar'); },
     async yukleFiyatlar() { this.fiyatlar = (await api('/fiyatlar/guncel')).kalemler; },
     async yukleUreticiler() {
-      const [liste, bakiyeler] = await Promise.all([
-        api('/ureticiler', { params: { sayfa_boyutu: 100 } }),
-        api('/raporlar/uretici-bakiyeleri'),
-      ]);
-      this.ureticiler = liste.kayitlar;
+      const [kayitlar, bakiyeler] = await Promise.all([this.tumUreticiler(), api('/raporlar/uretici-bakiyeleri')]);
+      this.ureticiler = kayitlar;
       this.bakiyeler = Object.fromEntries(bakiyeler.map((b) => [b.uretici_id, b]));
+    },
+    /** Sunucu sayfa başına en çok 100 üretici verir; hepsi gelene kadar sayfalar toplanır. */
+    async tumUreticiler() {
+      const kayitlar = [];
+      for (let sayfa = 1; sayfa <= 100; sayfa++) {
+        const s = await api('/ureticiler', { params: { sayfa, sayfa_boyutu: 100 } });
+        kayitlar.push(...s.kayitlar);
+        if (!s.kayitlar.length || kayitlar.length >= s.toplam) break;
+      }
+      return kayitlar;
     },
     async yukleDepo() {
       const [silo, kalite] = await Promise.all([
@@ -885,17 +896,23 @@ document.addEventListener('alpine:init', () => {
       clearTimeout(this._onizlemeZamanlayici);
       this._onizlemeZamanlayici = setTimeout(() => this.onizlemeGetir(), 300);
     },
+    /** Yoldaki önizleme yanıtı artık bu forma ait değil: gelince yok sayılır. */
+    onizlemeIptal() {
+      ++this._onizlemeSira;
+      this.onizleme = null;
+      this.onizlemeYukleniyor = false;
+    },
     async onizlemeGetir() {
       const k = this.kantar;
       if (!this.yetkili('tartim')) {
-        this.onizleme = null;
+        this.onizlemeIptal();
         this.onizlemeMesaj = this.yetkiYok('tartim');
         return;
       }
       const eksik = ['brut_kg', 'dara_kg'].some((a) => k[a] === '')
         || ['catlak_orani', 'randiman', 'bos_orani', 'nem_orani'].some((a) => k.kalite[a] === '');
       if (eksik) {
-        this.onizleme = null;
+        this.onizlemeIptal();
         this.onizlemeMesaj = 'Üretici, ağırlık ve kalite değerlerini girin.';
         return;
       }
@@ -918,6 +935,7 @@ document.addEventListener('alpine:init', () => {
       }
     },
     async fisKes() {
+      if (this.kaydediliyor) return;   // çift gönderimde ikinci fiş kesilmez
       const k = this.kantar;
       this.kaydediliyor = true;
       this.alanHatalari = {};
@@ -942,7 +960,7 @@ document.addEventListener('alpine:init', () => {
         this.kantar = bosKantar();
         this.kantar.uretici_id = uretici;
         this.kantar.numune.acik = numuneAcik;   // analiz alışkanlığı korunur
-        this.onizleme = null;
+        this.onizlemeIptal();
         await Promise.all([this.yukleOzet(), this.yukleTartimlar(), this.yukleDepo(), this.yukleUreticiler()]);
       } catch (e) { this.hataGoster(e); }
       this.kaydediliyor = false;
@@ -1080,6 +1098,7 @@ document.addEventListener('alpine:init', () => {
       return '';
     },
     async sevkiyatKaydet() {
+      if (this.sevkKaydediliyor) return;   // çift tıklama / F9 iki kez: ikinci irsaliye kesilmez
       if (this.sevkUyari) { this.bildir(this.sevkUyari, 'hata'); return; }
       const f = this.sevk;
       this.sevkKaydediliyor = true;
@@ -1193,14 +1212,17 @@ document.addEventListener('alpine:init', () => {
       return '';
     },
     async emanetOnizle() {
-      if (this.emanetMiktarHata) { this.emanetForm.onizleme = null; return; }
+      const sira = this._emanetSira = (this._emanetSira || 0) + 1;
+      this.emanetForm.onizleme = null;   // eski miktarın tutarı gösterilmez; "Sat" yeni önizleme gelene kadar kapalı
+      if (this.emanetMiktarHata) return;
+      const miktar = this.emanetForm.miktar;
       try {
-        this.emanetForm.onizleme = await api(`/tartimlar/${this.emanetForm.tartim.tartim_id}/satis-onizleme`,
-          { params: { miktar_kg: this.emanetForm.miktar } });
-      } catch (e) { this.emanetForm.onizleme = null; this.hataGoster(e); }
+        const o = await api(`/tartimlar/${this.emanetForm.tartim.tartim_id}/satis-onizleme`, { params: { miktar_kg: miktar } });
+        if (sira === this._emanetSira) this.emanetForm.onizleme = o;
+      } catch (e) { if (sira === this._emanetSira) this.hataGoster(e); }
     },
     async emanetCevir() {
-      if (this.emanetMiktarHata) return;
+      if (this.emanetMiktarHata || !this.emanetForm.onizleme) return;
       await this.islem(async () => {
         const t = await api(`/tartimlar/${this.emanetForm.tartim.tartim_id}/satisa-cevir`,
           { method: 'POST', body: { miktar_kg: this.emanetForm.miktar } });

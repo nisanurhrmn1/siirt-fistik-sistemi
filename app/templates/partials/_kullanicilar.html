@@ -83,7 +83,7 @@
                 <p class="text-xs text-stone-500 font-mono" x-text="'@' + u.kullanici_adi"></p>
               </td>
               <td>
-                <select class="girdi py-1.5 text-sm w-44" :value="u.rol" :disabled="islemde || u.demo_hesabi || u.id === oturum?.id"
+                <select class="girdi py-1.5 text-sm w-44" :aria-label="`${u.ad_soyad} rolü`" :value="u.rol" :disabled="islemde || u.demo_hesabi || u.id === oturum?.id"
                         :title="u.demo_hesabi ? 'Demo hesapları değiştirilemez' : ''"
                         @change="kullaniciGuncelle(u, { rol: $event.target.value }, `${u.ad_soyad}: rol değiştirildi.`)">
                   <template x-for="r in roller" :key="r.rol"><option :value="r.rol" x-text="r.rol_adi" :selected="r.rol === u.rol"></option></template>

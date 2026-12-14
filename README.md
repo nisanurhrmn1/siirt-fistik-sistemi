@@ -348,7 +348,7 @@ Tartım yapabilmek için önce **Fiyat & Depo** sekmesinden günlük fiyat giril
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_CHAT_ID` | — | Hesap talebi gelince yöneticiye Telegram bildirimi. İkisi de boşsa bildirim atlanır (loga uyarı), talep yine kaydedilir |
 | `SMS_SAGLAYICI` | `simulasyon` | `netgsm` ise gerçek SMS gönderilir (`SMS_KULLANICI`, `SMS_SIFRE`, `SMS_BASLIK` gerekir); eksikse simülasyona düşer |
 | `SMS_ETKIN` | `true` | `false` ise tartım ve avans SMS'i hiç gönderilmez |
-| `API_DOKUMANI` | `true` | `false` ise Swagger (`/docs`), ReDoc ve `/openapi.json` tamamen kapanır (gerçek kullanımda önerilir). Paneldeki "API" bağlantısı zaten yalnızca Yöneticiye görünür. |
+| `API_DOKUMANI` | `true` | `false` ise Swagger (`/docs`), ReDoc ve `/openapi.json` tamamen kapanır (gerçek kullanımda önerilir). Panel menüsünde API bağlantısı yoktur; adres doğrudan yazılarak açılır. |
 
 ### Kantar sahasında kullanım
 

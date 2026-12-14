@@ -1,6 +1,6 @@
 # FıstıkKantar · Yayına hazırlık süreci ve görev listesi
 
-> **Durum tarihi:** 14 Aralık 2026 · **Sürüm:** 2.18.3 (tablo) · Faz 1 → 2.19.0 · Faz 2–3 → 2.20.0 · Faz 4 ve giriş sınırı → 2.21.0 · Güvenlik kontrolü → 2.22.0 · IP sınırı düzeltmesi → 2.23.0–2.23.1 · **Geçerli sürüm:** 2.23.1 · **Adres:** https://siirt-fistik.onrender.com
+> **Durum tarihi:** 14 Aralık 2026 · **Sürüm:** 2.18.3 (tablo) · Faz 1 → 2.19.0 · Faz 2–3 → 2.20.0 · Faz 4 ve giriş sınırı → 2.21.0 · Güvenlik kontrolü → 2.22.0 · IP sınırı düzeltmesi → 2.23.0–2.23.1 · Genel elden geçirme → 2.24.0 · **Geçerli sürüm:** 2.24.0 · **Adres:** https://siirt-fistik.onrender.com
 > Bu belge, "siteyi canlıya almadan önce kontrol edilecek 20 madde" listelerini FıstıkKantar'a uyarlar. Siteyi o gün tarayarak her maddenin **şu anki durumunu** yazar. Ardından adım adım bir yayın süreci verir.
 > Teknik kurulum (Neon + Render) için: [YAYINLAMA.md](YAYINLAMA.md). Güvenlik maddeleri için: [GUVENLIK_KONTROLU.md](GUVENLIK_KONTROLU.md).
 > **Bu belge kodla birlikte güncellenir:** kurallar §5'te; tutarlılığı `tests/test_belgeler.py` ve GitHub'daki "Testler" kontrolü denetler.
@@ -146,6 +146,8 @@ flowchart LR
 - [x] Content-Security-Policy: her şey yalnızca bu siteden; satır içi betik yok. Alpine için `'unsafe-eval'`, stil öznitelikleri için `'unsafe-inline'` (stilde) açık. Swagger/ReDoc sayfaları hariç (#30) — v2.21.0
 - [x] Java'da `.js` dosyaları da gzip'leniyor (Spring `text/javascript` türü sıkıştırma listesine eklendi)
 - [x] Lighthouse (mobil, yerelde): tanıtım **98 / 100 / 100 / 100**, gizlilik 98 / 100 / 100 / 100, panel girişi **84** / 100 / 96 / 66 (SEO düşük çünkü panel bilerek `noindex`; CLS 0,21 → 0). Panel giriş ekranı açılışta artık kaymıyor
+- [x] Dar ekran düzeni (v2.24.0): 1024–1280 px'te (dizüstü, yatay tablet) Kantar, Üretici & Finans, Fiyat & Depo ve Sevkiyat iki sütuna bölününce yazılar harf harf kırılıyordu (üretici adı "A", fiyat kartı). İki sütun artık 1280 px'ten itibaren; altında tek sütun
+- [x] Ekran okuyucu (v2.24.0): bildirimler `aria-live` ile okunuyor; pencere ve bildirim kapatma düğmelerinin adı var; açılır pencereler `role="dialog"`; fiyat kutuları ve kullanıcı rol seçimi etiketli
 - [ ] Klavyeyle tam akış (Tab ile kantar → fiş) ve sahada güneş altında kontrast denemesi (#27)
 
 ### Faz 5 · Yayın günü kontrolü (go / no-go)
@@ -154,7 +156,7 @@ Bu kutuların hepsi işaretlenmeden yayın duyurusu yapılmaz:
 - [ ] Site sıcak: açılış < 2 s; soğuk başlangıç zamanlayıcısı çalışıyor
 - [ ] Gerçek bir telefonda tam akış: giriş → tartım → fiş → ödeme → rapor
 - [ ] Yanlış bir adres markalı 404 gösteriyor; `/robots.txt` 200 dönüyor
-- [x] Link taraması 0 kırık bağlantı (v2.21.0, linkinator)
+- [x] Link taraması 0 kırık bağlantı (v2.21.0, linkinator; v2.24.0'da yeniden: 5 sayfa, 24 adres, sayfa içi çapalar, manifest ve service worker dosyaları — hepsi 200)
 - [ ] Paylaşım önizlemesi doğru görünüyor
 - [ ] (Pilot) Demo verisi kapalı, `API_DOKUMANI=false`, `JWT_SECRET` yeni, yedekten geri yükleme denendi, KVKK metinleri yayında
 

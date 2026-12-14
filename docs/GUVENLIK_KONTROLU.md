@@ -1,6 +1,6 @@
 # FıstıkKantar · Güvenlik kontrolü (27 madde)
 
-> **Tarih:** 14 Aralık 2026 · **Geçerli sürüm:** 2.23.1 · **Kapsam:** Java/Spring Boot sürümü (canlıdaki), Python prototipi, panel ön yüzü, depo ve git geçmişi.
+> **Tarih:** 14 Aralık 2026 · **Geçerli sürüm:** 2.24.0 · **Kapsam:** Java/Spring Boot sürümü (canlıdaki), Python prototipi, panel ön yüzü, depo ve git geçmişi.
 > Kontrol listesi: Doruk Yalçınsoy, "Vibe Coding Güvenlik Kontrol Listesi: 27 Madde". Her madde koda ve canlı siteye karşı denendi.
 > Yayına hazırlık listesi için: [YAYINA_HAZIRLIK.md](YAYINA_HAZIRLIK.md).
 > **Bu belge kodla birlikte güncellenir:** kurallar [YAYINA_HAZIRLIK.md §5](YAYINA_HAZIRLIK.md#5-belgeler-nasıl-güncel-kalır); tutarlılığı `tests/test_belgeler.py` denetler.
@@ -50,6 +50,8 @@
 
 - **Excel formül enjeksiyonu (CSV):** Gün sonu raporunda üretici adı gibi serbest metin `=HYPERLINK(...)` ile başlarsa Excel'de formül olarak çalışabiliyordu. Artık `=`, `+`, `-`, `@`, sekme ve satır başıyla başlayan metinlerin önüne `'` konuyor; sayılar (eksi tutarlar dahil) değişmiyor. (`CsvRaporuTest`)
 - **Hesap talebi kötüye kullanımı:** Giriş gerektirmeyen bu uç, bekleyen talep tavanını doldurup gerçek talepleri engellemek ve yöneticiye Telegram mesajı yağdırmak için kullanılabiliyordu. Artık IP başına saatte 3 talep.
+
+- **Çift kayıt (v2.24.0):** Sevkiyat formunda gönderim sırasında kilit yoktu; yavaş bağlantıda çift tıklama ya da iki kez F9 iki irsaliye kesip silo stoğunu iki kez düşürebiliyordu. Sevkiyat ve kantar fişi artık işlem sürerken ikinci kez gönderilmiyor. Emanet satışında, miktar değişince eski önizleme tutarı silinir ve "Sat" düğmesi yeni önizleme gelene kadar kapalı kalır.
 
 ## Her yayında tekrar
 
