@@ -5,10 +5,11 @@ const ONBELLEK = 'fistik-panel-{{ surum }}';
 const ON_YUKLE = [
   '/panel',
   '/static/css/app.css?v={{ surum }}',
+  '/static/css/tailwind.css?v={{ surum }}',
+  '/static/js/tema.js?v={{ surum }}',
+  '/static/js/ikonlar.js?v={{ surum }}',
   '/static/js/app.js?v={{ surum }}',
-  '/static/vendor/tailwindcss-3.4.5.js',
   '/static/vendor/alpinejs-3.14.1.min.js',
-  '/static/vendor/lucide.min.js',
   '/static/vendor/fonts/inter-latin-ext-wght-normal.woff2',
   '/static/img/logo-amblem.webp',
   '/static/img/logo-tam.webp',

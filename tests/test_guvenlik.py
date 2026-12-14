@@ -102,3 +102,18 @@ def test_depo_sorumlusu_finans_islemi_yapamaz(anonim, uretici):
     giris_yap(anonim, "depo")
     assert anonim.get(f"{API}/depo/stok-durumu").status_code == 200
     assert anonim.post(f"{API}/avanslar", json={"uretici_id": uretici["id"], "tutar": 100}).status_code == 403
+
+
+def test_hatali_giris_denemeleri_sinirlanir(anonim):
+    # Var olmayan, her çalıştırmada farklı bir kullanıcı adı: gerçek hesaplar kilitlenmez. IP sayacı da her
+    # çalıştırmada temiz başlasın diye istek farklı bir istemci adresinden geliyormuş gibi gönderilir.
+    import secrets
+    ad = f"kaba-kuvvet-{secrets.token_hex(4)}"
+    ip = {"X-Forwarded-For": f"10.{secrets.randbelow(250)}.{secrets.randbelow(250)}.{secrets.randbelow(250) + 1}"}
+    for _ in range(10):
+        r = anonim.post(f"{API}/oturum/giris", json={"kullanici_adi": ad, "sifre": "yanlis-sifre"}, headers=ip)
+        assert r.status_code == 401, r.text
+    kilitli = anonim.post(f"{API}/oturum/giris", json={"kullanici_adi": ad.upper(), "sifre": "yanlis-sifre"}, headers=ip)
+    assert kilitli.status_code == 429 and "dakika sonra" in kilitli.json()["hata"]     # büyük/küçük harf aynı hesap
+    baska = anonim.post(f"{API}/oturum/giris", json={"kullanici_adi": ad + "-2", "sifre": "yanlis-sifre"}, headers=ip)
+    assert baska.status_code == 401                                                     # başka kullanıcı adı etkilenmez

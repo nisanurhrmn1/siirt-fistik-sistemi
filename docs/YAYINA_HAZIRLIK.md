@@ -1,6 +1,6 @@
 # FıstıkKantar · Yayına hazırlık süreci ve görev listesi
 
-> **Durum tarihi:** 14 Aralık 2026 · **Sürüm:** 2.18.3 (tablo) · Faz 1 → 2.19.0 · **Adres:** https://siirt-fistik.onrender.com
+> **Durum tarihi:** 14 Aralık 2026 · **Sürüm:** 2.18.3 (tablo) · Faz 1 → 2.19.0 · Faz 2–3 → 2.20.0 · Faz 4 ve giriş sınırı → 2.21.0 · **Adres:** https://siirt-fistik.onrender.com
 > Bu belge, "siteyi canlıya almadan önce kontrol edilecek 20 madde" listelerini FıstıkKantar'a uyarlar. Siteyi o gün tarayarak her maddenin **şu anki durumunu** yazar. Ardından adım adım bir yayın süreci verir.
 > Teknik kurulum (Neon + Render) için: [YAYINLAMA.md](YAYINLAMA.md).
 
@@ -27,6 +27,8 @@ Bu yüzden maddeler iki yere dağılıyor:
 ---
 
 ## 1. Mevcut durum: 20 madde (+ listelerde olmayan kritik olanlar)
+
+> **Güncel özet (v2.21.0):** Aşağıdaki tablo **başlangıç** ölçümüdür. O günden bu yana yapılanlar: #5 (kısmen), #7–#16, #21, #23, #24a–c, #26, #30, #36 ve #1–#3 için taslak metinler. Ayrıntı §2'deki faz listelerinde. Kalan işler: §5 "Sizin yapmanız gerekenler".
 
 Ölçüm 14.12.2026'da canlı siteye `curl` ile ve depo taranarak yapıldı.
 **Durum işaretleri:** ✅ var · ⚠️ kısmen · ❌ yok · ➖ bu site için gerekmez.
@@ -91,7 +93,7 @@ Bu yüzden maddeler iki yere dağılıyor:
 | 33 | Gizli anahtarlar | ✅ | `DATABASE_URL`, `JWT_SECRET` ve Telegram token ortam değişkenlerinde tutuluyor; `.env` depoda değil. | Pilot öncesi `JWT_SECRET` yenilenmeli ve demo ortamıyla aynı olmamalı. | P: P0 |
 | 34 | Yedekleme ve geri dönüş | ❓ | Neon'un zamana göre geri yükleme süresi ücretsiz planda kısa. | Pilotta günlük `pg_dump` yedeği ve bir kez **geri yükleme denemesi**. Kötü bir sürümde geri dönmek için Render'daki "önceki deploy'a dön" adımını bir kez deneyin. | P: P0 |
 | 35 | İzleme ve hata bildirimi | ⚠️ | Telegram bildirimi var. Kesinti izleme yok. | Uptime izleme (#19'daki zamanlayıcı bunu da yapar) ve hata loglarına haftalık bakış. | D: P1 |
-| 36 | Giriş denemesi sınırı | ❓ | Kontrol edilmedi. | Aynı hesaba art arda başarısız girişleri yavaşlat ya da geçici kilitle. Kaba kuvvet saldırısına karşı. | P: P0 |
+| 36 | Giriş denemesi sınırı | ✅ v2.21.0 | Başlangıçta yoktu. Şimdi: kullanıcı adı başına 10, IP başına 30 hatalı giriş / 15 dk → 429. | Aynı hesaba art arda başarısız girişleri yavaşlat ya da geçici kilitle. Kaba kuvvet saldırısına karşı. | P: P0 |
 
 ---
 
@@ -118,17 +120,19 @@ flowchart LR
 - [x] Önbellek: sürüm numaralı dosyalar 1 yıl, diğer statik dosyalar 1 gün, HTML ve API her seferinde sunucudan (#24c)
 - [x] Testler: `tests/test_yayin.py` (8 test, Python ve Java'da aynı)
 
-### Faz 2 · Tanıtım sayfası ve SEO (~2–3 gün)
-- [ ] `/` adresinde herkese açık tanıtım sayfası; panel `/panel` adresine taşınır. Sayfada: problem, çözüm (3 adım), ekran görüntüleri, SSS, iletişim. İlk ekranda tek bir ana CTA: "Canlı demoyu aç" (#15, #14)
-- [ ] Tanıtım sayfası için canonical, `sitemap.xml`, `llms.txt` (#9, #10, #13)
-- [ ] Mobilde sabit CTA (#16)
-- [ ] Google Search Console'a site ekle, sitemap'i gönder
+### Faz 2 · Tanıtım sayfası ve SEO — ✅ v2.20.0'da yapıldı (son iki madde sizde)
+- [x] `/` adresinde herkese açık tanıtım sayfası (`app/templates/tanitim.html`); panel `/panel` adresine taşındı. Sayfada: problem, 3 adımda çözüm, ekran görüntüleri, 7 SSS, iletişim. İlk ekranda tek ana CTA "Canlı demoyu aç" (#15, #14)
+- [x] Canonical, JSON-LD, `sitemap.xml`, `llms.txt`, robots.txt'de Sitemap satırı (#9, #10, #13)
+- [x] Yalnızca `/`, `/gizlilik`, `/kullanim-kosullari` aramaya açık; panel, API ve dokümanlar `noindex` (#12)
+- [x] Mobilde sabit CTA (#16); `/panel#sorgu` doğrudan üretici bakiye sorgusunu açar
+- [ ] Google Search Console'a site ekle, sitemap'i gönder (**sizin hesabınızla**)
 - [ ] Linki WhatsApp ve LinkedIn'de paylaşıp önizlemeyi kontrol et
 
 ### Faz 3 · KVKK ve hukuki metinler (pilot için zorunlu)
-- [ ] Üretici aydınlatma metni: fişte kısa hali, tam hali bağlantıda (#1)
-- [ ] Panel kullanıcı aydınlatma metni ve "Çerez ve yerel depolama" paragrafı (#1, #3)
-- [ ] Kullanım koşulları (#2)
+- [x] Aydınlatma metni **taslağı** `/gizlilik`: üretici, panel kullanıcısı, hesap talebi ve bakiye sorgusu için veri/amaç/hukuki sebep tablosu, yurt dışı aktarım, saklama, "çerez ve yerel depolama", m.11 hakları (#1, #3) — v2.20.0
+- [x] Kullanım koşulları taslağı `/kullanim-kosullari` (#2); giriş ekranı ve bakiye sorgusu bu metinlere bağlanıyor — v2.20.0
+- [ ] Fişe kısa aydınlatma notu ("Kişisel verileriniz … /gizlilik") — pilotta alım merkezinin unvanıyla
+- [ ] Taslaklardaki veri sorumlusu ve başvuru adresini gerçek alım merkeziyle doldur
 - [ ] Veri konumu kararı: yurt dışı aktarım için standart sözleşme + Kurum'a bildirim **ya da** Türkiye'de barındırma (#4)
 - [ ] VERBİS kayıt yükümlülüğü ve muafiyet durumunu kontrol et
 - [ ] Saklama ve imha süresi: üretici kaydı kaç yıl tutulacak? Vergi mevzuatıyla birlikte belirlenir
@@ -136,10 +140,12 @@ flowchart LR
 - [ ] Metinleri bir hukukçuya kontrol ettir. Bu belge hukuki görüş değildir
 
 ### Faz 4 · Hız ve erişilebilirlik (~2 gün)
-- [ ] Tailwind Play CDN → derlenmiş CSS (#24a); ardından Content-Security-Policy (#30)
-- [ ] Lucide ikonlarını yalnızca kullanılanlarla paketle (#24b)
-- [ ] Lighthouse (mobil): Performans ≥ 90, Erişilebilirlik ≥ 95 hedefi
-- [ ] axe taraması, klavyeyle tam akış ve kontrast kontrolü (#27)
+- [x] Tailwind Play CDN → derlenmiş CSS: 124 KB gzip betik yerine 27 KB CSS (`npm run derle:css`) (#24a) — v2.21.0
+- [x] Lucide: 28 kullanılan ikon, 358 KB yerine 15 KB (`npm run derle:ikon`) (#24b) — v2.21.0
+- [x] Content-Security-Policy: her şey yalnızca bu siteden; satır içi betik yok. Alpine için `'unsafe-eval'`, stil öznitelikleri için `'unsafe-inline'` (stilde) açık. Swagger/ReDoc sayfaları hariç (#30) — v2.21.0
+- [x] Java'da `.js` dosyaları da gzip'leniyor (Spring `text/javascript` türü sıkıştırma listesine eklendi)
+- [x] Lighthouse (mobil, yerelde): tanıtım **98 / 100 / 100 / 100**, gizlilik 98 / 100 / 100 / 100, panel girişi **84** / 100 / 96 / 66 (SEO düşük çünkü panel bilerek `noindex`; CLS 0,21 → 0). Panel giriş ekranı açılışta artık kaymıyor
+- [ ] Klavyeyle tam akış (Tab ile kantar → fiş) ve sahada güneş altında kontrast denemesi (#27)
 
 ### Faz 5 · Yayın günü kontrolü (go / no-go)
 Bu kutuların hepsi işaretlenmeden yayın duyurusu yapılmaz:
@@ -171,10 +177,24 @@ $U = "https://siirt-fistik.onrender.com"
 ```
 
 - **Kırık link taraması:** `npx linkinator https://siirt-fistik.onrender.com --recurse`
-- **Hız ve erişilebilirlik:** Chrome → Geliştirici Araçları → Lighthouse → Mobil
+- **Hız ve erişilebilirlik:** Chrome → Geliştirici Araçları → Lighthouse → Mobil, ya da komut satırından `npx lighthouse https://siirt-fistik.onrender.com/ --view`
+- **Ön yüz derleme (şablonda yeni Tailwind sınıfı ya da ikon kullandıysanız):** `npm install` (bir kez), sonra `npm run derle` ve `python -m scripts.java_panel_aktar`. Çıktılar (`app/static/css/tailwind.css`, `app/static/js/ikonlar.js`) depoya eklenir; Render'daki Docker derlemesi Node gerektirmez
 - **Paylaşım önizlemesi:** Linki kendinize WhatsApp'tan gönderin
 
 ---
+
+## 5. Sizin yapmanız gerekenler (benim yapamayacaklarım)
+
+| İş | Neden sizde | Ne zaman |
+|---|---|---|
+| Google Search Console'a siteyi ekleyip `sitemap.xml` göndermek | Google hesabınızla alan adı doğrulaması gerekir | Demo |
+| WhatsApp/LinkedIn paylaşım önizlemesine bakmak | Kendi hesaplarınızdan | Demo |
+| Gerçek bir Android telefonda tam akış (giriş → tartım → fiş → ödeme → rapor) | Fiziksel cihaz | Demo |
+| Tanıtım sayfasına ve gizlilik metnine gerçek bir iletişim e-postası | Hangi adresin kullanılacağı sizin kararınız | Demo |
+| KVKK metinlerini bir hukukçuya okutmak; veri sorumlusunu (alım merkezi) yazmak | Hukuki görüş gerekir | **Pilot öncesi** |
+| Veri konumu: yurt dışı aktarım sözleşmesi + bildirim **ya da** Türkiye'de barındırma; VERBİS durumu | Hukuki ve ticari karar | **Pilot öncesi** |
+| Pilot ortamı: `DEMO_HESAPLARI=false`, `DEMO_VERISI=false`, `GECE_SIFIRLAMA=false`, `API_DOKUMANI=false`, yeni `JWT_SECRET` | Render panelinde sizin yetkinizle | **Pilot öncesi** |
+| Günlük yedek ve bir kez geri yükleme denemesi | Neon hesabınız | **Pilot öncesi** |
 
 ## 4. Kaynaklar
 

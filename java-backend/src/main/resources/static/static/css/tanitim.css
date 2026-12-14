@@ -116,5 +116,14 @@ details p { padding: 0 18px 16px; color: var(--soluk); }
 .yasal table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .95rem; }
 .yasal th, .yasal td { border: 1px solid var(--kenar); padding: 8px 10px; text-align: left; vertical-align: top; }
 .yasal th { background: var(--zemin-2); }
+/* Dar ekranda tablo satırları kart olur: her hücre kendi sütun başlığıyla (data-baslik) alt alta yazılır */
+@media (max-width: 640px) {
+  .yasal thead { display: none; }
+  .yasal table, .yasal tbody, .yasal tr, .yasal td { display: block; width: 100%; }
+  .yasal tr { border: 1px solid var(--kenar); border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
+  .yasal td { border: 0; border-top: 1px solid var(--kenar); }
+  .yasal td:first-child { border-top: 0; background: var(--zemin-2); font-weight: 700; }
+  .yasal td[data-baslik]:not(:first-child)::before { content: attr(data-baslik); display: block; font-size: .8rem; font-weight: 700; color: var(--soluk, #64748b); margin-bottom: 2px; }
+}
 .uyari { border-left: 4px solid #d97706; background: #fffbeb; padding: 12px 16px; border-radius: 6px; margin: 18px 0; color: #78350f; }
 .tarih { color: var(--soluk); font-size: .9rem; }

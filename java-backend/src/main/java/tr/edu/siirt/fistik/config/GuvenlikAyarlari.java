@@ -61,6 +61,16 @@ public class GuvenlikAyarlari {
      * yazıldığı için içeride yönlendirilen dosya adları da listededir ("/" → /index.html, /gizlilik → /gizlilik.html).
      * Bu .html adresleri canonical etiketiyle asıl adrese bağlanır.
      */
+    /**
+     * İçerik güvenlik politikası (app/web.py ile aynı): her şey yalnızca bu siteden yüklenir. Alpine.js ifadeleri
+     * new Function ile çalıştığı için 'unsafe-eval' gerekir; satır içi betik yasaktır. API dokümanları kendi satır içi
+     * betikleriyle gelir: bu adreslere CSP uygulanmaz.
+     */
+    static final String CSP = "default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; "
+            + "img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; "
+            + "manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+    static final java.util.List<String> CSP_DISI = java.util.List.of("/docs", "/redoc", "/swagger-ui", "/openapi.json", "/v3/api-docs");
+
     static final java.util.Set<String> INDEKSLENEBILIR = java.util.Set.of("/", "/index.html", "/gizlilik", "/gizlilik.html",
             "/kullanim-kosullari", "/kullanim-kosullari.html");
 
@@ -114,7 +124,9 @@ public class GuvenlikAyarlari {
                         .addHeaderWriter(new StaticHeadersWriter("Permissions-Policy",
                                 "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(self)"))
                         .addHeaderWriter((istek, yanit) -> {
-                            if (!INDEKSLENEBILIR.contains(istek.getRequestURI())) yanit.setHeader("X-Robots-Tag", "noindex");
+                            String yol = istek.getRequestURI();
+                            if (!INDEKSLENEBILIR.contains(yol)) yanit.setHeader("X-Robots-Tag", "noindex");
+                            if (CSP_DISI.stream().noneMatch(yol::startsWith)) yanit.setHeader("Content-Security-Policy", CSP);
                         }))
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a

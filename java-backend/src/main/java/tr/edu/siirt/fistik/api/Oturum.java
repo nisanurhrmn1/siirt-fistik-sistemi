@@ -15,11 +15,16 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import tr.edu.siirt.fistik.alan.User;
 import tr.edu.siirt.fistik.alan.UserRole;
+import tr.edu.siirt.fistik.kural.Hatalar.CokFazlaDenemeHatasi;
 import tr.edu.siirt.fistik.kural.Hatalar.YetkiHatasi;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.Set;
 
 /** Oturum: giriş, demo girişi, oturumdaki kullanıcı. */
@@ -63,16 +68,66 @@ public final class Oturum {
     public record DemoHesap(String kullaniciAdi, String adSoyad, UserRole rol, String rolAdi) {
     }
 
+    /**
+     * Şifre deneme sınırı (bellekte; tek sunucu için yeterli). Bir kullanıcı adına 15 dakikada 10, bir IP'den 30 hatalı
+     * girişten sonra giriş 429 ile geçici olarak kapanır. Doğru şifre, o kullanıcı adının sayacını sıfırlar.
+     */
+    @org.springframework.stereotype.Component
+    public static class GirisSiniri {
+        private final int kullaniciSiniri, ipSiniri;
+        private final Duration pencere;
+        private final Map<String, Deque<Instant>> kayitlar = new ConcurrentHashMap<>();
+
+        public GirisSiniri(@Value("${fistik.giris.kullanici-deneme:10}") int kullaniciSiniri,
+                           @Value("${fistik.giris.ip-deneme:30}") int ipSiniri,
+                           @Value("${fistik.giris.pencere-dakika:15}") int pencereDakika) {
+            this.kullaniciSiniri = kullaniciSiniri;
+            this.ipSiniri = ipSiniri;
+            this.pencere = Duration.ofMinutes(pencereDakika);
+        }
+
+        private int say(String anahtar) {
+            Deque<Instant> d = kayitlar.get(anahtar);
+            if (d == null) return 0;
+            synchronized (d) {
+                Instant sinir = Instant.now().minus(pencere);
+                while (!d.isEmpty() && d.peekFirst().isBefore(sinir)) d.pollFirst();
+                return d.size();
+            }
+        }
+
+        void kontrol(String kullanici, String ip) {
+            if (say("k:" + kullanici) >= kullaniciSiniri || say("ip:" + ip) >= ipSiniri)
+                throw new CokFazlaDenemeHatasi("Çok fazla hatalı giriş denemesi. Lütfen %d dakika sonra tekrar deneyin."
+                        .formatted(pencere.toMinutes()));
+        }
+
+        void basarisiz(String kullanici, String ip) {
+            for (String a : List.of("k:" + kullanici, "ip:" + ip)) {
+                Deque<Instant> d = kayitlar.computeIfAbsent(a, x -> new ArrayDeque<>());
+                synchronized (d) {
+                    d.addLast(Instant.now());
+                }
+            }
+        }
+
+        void basarili(String kullanici) {
+            kayitlar.remove("k:" + kullanici);
+        }
+    }
+
     @Service
     public static class OturumServisi {
         private final EntityManager em;
         private final PasswordEncoder sifreleyici;
         private final JwtEncoder jwt;
         private final boolean demoModu;
+        private final GirisSiniri sinir;
 
         public OturumServisi(EntityManager em, PasswordEncoder sifreleyici, JwtEncoder jwt,
-                             @Value("${fistik.demo-hesaplari:true}") boolean demoModu) {
+                             @Value("${fistik.demo-hesaplari:true}") boolean demoModu, GirisSiniri sinir) {
             this.em = em;
+            this.sinir = sinir;
             this.sifreleyici = sifreleyici;
             this.jwt = jwt;
             this.demoModu = demoModu;
@@ -94,11 +149,16 @@ public final class Oturum {
         }
 
         @Transactional(readOnly = true)
-        public GirisYaniti giris(GirisIstegi g) {
+        public GirisYaniti giris(GirisIstegi g, String ip) {
+            String anahtar = g.kullaniciAdi().strip().toLowerCase(java.util.Locale.ROOT);
+            sinir.kontrol(anahtar, ip);
             User u = kullaniciAdiyla(g.kullaniciAdi());
             // Kullanıcı yoksa da aynı mesaj: hangi kullanıcı adlarının var olduğu sızdırılmaz.
-            if (u == null || u.getPasswordHash() == null || !sifreleyici.matches(g.sifre(), u.getPasswordHash()))
+            if (u == null || u.getPasswordHash() == null || !sifreleyici.matches(g.sifre(), u.getPasswordHash())) {
+                sinir.basarisiz(anahtar, ip);
                 throw new YetkiHatasi("Kullanıcı adı veya şifre hatalı.");
+            }
+            sinir.basarili(anahtar);
             // Şifre doğruysa durumu söylemek güvenlidir (hesabın sahibi zaten o).
             if (u.isPendingApproval()) throw new YetkiHatasi("Hesap talebiniz henüz yönetici tarafından onaylanmadı.");
             if (!u.isActive()) throw new YetkiHatasi("Hesabınız pasif; yöneticinize başvurun.");
@@ -141,9 +201,10 @@ public final class Oturum {
 
         @PostMapping("/giris")
         @Operation(summary = "Kullanıcı adı ve şifreyle giriş",
-                description = "Başarılıysa 8 saat geçerli bir JWT döner. Sonraki isteklerde `Authorization: Bearer <token>` gönderin.")
-        public GirisYaniti giris(@Valid @RequestBody GirisIstegi g) {
-            return servis.giris(g);
+                description = "Başarılıysa 8 saat geçerli bir JWT döner. Sonraki isteklerde `Authorization: Bearer <token>` gönderin. "
+                        + "Kullanıcı adı başına 10 / IP başına 30 hatalı denemeden sonra 15 dakika 429.")
+        public GirisYaniti giris(@Valid @RequestBody GirisIstegi g, jakarta.servlet.http.HttpServletRequest istek) {
+            return servis.giris(g, istek.getRemoteAddr());
         }
 
         @PostMapping("/demo-giris")

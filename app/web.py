@@ -31,6 +31,14 @@ GUVENLIK_BASLIKLARI = {
 # Sürüm numarası adreste olan dosyalar (?v=… ya da vendor/ad-1.2.3.js) değişmez: 1 yıl önbellek.
 # Diğer statik dosyalar (logo, ikon) 1 gün; HTML ve API her seferinde sunucudan.
 # Arama motorunda görünecek herkese açık sayfalar; geri kalan her şey (panel, API, doküman) noindex alır.
+# İçerik güvenlik politikası: her şey yalnızca bu siteden yüklenir. Alpine.js ifadeleri new Function ile
+# çalıştığı için 'unsafe-eval' gerekir; satır içi betik yasaktır (stil öznitelikleri için 'unsafe-inline' stilde açık).
+# API dokümanları (Swagger/ReDoc) kendi satır içi betikleriyle gelir: bu adreslere CSP uygulanmaz.
+CSP = ("default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; "
+       "img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; "
+       "manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
+CSP_DISI = ("/docs", "/redoc", "/swagger-ui", "/openapi.json")
+
 INDEKSLENEBILIR = frozenset({"/", "/gizlilik", "/kullanim-kosullari"})
 UZUN_ONBELLEK = "public, max-age=31536000, immutable"
 KISA_ONBELLEK = "public, max-age=86400"
@@ -126,6 +134,8 @@ def mount_web(app: FastAPI) -> None:
             yanit.headers.setdefault(ad, deger)
         if request.url.path not in INDEKSLENEBILIR:
             yanit.headers.setdefault("X-Robots-Tag", "noindex")
+        if not request.url.path.startswith(CSP_DISI):
+            yanit.headers.setdefault("Content-Security-Policy", CSP)
         onbellek = onbellek_politikasi(request.url.path, request.url.query)
         if onbellek and yanit.status_code in (200, 304):
             yanit.headers["Cache-Control"] = onbellek

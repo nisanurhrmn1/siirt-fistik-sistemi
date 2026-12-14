@@ -414,8 +414,6 @@ document.addEventListener('alpine:init', () => {
 
     async init() {
       this.saatGuncelle();
-      // Tanıtım sayfasındaki "Bakiyenizi sorgulayın" bağlantısı: /panel#sorgu doğrudan sorgu ekranını açar
-      if (location.hash === '#sorgu') this.$nextTick(() => this.sorguEkraniAc());
       this.gunSonuTarihi = this.bugunIso();
       setInterval(() => this.saatGuncelle(), 30_000);
       setInterval(() => { if (!this.girisGerekli) this.yukleOzet().catch(() => {}); }, 60_000);
@@ -444,6 +442,8 @@ document.addEventListener('alpine:init', () => {
       if (this.kantarDestek) seriKantar.baglan(this.ayarlar.baud, false).catch(() => {});   // izinli port varsa sormadan aç
       window.addEventListener('oturum-dustu', (e) => this.oturumuKapat(e.detail || 'Oturum süresi doldu; lütfen tekrar giriş yapın.'));
       await this.oturumKontrol();
+      // Tanıtım sayfasındaki "Bakiyenizi sorgulayın" bağlantısı: /panel#sorgu doğrudan sorgu ekranını açar
+      if (location.hash === '#sorgu' && this.girisGerekli) this.sorguEkraniAc();
     },
 
     // ─── Oturum ───
@@ -465,10 +465,11 @@ document.addEventListener('alpine:init', () => {
       tokenYaz(null);
       this.oturum = null;
       this.kullanicilar = [];
+      // Demo hesapları ve "Üretici Bakiye Sorgula" düğmesi ekran açılmadan gelir: form sonradan kaymaz (CLS)
+      try { this.demoHesaplar = await api('/oturum/demo-hesaplar'); this.sorguVar = true; } catch { this.demoHesaplar = []; }
       this.girisGerekli = true;
       this.girisModuAc();
       this.girisHata = mesaj;
-      try { this.demoHesaplar = await api('/oturum/demo-hesaplar'); this.sorguVar = true; } catch { this.demoHesaplar = []; }
     },
     async oturumAc(istek) {
       this.girisYapiliyor = true;

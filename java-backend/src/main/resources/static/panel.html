@@ -22,38 +22,15 @@
   <link rel="manifest" href="/static/manifest.json">
   <meta name="theme-color" content="#1e3a2f">
   <!-- Tüm kütüphaneler ve görseller yerel: internet bağlantısı olmadan çalışır (app/static/) -->
-  <script src="/static/vendor/tailwindcss-3.4.5.js"></script>
-  <script>
-    if (localStorage.getItem('fistik_tema') === 'dark') document.documentElement.classList.add('dark');
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          // Kurumsal tema: derin fıstık ağacı yeşili (#1E4620) + olgun kabuk/kehribar vurgu + soğuk gri metin.
-          // Hazır ölçekler (emerald, teal, lime, stone) bu palete yeniden tanımlanır; şablonlardaki sınıflar değişmeden uyar.
-          colors: {
-            emerald: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80',
-                       500: '#16a34a', 600: '#15803d', 700: '#14532d', 800: '#14532d', 900: '#0f291e', 950: '#052e16' },
-            fistik:  { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80',
-                       500: '#15803d', 600: '#166534', 700: '#14532d', 800: '#14532d', 900: '#052e16' },
-            teal:    { 50: '#f0fdfa', 100: '#ccfbf1', 200: '#99f6e4', 300: '#5eead4', 400: '#2dd4bf',
-                       500: '#0d9488', 600: '#0f766e', 700: '#115e59', 800: '#134e4a', 900: '#042f2e', 950: '#042f2e' },
-            lime:    { 50: '#f7fee7', 100: '#ecfccb', 200: '#d9f99d', 300: '#bef264', 400: '#a3e635',
-                       500: '#65a30d', 600: '#4d7c0f', 700: '#3f6212', 800: '#365314', 900: '#1a2e05', 950: '#1a2e05' },
-            stone:   { 50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 300: '#cbd5e1', 400: '#94a3b8',
-                       500: '#64748b', 600: '#475569', 700: '#334155', 800: '#1e293b', 900: '#0f172a', 950: '#020617' },
-            kabuk:   { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 500: '#b45309', 700: '#92400e' },
-          },
-          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'] },
-        },
-      },
-    };
-  </script>
-  <link rel="stylesheet" href="/static/css/app.css?v=2.20.0">
+  <!-- Gece modu boyanmadan önce uygulanır (yanıp sönme olmasın) -->
+  <script src="/static/js/tema.js?v=2.21.0"></script>
+  <link rel="stylesheet" href="/static/css/app.css?v=2.21.0">
+  <!-- Tailwind: derleme anında üretilir (npm run derle:css) -->
+  <link rel="stylesheet" href="/static/css/tailwind.css?v=2.21.0">
   <!-- Yazdırırken kâğıt genişliği (80 / 58 mm) buraya yazılır: fisYazdir() -->
   <style id="sayfa-boyutu" media="print"></style>
-  <script defer src="/static/vendor/lucide.min.js"></script>
-  <script defer src="/static/js/app.js?v=2.20.0"></script>
+  <script defer src="/static/js/ikonlar.js?v=2.21.0"></script>
+  <script defer src="/static/js/app.js?v=2.21.0"></script>
   <script defer src="/static/vendor/alpinejs-3.14.1.min.js"></script>
 </head>
 <body class="min-h-screen text-stone-600 antialiased"
@@ -1548,7 +1525,7 @@
     </section>
 
     <footer class="pt-4 pb-2 text-center text-xs text-stone-400">
-      FıstıkKantar · Siirt Fıstığı Alım ve Üretici Ödeme Sistemi · v2.20.0 · çevrimdışı çalışır
+      FıstıkKantar · Siirt Fıstığı Alım ve Üretici Ödeme Sistemi · v2.21.0 · çevrimdışı çalışır
     </footer>
       </main>
     </div>
@@ -2279,7 +2256,7 @@
   </div>
 </div>
   <!-- ─── Giriş ekranı: masaüstü öncelikli iki kolonlu kurumsal düzen ─── -->
-<div x-show="girisGerekli" x-transition.opacity class="fixed inset-0 z-50 overflow-y-auto giris-zemin">
+<div x-show="girisGerekli" x-transition:leave.opacity class="fixed inset-0 z-50 overflow-y-auto giris-zemin">
   <div class="min-h-screen grid lg:grid-cols-12">
 
     <!-- Sol kolon: sade, kurumsal koyu arduvaz tanıtım -->
@@ -2317,7 +2294,7 @@
         </ul>
       </div>
 
-      <p class="text-xs text-slate-500">FıstıkKantar · Siirt Fıstığı Alım Merkezi · v2.20.0</p>
+      <p class="text-xs text-slate-500">FıstıkKantar · Siirt Fıstığı Alım Merkezi · v2.21.0</p>
     </div>
 
     <!-- Sağ kolon: geniş merkezli form alanı + sağ üstte Gece/Gündüz modu -->
@@ -2567,11 +2544,5 @@
       </div>
     </template>
   </div>
-  <script>
-    // Çevrimdışı önbellek: panel kabuğu, kütüphaneler ve görseller (API yanıtları önbelleğe alınmaz)
-    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
-    }
-  </script>
 </body>
 </html>

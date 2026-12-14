@@ -5,3 +5,6 @@ __pycache__/
 *.db
 .env
 java-backend/target/
+
+# Ön yüz derleme araçları (npm install)
+node_modules/

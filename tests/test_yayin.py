@@ -132,7 +132,7 @@ def test_llms_txt_turkce_ve_bicimli(client):
 
 def test_panel_bakiye_sorgu_baglantisini_destekler(client):
     js = client.get("/static/js/app.js").text
-    assert "location.hash === '#sorgu'" in js and "sorguEkraniAc()" in js
+    assert "location.hash === '#sorgu' && this.girisGerekli) this.sorguEkraniAc()" in js
     m = client.get("/static/manifest.json").json()
     assert m["start_url"] == "/panel"
     sw = client.get("/sw.js").text
@@ -149,6 +149,9 @@ def test_gizlilik_aydinlatma_metni_zorunlu_basliklari_icerir(client):
                   "çerez kullanmaz", "sessionStorage", "Amerika Birleşik Devletleri", "hukuki görüş değildir"):
         assert parca.lower() in html.lower(), parca
     assert '<link rel="canonical" href="https://siirt-fistik.onrender.com/gizlilik">' in html
+    # Dar ekranda tablo kart olur: her hücre sütun başlığını taşır (aksi halde mobilde sayfa yana taşar)
+    assert html.count('data-baslik="') == html.count("<td") > 0
+    assert "attr(data-baslik)" in client.get("/static/css/tanitim.css").text
 
 
 def test_kullanim_kosullari_sayfasi(client):
@@ -162,3 +165,37 @@ def test_giris_ekrani_ve_sorgu_yasal_metinlere_baglanir(client):
     html = client.get("/panel").text
     giris = html[html.index("<!-- ─── Giriş ekranı"):]
     assert 'href="/gizlilik"' in giris and 'href="/kullanim-kosullari"' in giris
+
+
+# ─── Faz 4: hız (derlenmiş CSS, küçük ikon paketi) ───
+
+def test_panel_derlenmis_tailwind_ve_kucuk_ikon_paketi_kullanir(client):
+    html = client.get("/panel").text
+    assert "tailwindcss-3.4.5.js" not in html and "tailwind.config" not in html and "lucide.min.js" not in html
+    assert "/static/css/tailwind.css?v=" in html and "/static/js/ikonlar.js?v=" in html and "/static/js/tema.js?v=" in html
+    # Tailwind çıktısı app.css'ten sonra gelir (yardımcı sınıflar en son: önceki Play CDN sıralaması)
+    assert html.index("css/app.css") < html.index("css/tailwind.css")
+    css = client.get("/static/css/tailwind.css?v=1")
+    assert css.status_code == 200 and len(css.content) < 80_000
+    for sinif in (".lg\\:col-span-3", ".text-emerald-400", ".text-emerald-700", ".hover\\:text-emerald-700"):
+        assert sinif in css.text, sinif
+    ikon = client.get("/static/js/ikonlar.js?v=1")
+    assert ikon.status_code == 200 and len(ikon.content) < 40_000 and "createIcons" in ikon.text
+    for eski in ("/static/vendor/tailwindcss-3.4.5.js", "/static/vendor/lucide.min.js"):
+        assert client.get(eski).status_code == 404, eski
+
+
+def test_icerik_guvenlik_politikasi(client):
+    import re
+    for yol in ("/", "/panel", "/gizlilik"):
+        csp = client.get(yol).headers.get("content-security-policy", "")
+        kurallar = dict((k.split(" ", 1) + [""])[:2] for k in (p.strip() for p in csp.split(";")) if k)
+        assert kurallar.get("default-src") == "'self'", yol
+        assert "'unsafe-inline'" not in kurallar["script-src"], yol          # satır içi betik yasak
+        assert kurallar.get("object-src") == "'none'" and kurallar.get("frame-ancestors") == "'none'", yol
+        # Sayfada çalışan satır içi betik kalmamalı (yalnızca JSON-LD veri bloğu serbest)
+        html = client.get(yol).text
+        for etiket in re.findall(r"<script\b[^>]*>", html):
+            assert "src=" in etiket or "application/ld+json" in etiket, (yol, etiket)
+        assert not re.search(r"\son[a-z]+=\"", html), yol                     # onclick= vb. yok
+    assert "content-security-policy" not in client.get("/redoc").headers
