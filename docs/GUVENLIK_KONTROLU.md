@@ -1,8 +1,9 @@
 # FıstıkKantar · Güvenlik kontrolü (27 madde)
 
-> **Tarih:** 14 Aralık 2026 · **Sürüm:** 2.22.0 · **Kapsam:** Java/Spring Boot sürümü (canlıdaki), Python prototipi, panel ön yüzü, depo ve git geçmişi.
+> **Tarih:** 14 Aralık 2026 · **Geçerli sürüm:** 2.22.0 · **Kapsam:** Java/Spring Boot sürümü (canlıdaki), Python prototipi, panel ön yüzü, depo ve git geçmişi.
 > Kontrol listesi: Doruk Yalçınsoy, "Vibe Coding Güvenlik Kontrol Listesi: 27 Madde". Her madde koda ve canlı siteye karşı denendi.
 > Yayına hazırlık listesi için: [YAYINA_HAZIRLIK.md](YAYINA_HAZIRLIK.md).
+> **Bu belge kodla birlikte güncellenir:** kurallar [YAYINA_HAZIRLIK.md §5](YAYINA_HAZIRLIK.md#5-belgeler-nasıl-güncel-kalır); tutarlılığı `tests/test_belgeler.py` denetler.
 
 **Durum:** ✅ uygun · 🔧 bu kontrolde düzeltildi · ⚠️ açık nokta var · ➖ bu sistemde yok
 
@@ -11,7 +12,7 @@
 - 27 maddenin 21'i uygun ya da bu kontrolde düzeltildi, 5'i bu sistemde yok (ödeme, dosya yükleme, şifre sıfırlama linki, çerez, `PUBLIC_` değişkenleri).
 - Bu kontrolde düzeltilenler: **Spring Boot 3.3.5 → 3.5.16** (3.3 serisi artık güvenlik yaması almıyor), Excel raporunda **formül enjeksiyonu**, herkese açık **hesap talebinde IP sınırı**, **hatalı giriş kaydı**, markalı **hata sayfası**, esbuild açığı.
 - Açık kalan tek teknik nokta: IP sınırlarında kullanılan istemci adresinin sahte `X-Forwarded-For` başlığıyla değiştirilebilmesi (#12). Kullanıcı adı ve T.C. başına sınırlar bundan etkilenmez.
-- **Yayın kararı:** Demo için uygun. Pilot için önce #12'deki ölçüm ve [YAYINA_HAZIRLIK.md](YAYINA_HAZIRLIK.md) §5'teki pilot maddeleri.
+- **Yayın kararı:** Demo için uygun. Pilot için önce #12'deki ölçüm ve [YAYINA_HAZIRLIK.md](YAYINA_HAZIRLIK.md) §4'teki pilot maddeleri.
 
 ## 27 madde
 

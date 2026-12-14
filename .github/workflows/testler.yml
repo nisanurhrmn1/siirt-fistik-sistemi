@@ -1,0 +1,75 @@
+# Her gönderimde sitenin bir bütün olarak tutarlı kaldığını denetler (kurallar: docs/YAYINA_HAZIRLIK.md §5).
+# - Python testleri (SQLite; belge ↔ kod tutarlılığı tests/test_belgeler.py dahil)
+# - Java derlemesi ve JUnit testleri
+# - Ön yüz çıktıları güncel mi: Tailwind CSS, ikon paketi ve Java'ya aktarılan panel yeniden üretilir;
+#   depodakiyle fark varsa kırmızı (şablonu değiştirip "npm run derle" / java_panel_aktar çalıştırmayı unutmuşsunuz demektir)
+# Sözleşme testlerinin Java'ya karşı tam koşusu (--java) PostgreSQL ister; o, yayından önce yerelde çalıştırılır.
+name: Testler
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testler-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python testleri ve belge tutarlılığı
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+
+  java:
+    name: Java derlemesi ve JUnit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - working-directory: java-backend
+        run: sh mvnw -q -B package
+
+  on-yuz:
+    name: Ön yüz çıktıları güncel mi
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: npm ci
+      - run: npm run derle
+      - run: pip install -r requirements.txt
+      - run: python -m scripts.java_panel_aktar
+      - name: Depodaki çıktılarla karşılaştır
+        run: |
+          if ! git diff --quiet || [ -n "$(git status --porcelain --untracked-files=all)" ]; then
+            echo "::error::Ön yüz çıktıları güncel değil. Yerelde 'npm run derle' ve 'python -m scripts.java_panel_aktar' çalıştırıp commit'leyin."
+            git status --short
+            git diff --stat
+            exit 1
+          fi

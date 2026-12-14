@@ -1,8 +1,9 @@
 # FıstıkKantar · Yayına hazırlık süreci ve görev listesi
 
-> **Durum tarihi:** 14 Aralık 2026 · **Sürüm:** 2.18.3 (tablo) · Faz 1 → 2.19.0 · Faz 2–3 → 2.20.0 · Faz 4 ve giriş sınırı → 2.21.0 · **Adres:** https://siirt-fistik.onrender.com
+> **Durum tarihi:** 14 Aralık 2026 · **Sürüm:** 2.18.3 (tablo) · Faz 1 → 2.19.0 · Faz 2–3 → 2.20.0 · Faz 4 ve giriş sınırı → 2.21.0 · Güvenlik kontrolü → 2.22.0 · **Geçerli sürüm:** 2.22.0 · **Adres:** https://siirt-fistik.onrender.com
 > Bu belge, "siteyi canlıya almadan önce kontrol edilecek 20 madde" listelerini FıstıkKantar'a uyarlar. Siteyi o gün tarayarak her maddenin **şu anki durumunu** yazar. Ardından adım adım bir yayın süreci verir.
-> Teknik kurulum (Neon + Render) için: [YAYINLAMA.md](YAYINLAMA.md).
+> Teknik kurulum (Neon + Render) için: [YAYINLAMA.md](YAYINLAMA.md). Güvenlik maddeleri için: [GUVENLIK_KONTROLU.md](GUVENLIK_KONTROLU.md).
+> **Bu belge kodla birlikte güncellenir:** kurallar §5'te; tutarlılığı `tests/test_belgeler.py` ve GitHub'daki "Testler" kontrolü denetler.
 
 ---
 
@@ -28,7 +29,7 @@ Bu yüzden maddeler iki yere dağılıyor:
 
 ## 1. Mevcut durum: 20 madde (+ listelerde olmayan kritik olanlar)
 
-> **Güncel özet (v2.21.0):** Aşağıdaki tablo **başlangıç** ölçümüdür. O günden bu yana yapılanlar: #5 (kısmen), #7–#16, #21, #23, #24a–c, #26, #30, #36 ve #1–#3 için taslak metinler. Ayrıntı §2'deki faz listelerinde. Kalan işler: §5 "Sizin yapmanız gerekenler".
+> **Güncel özet (v2.22.0):** Aşağıdaki tablo **başlangıç** ölçümüdür. O günden bu yana yapılanlar: #5 (kısmen), #7–#16, #21, #22, #23, #24a–c, #26, #30, #36 ve #1–#3 için taslak metinler; ayrıca 27 maddelik güvenlik kontrolü ([GUVENLIK_KONTROLU.md](GUVENLIK_KONTROLU.md)). Ayrıntı §2'deki faz listelerinde. Kalan işler: §4 "Sizin yapmanız gerekenler".
 
 Ölçüm 14.12.2026'da canlı siteye `curl` ile ve depo taranarak yapıldı.
 **Durum işaretleri:** ✅ var · ⚠️ kısmen · ❌ yok · ➖ bu site için gerekmez.
@@ -69,7 +70,7 @@ Bu yüzden maddeler iki yere dağılıyor:
 | 19 | Yükleniyor durumları | ⚠️ | Panelde var. **Asıl sorun Render'ın uyku ekranı:** 15 dakika kimse girmezse sunucu uyuyor ve ilk açılış 30–60 saniye sürüyor. | Kısa vadede: her 10–14 dakikada siteye istek atan bir zamanlayıcı (GitHub Actions ya da UptimeRobot). Pilotta: ücretli plan (uyumaz). | **D: P0** |
 | 20 | Teşekkür sayfası | ➖ | Panelde form sonrası bildirim var. | Tanıtım sayfasına "Bize ulaşın" formu eklenirse, gönderimden sonra bir teşekkür ekranı göster. | P2 |
 | 21 | Özel 404 sayfası | ❌ | Tarayıcıda yanlış bir adres açılınca ham JSON çıkıyor: `{"status":404,"error":"Not Found"...}`. | HTML isteyen tarayıcıya markalı bir 404 sayfası ("Aradığınız sayfa yok · Ana sayfaya dön"). `/api/` istekleri JSON dönmeye devam etmeli. | **D: P0** |
-| 22 | Kırık linkler | ❓ | Henüz taranmadı. | Yayın öncesi otomatik link taraması (bkz. §3). README ve rapordaki dış bağlantılar dahil. | D: P1 |
+| 22 | Kırık linkler | ✅ v2.21.0 | Başlangıçta taranmamıştı. `linkinator` ile tanıtım, panel ve gizlilik sayfaları (dış bağlantılar dahil): 0 kırık. | Yayın öncesi otomatik link taraması (bkz. §3). README ve rapordaki dış bağlantılar dahil. | D: P1 |
 | 23 | Favicon | ✅ | 64 px PNG, apple-touch-icon, 192/512 ikonlar ve `manifest.json` var. | Küçük eksik: `/favicon.ico` 404 dönüyor. Bazı tarayıcılar ve botlar doğrudan bu adresi istiyor; bir `.ico` eklenmeli. | P2 |
 
 ### 1.4 Hız, erişilebilirlik ve ölçüm
@@ -153,7 +154,7 @@ Bu kutuların hepsi işaretlenmeden yayın duyurusu yapılmaz:
 - [ ] Site sıcak: açılış < 2 s; soğuk başlangıç zamanlayıcısı çalışıyor
 - [ ] Gerçek bir telefonda tam akış: giriş → tartım → fiş → ödeme → rapor
 - [ ] Yanlış bir adres markalı 404 gösteriyor; `/robots.txt` 200 dönüyor
-- [ ] Link taraması 0 kırık bağlantı
+- [x] Link taraması 0 kırık bağlantı (v2.21.0, linkinator)
 - [ ] Paylaşım önizlemesi doğru görünüyor
 - [ ] (Pilot) Demo verisi kapalı, `API_DOKUMANI=false`, `JWT_SECRET` yeni, yedekten geri yükleme denendi, KVKK metinleri yayında
 
@@ -183,7 +184,7 @@ $U = "https://siirt-fistik.onrender.com"
 
 ---
 
-## 5. Sizin yapmanız gerekenler (benim yapamayacaklarım)
+## 4. Sizin yapmanız gerekenler (benim yapamayacaklarım)
 
 | İş | Neden sizde | Ne zaman |
 |---|---|---|
@@ -196,7 +197,21 @@ $U = "https://siirt-fistik.onrender.com"
 | Pilot ortamı: `DEMO_HESAPLARI=false`, `DEMO_VERISI=false`, `GECE_SIFIRLAMA=false`, `API_DOKUMANI=false`, yeni `JWT_SECRET` | Render panelinde sizin yetkinizle | **Pilot öncesi** |
 | Günlük yedek ve bir kez geri yükleme denemesi | Neon hesabınız | **Pilot öncesi** |
 
-## 4. Kaynaklar
+## 5. Belgeler nasıl güncel kalır
+
+Site tek bir bütün: tanıtım sayfası, panel, Python ve Java sürümleri, güvenlik ayarları ve bu iki belge birlikte değişir. Her değişiklikte:
+
+1. **Sürüm:** `scripts/java_panel_aktar.py` içindeki `SURUM` artırılır. Bu belgenin ve [GUVENLIK_KONTROLU.md](GUVENLIK_KONTROLU.md)'nin başındaki **Geçerli sürüm** aynı değere çekilir.
+2. **Hangi belge:** Yayın, SEO, hız, KVKK, erişilebilirlik → bu belge (§1 tablosu ve §2 fazları). Giriş, yetki, sınırlar, başlıklar, bağımlılıklar, gizli bilgiler → GUVENLIK_KONTROLU.md (27 madde). İkisine birden dokunan değişiklik (ör. CSP, giriş sınırı) iki belgede de aynı sayılarla yazılır.
+3. **İki sürüm birlikte:** Güvenlik başlığı, CSP veya aramaya açık sayfa listesi `app/web.py` ve `GuvenlikAyarlari.java`'da birebir aynı olur.
+4. **Ön yüz çıktıları:** Şablonda yeni Tailwind sınıfı ya da ikon kullanıldıysa `npm run derle`, sonra `python -m scripts.java_panel_aktar`; çıktılar commit'e girer.
+5. **Test:** Yeni davranış `tests/` altında testle gelir; tam takım (Python + `--java` + JUnit) yeşil olmadan gönderilmez.
+
+Otomatik denetim:
+- `tests/test_belgeler.py`: iki belgede **Geçerli sürüm** = `SURUM`; belgedeki giriş, sorgu ve hesap talebi sınırları Java'daki değerlerle aynı; CSP, Permissions-Policy ve aramaya açık sayfalar Python ve Java'da aynı; belgelerde adı geçen dosyalar gerçekten var.
+- GitHub "Testler" kontrolü (`.github/workflows/testler.yml`): her gönderimde Python testleri, JUnit ve **ön yüz derlemesi güncel mi** (derleyip fark çıkarsa kırmızı).
+
+## 6. Kaynaklar
 
 - KVKK, [Çerez Uygulamaları Hakkında Rehber](https://kvkk.gov.tr/Icerik/7353/Cerez-Uygulamalari-Hakkinda-Rehber): zorunlu çerezlerde açık rıza aranmaması
 - KVKK, [100 Soruda Kişisel Verilerin Korunması Kanunu](https://www.kvkk.gov.tr/Icerik/4239/100-Soruda-Kisisel-Verilerin-Korunmasi-Kanunu)
