@@ -181,9 +181,11 @@ public final class Oturum {
     @Tag(name = "Oturum")
     public static class OturumKontrolcusu {
         private final OturumServisi servis;
+        private final tr.edu.siirt.fistik.web.IstemciAdresi istemci;
 
-        public OturumKontrolcusu(OturumServisi servis) {
+        public OturumKontrolcusu(OturumServisi servis, tr.edu.siirt.fistik.web.IstemciAdresi istemci) {
             this.servis = servis;
+            this.istemci = istemci;
         }
 
         @PostMapping("/giris")
@@ -191,7 +193,7 @@ public final class Oturum {
                 description = "Başarılıysa 8 saat geçerli bir JWT döner. Sonraki isteklerde `Authorization: Bearer <token>` gönderin. "
                         + "Kullanıcı adı başına 10 / IP başına 30 hatalı denemeden sonra 15 dakika 429.")
         public GirisYaniti giris(@Valid @RequestBody GirisIstegi g, jakarta.servlet.http.HttpServletRequest istek) {
-            return servis.giris(g, istek.getRemoteAddr());
+            return servis.giris(g, istemci.coz(istek));
         }
 
         @PostMapping("/demo-giris")

@@ -117,3 +117,27 @@ def test_hatali_giris_denemeleri_sinirlanir(anonim):
     assert kilitli.status_code == 429 and "dakika sonra" in kilitli.json()["hata"]     # büyük/küçük harf aynı hesap
     baska = anonim.post(f"{API}/oturum/giris", json={"kullanici_adi": ad + "-2", "sifre": "yanlis-sifre"}, headers=ip)
     assert baska.status_code == 401                                                     # başka kullanıcı adı etkilenmez
+
+
+def test_sahte_x_forwarded_for_ile_ip_siniri_atlatilamaz(anonim):
+    # Saldırgan her istekte başlığın soluna farklı sahte adres yazar; vekilin eklediği gerçek adres (en sağdaki) aynı kalır.
+    # IP sayacı gerçek adrese işlediği için 30 hatalı denemeden sonra kilitlenir (kullanıcı adları da her seferinde farklı).
+    import secrets
+    gercek = f"203.0.113.{secrets.randbelow(254) + 1}"
+    for i in range(30):
+        sahte = {"X-Forwarded-For": f"10.{i}.{secrets.randbelow(250)}.1, {gercek}"}
+        r = anonim.post(f"{API}/oturum/giris", headers=sahte,
+                        json={"kullanici_adi": f"puskurtme-{secrets.token_hex(4)}", "sifre": "yanlis-sifre"})
+        assert r.status_code == 401, (i, r.text)
+    r = anonim.post(f"{API}/oturum/giris", headers={"X-Forwarded-For": f"1.2.3.4, {gercek}"},
+                    json={"kullanici_adi": f"puskurtme-{secrets.token_hex(4)}", "sifre": "yanlis-sifre"})
+    assert r.status_code == 429, r.text
+
+
+def test_istemci_adresi_tani_ucu_yalnizca_yoneticiye(client, anonim):
+    assert anonim.get(f"{API}/yonetim/istemci-adresi").status_code == 401
+    r = client.get(f"{API}/yonetim/istemci-adresi", headers={"X-Forwarded-For": "1.1.1.1, 203.0.113.50"})
+    assert r.status_code == 200, r.text
+    v = r.json()
+    assert v["cozulen_istemci"] == "203.0.113.50" and v["baglanti_guvenilir_vekil"] is True
+    assert "1.1.1.1, 203.0.113.50" in v["basliklar"]["X-Forwarded-For"]

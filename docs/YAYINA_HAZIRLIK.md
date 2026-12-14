@@ -1,6 +1,6 @@
 # FıstıkKantar · Yayına hazırlık süreci ve görev listesi
 
-> **Durum tarihi:** 14 Aralık 2026 · **Sürüm:** 2.18.3 (tablo) · Faz 1 → 2.19.0 · Faz 2–3 → 2.20.0 · Faz 4 ve giriş sınırı → 2.21.0 · Güvenlik kontrolü → 2.22.0 · **Geçerli sürüm:** 2.22.0 · **Adres:** https://siirt-fistik.onrender.com
+> **Durum tarihi:** 14 Aralık 2026 · **Sürüm:** 2.18.3 (tablo) · Faz 1 → 2.19.0 · Faz 2–3 → 2.20.0 · Faz 4 ve giriş sınırı → 2.21.0 · Güvenlik kontrolü → 2.22.0 · IP sınırı düzeltmesi → 2.23.0 · **Geçerli sürüm:** 2.23.0 · **Adres:** https://siirt-fistik.onrender.com
 > Bu belge, "siteyi canlıya almadan önce kontrol edilecek 20 madde" listelerini FıstıkKantar'a uyarlar. Siteyi o gün tarayarak her maddenin **şu anki durumunu** yazar. Ardından adım adım bir yayın süreci verir.
 > Teknik kurulum (Neon + Render) için: [YAYINLAMA.md](YAYINLAMA.md). Güvenlik maddeleri için: [GUVENLIK_KONTROLU.md](GUVENLIK_KONTROLU.md).
 > **Bu belge kodla birlikte güncellenir:** kurallar §5'te; tutarlılığı `tests/test_belgeler.py` ve GitHub'daki "Testler" kontrolü denetler.

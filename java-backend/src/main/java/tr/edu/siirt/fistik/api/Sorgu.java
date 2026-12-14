@@ -172,9 +172,11 @@ public final class Sorgu {
     @Tag(name = "Üretici Sorgulama")
     public static class SorguKontrolcusu {
         private final SorguServisi servis;
+        private final tr.edu.siirt.fistik.web.IstemciAdresi istemci;
 
-        public SorguKontrolcusu(SorguServisi servis) {
+        public SorguKontrolcusu(SorguServisi servis, tr.edu.siirt.fistik.web.IstemciAdresi istemci) {
             this.servis = servis;
+            this.istemci = istemci;
         }
 
         @PostMapping("/uretici")
@@ -182,7 +184,7 @@ public final class Sorgu {
                 description = "T.C. Kimlik No + kayıtlı telefonun son 4 hanesi. Yalnızca o üreticinin özeti döner; "
                         + "eşleşmezse 400, T.C. başına 5 / IP başına 60 hatalı denemeden sonra 15 dakika 429.")
         public UreticiSorguYaniti sorgula(@Valid @RequestBody SorguGirisi g, HttpServletRequest istek) {
-            return servis.sorgula(g, istek.getRemoteAddr());
+            return servis.sorgula(g, istemci.coz(istek));
         }
     }
 }

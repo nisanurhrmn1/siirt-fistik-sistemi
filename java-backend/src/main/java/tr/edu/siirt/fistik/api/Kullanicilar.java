@@ -339,7 +339,11 @@ public final class Kullanicilar {
         private final tr.edu.siirt.fistik.kural.PencereSayaci talepSayaci =
                 new tr.edu.siirt.fistik.kural.PencereSayaci(java.time.Duration.ofHours(1));
 
-        public HesapKontrolcusu(KullaniciServisi servis, Kontrolculer.KullaniciCozucu kullanici) {
+        private final tr.edu.siirt.fistik.web.IstemciAdresi istemci;
+
+        public HesapKontrolcusu(KullaniciServisi servis, Kontrolculer.KullaniciCozucu kullanici,
+                                tr.edu.siirt.fistik.web.IstemciAdresi istemci) {
+            this.istemci = istemci;
             this.servis = servis;
             this.kullanici = kullanici;
         }
@@ -351,7 +355,7 @@ public final class Kullanicilar {
         public MesajYaniti talep(@Valid @RequestBody HesapTalebi t, jakarta.servlet.http.HttpServletRequest istek) {
             // Herkese açık uç: bir kişi bekleyen talep kotasını doldurup gerçek talepleri engellemesin,
             // yöneticiye Telegram mesajı yağdırmasın diye IP başına saatte 3 talep
-            String anahtar = "ip:" + istek.getRemoteAddr();
+            String anahtar = "ip:" + istemci.coz(istek);
             if (talepSayaci.say(anahtar) >= 3)
                 throw new tr.edu.siirt.fistik.kural.Hatalar.CokFazlaDenemeHatasi(
                         "Bu bağlantıdan çok fazla hesap talebi gönderildi. Lütfen bir saat sonra tekrar deneyin.");
