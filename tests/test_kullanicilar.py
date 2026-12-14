@@ -25,9 +25,9 @@ def anonim(request, db_engine):
 
 
 def rastgele_ip():
-    """Belgelerde kullanılan TEST-NET adresi: hesap talebi IP sınırı (saatte 3) testler arasında birikmesin."""
+    """Test için ayrılmış 198.18.0.0/15 aralığından rastgele adres: hesap talebi IP sınırı (saatte 3) testler arasında birikmesin."""
     import secrets
-    return {"X-Forwarded-For": f"203.0.113.{secrets.randbelow(254) + 1}, 198.51.100.{secrets.randbelow(254) + 1}"}
+    return {"CF-Connecting-IP": f"198.18.{secrets.randbelow(256)}.{secrets.randbelow(254) + 1}"}
 
 
 def talep(c, kullanici_adi="ayse.kaya", rol="SCALE_OPERATOR", sifre=SIFRE, ip=None, **ek):

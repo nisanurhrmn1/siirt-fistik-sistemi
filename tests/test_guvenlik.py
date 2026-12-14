@@ -109,7 +109,7 @@ def test_hatali_giris_denemeleri_sinirlanir(anonim):
     # çalıştırmada temiz başlasın diye istek farklı bir istemci adresinden geliyormuş gibi gönderilir.
     import secrets
     ad = f"kaba-kuvvet-{secrets.token_hex(4)}"
-    ip = {"X-Forwarded-For": f"10.{secrets.randbelow(250)}.{secrets.randbelow(250)}.{secrets.randbelow(250) + 1}"}
+    ip = {"CF-Connecting-IP": f"10.{secrets.randbelow(250)}.{secrets.randbelow(250)}.{secrets.randbelow(250) + 1}"}
     for _ in range(10):
         r = anonim.post(f"{API}/oturum/giris", json={"kullanici_adi": ad, "sifre": "yanlis-sifre"}, headers=ip)
         assert r.status_code == 401, r.text
@@ -125,19 +125,28 @@ def test_sahte_x_forwarded_for_ile_ip_siniri_atlatilamaz(anonim):
     import secrets
     gercek = f"203.0.113.{secrets.randbelow(254) + 1}"
     for i in range(30):
-        sahte = {"X-Forwarded-For": f"10.{i}.{secrets.randbelow(250)}.1, {gercek}"}
+        # Canlıdaki gibi: Cloudflare gerçek adresi CF-Connecting-IP'ye yazar; XFF = sahte…, gerçek, Cloudflare, Render-iç.
+        # Yarısında CF başlığı yok: o zaman zincirde sondan 3. değer (yine gerçek adres) kullanılır.
+        zincir = f"10.{i}.{secrets.randbelow(250)}.1, {gercek}, 104.23.243.{i + 1}, 10.25.89.{i + 1}"
+        sahte = {"X-Forwarded-For": zincir} | ({"CF-Connecting-IP": gercek} if i % 2 else {})
         r = anonim.post(f"{API}/oturum/giris", headers=sahte,
                         json={"kullanici_adi": f"puskurtme-{secrets.token_hex(4)}", "sifre": "yanlis-sifre"})
         assert r.status_code == 401, (i, r.text)
-    r = anonim.post(f"{API}/oturum/giris", headers={"X-Forwarded-For": f"1.2.3.4, {gercek}"},
+    r = anonim.post(f"{API}/oturum/giris", headers={"X-Forwarded-For": f"1.2.3.4, {gercek}, 104.23.243.9, 10.25.89.9",
+                                                      "CF-Connecting-IP": gercek},
                     json={"kullanici_adi": f"puskurtme-{secrets.token_hex(4)}", "sifre": "yanlis-sifre"})
     assert r.status_code == 429, r.text
 
 
 def test_istemci_adresi_tani_ucu_yalnizca_yoneticiye(client, anonim):
     assert anonim.get(f"{API}/yonetim/istemci-adresi").status_code == 401
-    r = client.get(f"{API}/yonetim/istemci-adresi", headers={"X-Forwarded-For": "1.1.1.1, 203.0.113.50"})
+    zincir = "1.1.1.1, 203.0.113.50, 104.23.243.1, 10.25.89.1"
+    r = client.get(f"{API}/yonetim/istemci-adresi", headers={"X-Forwarded-For": zincir, "CF-Connecting-IP": "203.0.113.50"})
     assert r.status_code == 200, r.text
     v = r.json()
     assert v["cozulen_istemci"] == "203.0.113.50" and v["baglanti_guvenilir_vekil"] is True
-    assert "1.1.1.1, 203.0.113.50" in v["basliklar"]["X-Forwarded-For"]
+    assert v["baslik_ayari"] == "CF-Connecting-IP" and v["vekil_sayisi"] == 3
+    assert zincir in v["basliklar"]["X-Forwarded-For"]
+    # CF başlığı yoksa zincirde sondan 3. değer
+    r = client.get(f"{API}/yonetim/istemci-adresi", headers={"X-Forwarded-For": zincir})
+    assert r.json()["cozulen_istemci"] == "203.0.113.50"
