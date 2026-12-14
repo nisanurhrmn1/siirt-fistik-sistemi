@@ -336,6 +336,8 @@ public final class Kullanicilar {
     public static class HesapKontrolcusu {
         private final KullaniciServisi servis;
         private final Kontrolculer.KullaniciCozucu kullanici;
+        private final tr.edu.siirt.fistik.kural.PencereSayaci talepSayaci =
+                new tr.edu.siirt.fistik.kural.PencereSayaci(java.time.Duration.ofHours(1));
 
         public HesapKontrolcusu(KullaniciServisi servis, Kontrolculer.KullaniciCozucu kullanici) {
             this.servis = servis;
@@ -346,8 +348,16 @@ public final class Kullanicilar {
         @ResponseStatus(HttpStatus.CREATED)
         @Operation(summary = "Hesap talebi gönder (giriş gerektirmez)",
                 description = "Hesap, yönetici onaylayana kadar giriş yapamaz. Yönetici rolü talep edilemez.")
-        public MesajYaniti talep(@Valid @RequestBody HesapTalebi t) {
-            return servis.talepOlustur(t);
+        public MesajYaniti talep(@Valid @RequestBody HesapTalebi t, jakarta.servlet.http.HttpServletRequest istek) {
+            // Herkese açık uç: bir kişi bekleyen talep kotasını doldurup gerçek talepleri engellemesin,
+            // yöneticiye Telegram mesajı yağdırmasın diye IP başına saatte 3 talep
+            String anahtar = "ip:" + istek.getRemoteAddr();
+            if (talepSayaci.say(anahtar) >= 3)
+                throw new tr.edu.siirt.fistik.kural.Hatalar.CokFazlaDenemeHatasi(
+                        "Bu bağlantıdan çok fazla hesap talebi gönderildi. Lütfen bir saat sonra tekrar deneyin.");
+            MesajYaniti y = servis.talepOlustur(t);
+            talepSayaci.ekle(anahtar);
+            return y;
         }
 
         @PostMapping("/sifre-degistir")

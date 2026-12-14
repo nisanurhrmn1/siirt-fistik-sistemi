@@ -12,7 +12,7 @@ from jinja2 import Environment, FileSystemLoader
 
 ROOT = Path(__file__).resolve().parents[1]
 HEDEF = ROOT / "java-backend" / "src" / "main" / "resources" / "static"
-SURUM = "2.21.0"
+SURUM = "2.22.0"
 
 REDOC = """<!doctype html>
 <html lang="tr">
@@ -46,6 +46,16 @@ def main() -> None:
     (HEDEF / "robots.txt").write_text((ROOT / "app" / "templates" / "robots.txt").read_text(encoding="utf-8"), encoding="utf-8")
     (HEDEF / "error").mkdir(exist_ok=True)
     (HEDEF / "error" / "404.html").write_text((ROOT / "app" / "templates" / "404.html").read_text(encoding="utf-8"), encoding="utf-8")
+    # Sunucu hatası ve diğer durumlar: Spring'in "Whitelabel Error Page" sayfası (çerçeve adını ve iç ayrıntıyı gösterir) yerine
+    sayfa = (ROOT / "app" / "templates" / "404.html").read_text(encoding="utf-8")
+    for eski, yeni in (("<title>Sayfa bulunamadı", "<title>Bir sorun oluştu"), ("HATA 404", "HATA"),
+                       ("Aradığınız sayfa bulunamadı", "Bir sorun oluştu"),
+                       ("Adres yanlış yazılmış ya da sayfa kaldırılmış olabilir. FıstıkKantar paneline ana sayfadan ulaşabilirsiniz.",
+                        "İsteğiniz şu an tamamlanamadı. Birkaç saniye sonra tekrar deneyin; sorun sürerse ana sayfadan devam edin.")):
+        assert eski in sayfa, eski
+        sayfa = sayfa.replace(eski, yeni)
+    for ad in ("5xx.html", "4xx.html"):
+        (HEDEF / "error" / ad).write_text(sayfa, encoding="utf-8")
     shutil.copyfile(ROOT / "app" / "static" / "img" / "favicon.ico", HEDEF / "favicon.ico")
     shutil.rmtree(HEDEF / "static", ignore_errors=True)
     # Windows bazen boşalan klasörü bir süre kilitli tutar: üzerine kopyala (eski dosyalar rmtree ile silindi)

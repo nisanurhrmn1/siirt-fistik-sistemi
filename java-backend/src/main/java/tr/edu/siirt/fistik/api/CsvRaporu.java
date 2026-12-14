@@ -33,9 +33,13 @@ public final class CsvRaporu {
         return t == null ? "" : t.atZoneSameInstant(Dogrulama.TR).format(SAAT);
     }
 
-    /** ';', '"' veya satır sonu içeren alanlar tırnaklanır. */
+    /**
+     * ';', '"' veya satır sonu içeren alanlar tırnaklanır. Excel formül enjeksiyonuna karşı: =, +, -, @, sekme ya da
+     * satır başıyla başlayan metin (ör. üretici adı "=HYPERLINK(...)") başına ' alır; sayılar olduğu gibi kalır.
+     */
     static String alan(Object o) {
         String s = o == null ? "" : o.toString();
+        if (!s.isEmpty() && "=+-@\t\r".indexOf(s.charAt(0)) >= 0 && !s.matches("-?[0-9]+([.,][0-9]+)?")) s = "'" + s;
         return s.contains(";") || s.contains("\"") || s.contains("\n") || s.contains("\r")
                 ? "\"" + s.replace("\"", "\"\"") + "\"" : s;
     }

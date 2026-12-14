@@ -24,8 +24,14 @@ def anonim(request, db_engine):
         yield c
 
 
-def talep(c, kullanici_adi="ayse.kaya", rol="SCALE_OPERATOR", sifre=SIFRE, **ek):
-    return c.post(f"{API}/oturum/hesap-talebi", json={
+def rastgele_ip():
+    """Belgelerde kullanılan TEST-NET adresi: hesap talebi IP sınırı (saatte 3) testler arasında birikmesin."""
+    import secrets
+    return {"X-Forwarded-For": f"203.0.113.{secrets.randbelow(254) + 1}, 198.51.100.{secrets.randbelow(254) + 1}"}
+
+
+def talep(c, kullanici_adi="ayse.kaya", rol="SCALE_OPERATOR", sifre=SIFRE, ip=None, **ek):
+    return c.post(f"{API}/oturum/hesap-talebi", headers=ip or rastgele_ip(), json={
         "kullanici_adi": kullanici_adi, "ad_soyad": "Ayşe Kaya", "istenen_rol": rol, "sifre": sifre} | ek)
 
 
@@ -163,3 +169,16 @@ def test_yonetici_kendi_rolunu_dusuremez(client, anonim):
     assert r.status_code == 400 and "Kendi rolünüzü" in r.json()["hata"]
     # Yönetici ikinci yöneticiyi düşürebilir (aktif yönetici sayısı 2)
     assert client.patch(f"{API}/kullanicilar/{u['id']}", json={"rol": "ACCOUNTING"}).status_code == 200
+
+
+def test_hesap_talebi_ip_basina_sinirlanir(client, anonim):
+    ip = rastgele_ip()
+    for i in range(3):
+        assert talep(anonim, f"sinir.deneme{i}", ip=ip).status_code == 201
+    r = talep(anonim, "sinir.deneme3", ip=ip)
+    assert r.status_code == 429 and "bir saat sonra" in r.json()["hata"]
+    assert talep(anonim, "sinir.deneme4").status_code == 201                         # başka adres etkilenmez
+    for i in range(5):                                                               # bekleyen talepleri temizle
+        bekleyen = [k for k in client.get(f"{API}/kullanicilar").json() if k["kullanici_adi"] == f"sinir.deneme{i}"]
+        for k in bekleyen:
+            client.delete(f"{API}/kullanicilar/{k['id']}/talep")

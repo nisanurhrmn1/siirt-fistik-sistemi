@@ -16,15 +16,12 @@ import org.springframework.web.bind.annotation.*;
 import tr.edu.siirt.fistik.alan.User;
 import tr.edu.siirt.fistik.alan.UserRole;
 import tr.edu.siirt.fistik.kural.Hatalar.CokFazlaDenemeHatasi;
+import tr.edu.siirt.fistik.kural.PencereSayaci;
 import tr.edu.siirt.fistik.kural.Hatalar.YetkiHatasi;
 
 import java.time.Duration;
 import java.time.Instant;
-import java.util.ArrayDeque;
-import java.util.Deque;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.Set;
 
 /** Oturum: giriş, demo girişi, oturumdaki kullanıcı. */
@@ -74,45 +71,35 @@ public final class Oturum {
      */
     @org.springframework.stereotype.Component
     public static class GirisSiniri {
+        private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(GirisSiniri.class);
         private final int kullaniciSiniri, ipSiniri;
-        private final Duration pencere;
-        private final Map<String, Deque<Instant>> kayitlar = new ConcurrentHashMap<>();
+        private final PencereSayaci sayac;
 
         public GirisSiniri(@Value("${fistik.giris.kullanici-deneme:10}") int kullaniciSiniri,
                            @Value("${fistik.giris.ip-deneme:30}") int ipSiniri,
                            @Value("${fistik.giris.pencere-dakika:15}") int pencereDakika) {
             this.kullaniciSiniri = kullaniciSiniri;
             this.ipSiniri = ipSiniri;
-            this.pencere = Duration.ofMinutes(pencereDakika);
-        }
-
-        private int say(String anahtar) {
-            Deque<Instant> d = kayitlar.get(anahtar);
-            if (d == null) return 0;
-            synchronized (d) {
-                Instant sinir = Instant.now().minus(pencere);
-                while (!d.isEmpty() && d.peekFirst().isBefore(sinir)) d.pollFirst();
-                return d.size();
-            }
+            this.sayac = new PencereSayaci(Duration.ofMinutes(pencereDakika));
         }
 
         void kontrol(String kullanici, String ip) {
-            if (say("k:" + kullanici) >= kullaniciSiniri || say("ip:" + ip) >= ipSiniri)
+            if (sayac.say("k:" + kullanici) >= kullaniciSiniri || sayac.say("ip:" + ip) >= ipSiniri) {
+                log.warn("Giriş geçici olarak kilitli: kullanıcı adı '{}', ip {}", kullanici, ip);
                 throw new CokFazlaDenemeHatasi("Çok fazla hatalı giriş denemesi. Lütfen %d dakika sonra tekrar deneyin."
-                        .formatted(pencere.toMinutes()));
-        }
-
-        void basarisiz(String kullanici, String ip) {
-            for (String a : List.of("k:" + kullanici, "ip:" + ip)) {
-                Deque<Instant> d = kayitlar.computeIfAbsent(a, x -> new ArrayDeque<>());
-                synchronized (d) {
-                    d.addLast(Instant.now());
-                }
+                        .formatted(sayac.pencere().toMinutes()));
             }
         }
 
+        void basarisiz(String kullanici, String ip) {
+            sayac.ekle("k:" + kullanici);
+            sayac.ekle("ip:" + ip);
+            // Şifre asla yazılmaz; yalnızca kim, nereden ve kaçıncı deneme
+            log.warn("Hatalı giriş: kullanıcı adı '{}', ip {} ({}. deneme)", kullanici, ip, sayac.say("k:" + kullanici));
+        }
+
         void basarili(String kullanici) {
-            kayitlar.remove("k:" + kullanici);
+            sayac.sifirla("k:" + kullanici);
         }
     }
 
