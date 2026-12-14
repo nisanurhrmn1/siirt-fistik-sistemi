@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gizlilik ve KVKK Aydınlatma Metni · FıstıkKantar</title>
+  <meta name="description" content="FıstıkKantar'da işlenen kişisel veriler, işleme amaçları, hukuki sebepler, aktarım ve KVKK kapsamındaki haklarınız.">
+  <link rel="canonical" href="https://siirt-fistik.onrender.com/gizlilik">
+  <link rel="icon" href="/static/img/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="/static/css/tanitim.css?v={{ surum }}">
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <header class="ust">
+    <div class="kap ust-ic">
+      <a class="marka" href="/" aria-label="FıstıkKantar ana sayfa">
+        <img src="/static/img/logo-amblem.webp" alt="" width="40" height="40"><span>FıstıkKantar</span>
+      </a>
+      <a class="dugme dugme-ince" href="/panel">Giriş yap</a>
+    </div>
+  </header>
+
+  <main id="icerik" class="kap dar yasal">
+    <h1>Gizlilik ve KVKK Aydınlatma Metni</h1>
+    <p class="tarih">Son güncelleme: 14 Aralık 2026</p>
+
+    <div class="uyari">
+      <strong>Demo sürümü hakkında:</strong> Bu site, FıstıkKantar'ın örnek verilerle çalışan herkese açık demosudur. Demo veritabanı her gece sıfırlanır.
+      Lütfen gerçek T.C. kimlik numarası, telefon veya IBAN girmeyin. Sistem bir alım merkezinde gerçek verilerle kullanıldığında
+      veri sorumlusu o alım merkezidir; bu metin alım merkezinin unvanı ve iletişim bilgileriyle güncellenmeli ve bir hukukçu tarafından
+      gözden geçirilmelidir. Bu metin hukuki görüş değildir.
+    </div>
+
+    <p>6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde
+      Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca, FıstıkKantar'da hangi kişisel verilerin, hangi amaçla ve hangi hukuki sebeple
+      işlendiğini aşağıda açıklıyoruz.</p>
+
+    <h2>1. Veri sorumlusu</h2>
+    <p>Demo sürümünde veri sorumlusu FıstıkKantar proje ekibidir (Fatma Nisanur Harman ve Vesile Karademir, Siirt Üniversitesi
+      Bilgisayar Mühendisliği). Gerçek kullanımda veri sorumlusu, sistemi kullanan fıstık alım merkezidir.</p>
+
+    <h2>2. İşlenen kişisel veriler, amaçlar ve hukuki sebepler</h2>
+    <table>
+      <thead><tr><th>Kimin verisi</th><th>Hangi veriler</th><th>Amaç</th><th>Hukuki sebep (KVKK m.5/2)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Üreticiler</td>
+          <td>Ad soyad, T.C. kimlik no, telefon, ilçe, banka ve IBAN; teslimat bilgileri (tarih, plaka, ağırlık, kalite analizi, fiyat), emanet, avans, ödeme ve kesinti kayıtları</td>
+          <td>Fıstık alımının kaydı, hakediş ve ödemenin hesaplanması, fiş ve SMS ile bilgilendirme, üreticinin bakiyesini sorgulayabilmesi</td>
+          <td>(c) sözleşmenin kurulması ve ifası; (ç) vergi ve ticaret mevzuatından doğan yükümlülükler; (f) kayıtların doğruluğu ve uyuşmazlıkların önlenmesi için meşru menfaat</td>
+        </tr>
+        <tr>
+          <td>Panel kullanıcıları (kantar memuru, muhasebe, yönetici vb.)</td>
+          <td>Ad soyad, kullanıcı adı, rol, şifrenin geri döndürülemez özeti (bcrypt), yapılan işlemlerin kaydı</td>
+          <td>Hesap açma, giriş ve yetkilendirme, işlemlerin kim tarafından yapıldığının izlenmesi</td>
+          <td>(c) sözleşmenin ifası; (f) sistem güvenliği ve denetim için meşru menfaat</td>
+        </tr>
+        <tr>
+          <td>Hesap talep edenler</td>
+          <td>Ad soyad, kullanıcı adı, talep edilen rol, isteğe bağlı not</td>
+          <td>Talebin yöneticiye iletilmesi ve değerlendirilmesi</td>
+          <td>(c) sözleşmenin kurulması için gerekli olması</td>
+        </tr>
+        <tr>
+          <td>Bakiye sorgulayan üreticiler</td>
+          <td>T.C. kimlik no ve telefonun son 4 hanesi (yalnızca eşleştirme için), başarısız denemelerde IP adresi</td>
+          <td>Kimliği doğrulayıp bakiye ve emanet bilgisini göstermek, deneme yanılma saldırılarını sınırlamak</td>
+          <td>(f) güvenlik için meşru menfaat</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Bakiye sorgusunda T.C. kimlik numarası kayıt dosyalarına yazılmaz. Kişisel veriler, panelde ve kâğıt fişte elektronik ortamda
+      ve kısmen otomatik yollarla toplanır.</p>
+
+    <h2>3. Kişisel verilerin aktarılması</h2>
+    <ul>
+      <li><strong>Barındırma hizmetleri:</strong> Sunucu (Render) ve veritabanı (Neon) Amerika Birleşik Devletleri'nde bulunur. Bu nedenle veriler
+        yurt dışına aktarılmış olur (KVKK m.9). Gerçek kullanımda bu aktarım için Kurul'un belirlediği standart sözleşme
+        imzalanıp Kurum'a bildirilmeli ya da veriler Türkiye'de barındırılmalıdır.</li>
+      <li><strong>Hesap talebi bildirimi:</strong> Yeni hesap talebinde ad soyad, kullanıcı adı, rol ve not, yöneticiye Telegram üzerinden iletilir
+        (Telegram yurt dışında bir hizmettir).</li>
+      <li><strong>SMS hizmeti:</strong> Gerçek kullanımda üreticiye bilgilendirme SMS'i, anlaşılan SMS sağlayıcısı üzerinden gönderilir. Demoda SMS gönderilmez.</li>
+      <li><strong>Kamu kurumları ve bankalar:</strong> Mevzuatın gerektirdiği hallerde yetkili kamu kurumlarına (ör. vergi daireleri) ve ödeme için bankalara.</li>
+    </ul>
+
+    <h2>4. Saklama süresi</h2>
+    <p>Demo verileri her gece 03:00'te silinir. Gerçek kullanımda alım, ödeme ve fiş kayıtları, ilgili mevzuatın öngördüğü süre boyunca
+      (örneğin Vergi Usul Kanunu uyarınca defter ve belgeler için 5 yıl) saklanır; süre dolunca silinir, yok edilir veya anonim hale getirilir.</p>
+
+    <h2>5. Çerezler ve tarayıcı depolama</h2>
+    <p>FıstıkKantar <strong>çerez kullanmaz</strong> ve ziyaretçileri izleyen bir analiz aracı içermez. Tarayıcınızda yalnızca hizmetin çalışması
+      için zorunlu bilgiler tutulur:</p>
+    <ul>
+      <li><strong>Oturum anahtarı</strong> (sessionStorage): giriş yaptığınızı hatırlar; sekmeyi kapatınca silinir.</li>
+      <li><strong>Ekran tercihleri</strong> (localStorage): gece/gündüz modu, yan menünün daraltılması ve kantar ekranı ayarları.</li>
+      <li><strong>Çevrimdışı önbellek</strong> (service worker): panelin arayüz dosyaları; para ve stok verileri önbelleğe alınmaz.</li>
+    </ul>
+    <p>Bu bilgiler talep ettiğiniz hizmetin sunulması için zorunlu olduğundan açık rızanız aranmaz. Tarayıcı ayarlarından silebilirsiniz.</p>
+
+    <h2>6. KVKK 11. madde kapsamındaki haklarınız</h2>
+    <ul>
+      <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme ve işlenmişse bilgi talep etme,</li>
+      <li>İşlenme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme,</li>
+      <li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme,</li>
+      <li>Eksik veya yanlış işlenmişse düzeltilmesini isteme,</li>
+      <li>KVKK m.7'deki şartlar çerçevesinde silinmesini veya yok edilmesini isteme,</li>
+      <li>Düzeltme ve silme işlemlerinin aktarıldığı üçüncü kişilere bildirilmesini isteme,</li>
+      <li>Münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme,</li>
+      <li>Kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme.</li>
+    </ul>
+
+    <h2>7. Başvuru</h2>
+    <p>Gerçek kullanımda başvurular, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca yazılı olarak veya kayıtlı
+      elektronik posta (KEP), güvenli elektronik imza ya da veri sorumlusuna daha önce bildirilen e-posta adresi üzerinden alım
+      merkezine yapılır; en geç 30 gün içinde ücretsiz yanıtlanır. Demo sürümüyle ilgili sorularınız için
+      <a href="https://github.com/nisanurhrmn1/siirt-fistik-sistemi" target="_blank" rel="noopener">proje sayfasını</a> kullanabilirsiniz.</p>
+  </main>
+
+  <footer class="alt">
+    <div class="kap alt-ic">
+      <p>© 2026 FıstıkKantar · Siirt Üniversitesi Bilgisayar Mühendisliği</p>
+      <nav aria-label="Yasal">
+        <a href="/">Ana sayfa</a>
+        <a href="/kullanim-kosullari">Kullanım koşulları</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

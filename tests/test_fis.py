@@ -76,7 +76,7 @@ def test_emanet_fisi_fiyatsiz_ve_elle_tartim_isaretli(request, client, uretici):
 
 def test_fis_sablonu_alanlari_baglar(client):
     """Fiş modalı gerekli alanları bağlar; işlem türü etiketleri ve tartım ibaresi kodda tanımlı."""
-    html = client.get("/").text
+    html = client.get("/panel").text
     fis = html[html.index("<!-- ─── Kantar fişi"):]
     baglar = {
         "islem-turu": 'x-text="fisIslemTuru(fis)"',

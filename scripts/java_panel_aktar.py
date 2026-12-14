@@ -12,7 +12,7 @@ from jinja2 import Environment, FileSystemLoader
 
 ROOT = Path(__file__).resolve().parents[1]
 HEDEF = ROOT / "java-backend" / "src" / "main" / "resources" / "static"
-SURUM = "2.19.0"
+SURUM = "2.20.0"
 
 REDOC = """<!doctype html>
 <html lang="tr">
@@ -34,13 +34,15 @@ REDOC = """<!doctype html>
 def main() -> None:
     env = Environment(loader=FileSystemLoader(ROOT / "app" / "templates"), autoescape=True)
     env.globals["url_for"] = lambda _ad, path: f"/static/{path}"
-    html = env.get_template("index.html").render(surum=SURUM)
-
     HEDEF.mkdir(parents=True, exist_ok=True)
-    (HEDEF / "index.html").write_text(html, encoding="utf-8")
+    # Kök: herkese açık tanıtım sayfası (Spring Boot karşılama sayfası); panel /panel → panel.html (YayinSayfalari)
+    for sablon, hedef in (("tanitim.html", "index.html"), ("index.html", "panel.html"), ("gizlilik.html", "gizlilik.html"),
+                          ("kullanim_kosullari.html", "kullanim-kosullari.html"), ("sitemap.xml", "sitemap.xml"),
+                          ("llms.txt", "llms.txt")):
+        (HEDEF / hedef).write_text(env.get_template(sablon).render(surum=SURUM), encoding="utf-8")
     (HEDEF / "redoc.html").write_text(REDOC, encoding="utf-8")
     (HEDEF / "sw.js").write_text(env.get_template("sw.js").render(surum=SURUM), encoding="utf-8")
-    # Yayın dosyaları: robots.txt ve favicon.ico kökte; 404.html Spring Boot'un tarayıcı hata sayfası (static/error/)
+    # robots.txt ve favicon.ico kökte; 404.html Spring Boot'un tarayıcı hata sayfası (static/error/)
     (HEDEF / "robots.txt").write_text((ROOT / "app" / "templates" / "robots.txt").read_text(encoding="utf-8"), encoding="utf-8")
     (HEDEF / "error").mkdir(exist_ok=True)
     (HEDEF / "error" / "404.html").write_text((ROOT / "app" / "templates" / "404.html").read_text(encoding="utf-8"), encoding="utf-8")

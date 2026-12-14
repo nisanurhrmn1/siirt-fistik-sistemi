@@ -75,7 +75,7 @@ public class TelegramBildirimServisi {
     public TelegramBildirimServisi(@Value("${telegram.bot.token:}") String token,
                                    @Value("${telegram.bot.chat-id:}") String chatId,
                                    @Value("${telegram.bot.api-url:https://api.telegram.org}") String apiAdresi,
-                                   @Value("${telegram.panel-url:https://siirt-fistik.onrender.com}") String panelAdresi) {
+                                   @Value("${telegram.panel-url:https://siirt-fistik.onrender.com/panel}") String panelAdresi) {
         this.token = temizle(token);
         this.chatId = temizle(chatId);
         this.panelAdresi = panelAdresi;

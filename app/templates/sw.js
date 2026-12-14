@@ -3,7 +3,7 @@
 // API yanıtları (/api/) asla önbelleğe alınmaz: para ve stok verisi her zaman sunucudan gelir.
 const ONBELLEK = 'fistik-panel-{{ surum }}';
 const ON_YUKLE = [
-  '/',
+  '/panel',
   '/static/css/app.css?v={{ surum }}',
   '/static/js/app.js?v={{ surum }}',
   '/static/vendor/tailwindcss-3.4.5.js',
@@ -39,10 +39,10 @@ self.addEventListener('fetch', (e) => {
     // Sayfa: önce ağ (yeni sürüm hemen gelsin), bağlantı yoksa önbellekteki kabuk
     e.respondWith(fetch(istek)
       .then((yanit) => {
-        if (yanit.ok && url.pathname === '/') { const kopya = yanit.clone(); caches.open(ONBELLEK).then((c) => c.put('/', kopya)); }
+        if (yanit.ok && url.pathname === '/panel') { const kopya = yanit.clone(); caches.open(ONBELLEK).then((c) => c.put('/panel', kopya)); }
         return yanit;
       })
-      .catch(() => caches.match('/')));
+      .catch(() => caches.match('/panel')));
     return;
   }
 

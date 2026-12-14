@@ -208,7 +208,7 @@ def test_tartim_listesi_ve_uretici_bakiyeleri(client, uretici):
 
 
 def test_panel_sayfasi_ve_statik_dosyalar(client):
-    r = client.get("/")
+    r = client.get("/panel")
     assert r.status_code == 200 and "x-data=\"panel\"" in r.text and "/static/js/app.js" in r.text
     assert client.get("/static/js/app.js").status_code == 200
     assert client.get("/static/css/app.css").status_code == 200
@@ -216,7 +216,7 @@ def test_panel_sayfasi_ve_statik_dosyalar(client):
 
 def test_kenar_cubugu_api_baglantisi_yok_ve_daraltma_kalici(client):
     """Yan menüde API dokümanı bağlantısı yok (adres çalışır); daraltma düğmesi tercihi tarayıcıda saklar."""
-    html = client.get("/").text
+    html = client.get("/panel").text
     menu = html[html.index("<aside"):html.index("</aside>")]
     assert "API Doküman" not in menu and 'href="/docs"' not in menu
     assert client.get("/docs").status_code == 200   # Swagger arayüzü yerinde: yalnızca menüden kaldırıldı
@@ -246,9 +246,9 @@ def test_fistik_fotograflari_ve_service_worker(client):
 def test_cevrimdisi_calisir_dis_kaynak_yok(client):
     """Panel ve doküman sayfaları yalnızca yerel /static dosyalarını kullanmalı (internetsiz sunum)."""
     import re
-    for yol in ("/", "/docs", "/redoc"):
-        # Tıklanan bağlantılar (<a href>) bir şey yüklemez; yalnızca script, stil, görsel gibi kaynaklar sayılır
-        html = re.sub(r"<a\s[^>]*>", "", client.get(yol).text)
+    for yol in ("/", "/panel", "/gizlilik", "/kullanim-kosullari", "/docs", "/redoc"):
+        # Tıklanan bağlantılar (<a href>) ve canonical adres bir şey yüklemez; yalnızca script, stil, görsel gibi kaynaklar sayılır
+        html = re.sub(r'<a\s[^>]*>|<link rel="canonical"[^>]*>', "", client.get(yol).text)
         dis = [u for u in re.findall(r'(?:src|href)=["\'](https?://[^"\']+)', html)
                if not u.startswith(str(client.base_url))]
         assert dis == [], f"{yol} dış kaynak içeriyor: {dis}"
@@ -286,7 +286,7 @@ def test_stok_durumu_ve_gunluk_ozet(client, uretici):
 
 def test_fistikkantar_logosu_ve_uygulama_ikonlari(client):
     """Panel FıstıkKantar logosunu kullanır; favicon, ana ekran ikonları ve manifest sunulur."""
-    html = client.get("/").text
+    html = client.get("/panel").text
     menu = html[html.index("<aside"):html.index("</aside>")]
     assert "img/logo-amblem.webp" in menu and "FıstıkKantar" in menu
     assert "img/logo-tam.webp" in html and "img/favicon-64.png" in html and "/static/manifest.json" in html

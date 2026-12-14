@@ -87,7 +87,7 @@ def test_talep_kaydedilince_yoneticiye_telegram_mesaji_gider(anonim, telegram):
     metin = govde["text"]
     for parca in ("Yeni Hesap Talebi Var!", "<b>Ad Soyad:</b> Ayşe Kaya", "<b>Kullanıcı Adı:</b> tg.deneme",
                   "<b>Talep Edilen Rol:</b> Muhasebe", "&lt;b&gt;muhasebe&lt;/b&gt; &amp; finans",
-                  "Onaylamak için panele gidin: https://siirt-fistik.onrender.com"):
+                  "Onaylamak için panele gidin: https://siirt-fistik.onrender.com/panel"):
         assert parca in metin, parca
     assert "Deneme-1234" not in json.dumps(govde)              # şifre asla gönderilmez
 

@@ -1,0 +1,22 @@
+# FıstıkKantar
+
+> Siirt fıstığı alım merkezleri için kantardan üretici ödemesine kadar tüm süreci tek ve değiştirilemez kayıtta tutan web tabanlı sistem. Siirt Üniversitesi Bilgisayar Mühendisliği öğrenci projesidir (Fatma Nisanur Harman, Vesile Karademir).
+
+Sistem; kantar tartımı (indikatörden Web Serial ile otomatik okuma), Siirt fıstığına özgü kalite analizi (ana çatlak oranı, boş/kör tane oranı, randıman, nem; yaş ve kuru-kavlak ayrımı), kalite sınıfına göre günlük fiyatın tartım anında kilitlenmesi, emanet fıstık kaydı, avans mahsubu, kesintiler (stopaj, borsa, komisyon), üretici ödemesi, 80 mm termal fiş, SMS bildirimi, depo/silo stoku ve sevkiyatı kapsar. Üretici, T.C. kimlik numarası ve telefonunun son 4 hanesiyle bakiyesini şifresiz sorgulayabilir.
+
+Teknoloji: Java 21, Spring Boot 3, PostgreSQL; arayüz Alpine.js. Canlı demo örnek verilerle çalışır.
+
+## Sayfalar
+
+- [Tanıtım](https://siirt-fistik.onrender.com/): Ürün, nasıl çalıştığı ve sık sorulan sorular
+- [Canlı demo paneli](https://siirt-fistik.onrender.com/panel): Rol seçerek şifresiz demo girişi
+- [Gizlilik ve KVKK](https://siirt-fistik.onrender.com/gizlilik): Kişisel verilerin işlenmesi hakkında aydınlatma metni
+- [Kullanım koşulları](https://siirt-fistik.onrender.com/kullanim-kosullari)
+
+## Kaynak kod
+
+- [GitHub deposu](https://github.com/nisanurhrmn1/siirt-fistik-sistemi): Kaynak kod, mimari belgeler ve proje raporu
+
+## Optional
+
+- [REST API dokümanı (Swagger)](https://siirt-fistik.onrender.com/docs)

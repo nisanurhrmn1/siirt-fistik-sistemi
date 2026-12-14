@@ -56,6 +56,14 @@ public class GuvenlikAyarlari {
 
     private static final Logger log = LoggerFactory.getLogger(GuvenlikAyarlari.class);
 
+    /**
+     * Arama motorunda görünecek herkese açık sayfalar; geri kalan her şey noindex alır. Başlık yanıt gönderilirken
+     * yazıldığı için içeride yönlendirilen dosya adları da listededir ("/" → /index.html, /gizlilik → /gizlilik.html).
+     * Bu .html adresleri canonical etiketiyle asıl adrese bağlanır.
+     */
+    static final java.util.Set<String> INDEKSLENEBILIR = java.util.Set.of("/", "/index.html", "/gizlilik", "/gizlilik.html",
+            "/kullanim-kosullari", "/kullanim-kosullari.html");
+
     @Bean
     public PasswordEncoder sifreleyici() {
         return new BCryptPasswordEncoder();
@@ -99,13 +107,15 @@ public class GuvenlikAyarlari {
 
         return http
                 .csrf(c -> c.disable())
-                // Yayın başlıkları (Python sürümündeki app/web.py ile aynı). Panel giriş arkasında: tüm site arama
-                // sonuçlarının dışında. Kantar indikatörü Web Serial ile okunur; "serial" yalnızca bu siteye açık.
+                // Yayın başlıkları (Python sürümündeki app/web.py ile aynı). Yalnızca tanıtım ve yasal sayfalar aramaya
+                // açık; panel, API ve dokümanlar noindex. Kantar indikatörü Web Serial ile okunur; "serial" yalnızca bu siteye açık.
                 .headers(h -> h
                         .referrerPolicy(r -> r.policy(ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
                         .addHeaderWriter(new StaticHeadersWriter("Permissions-Policy",
                                 "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(self)"))
-                        .addHeaderWriter(new StaticHeadersWriter("X-Robots-Tag", "noindex")))
+                        .addHeaderWriter((istek, yanit) -> {
+                            if (!INDEKSLENEBILIR.contains(istek.getRequestURI())) yanit.setHeader("X-Robots-Tag", "noindex");
+                        }))
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a
                         .requestMatchers("/", "/index.html", "/redoc", "/redoc.html", "/docs", "/static/**", "/favicon.ico",

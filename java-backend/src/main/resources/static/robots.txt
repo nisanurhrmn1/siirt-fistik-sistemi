@@ -1,6 +1,9 @@
-# FistikKantar - giris gerektiren bir yonetim paneli.
-# Tarama serbest; panel sayfalari "X-Robots-Tag: noindex" basligiyla arama sonuclarinin disinda tutulur
-# (Google, robots.txt ile engellenen sayfadaki noindex'i goremez; bu yuzden burada engellenmez).
+# FistikKantar - Siirt fistigi alim ve uretici odeme sistemi.
+# Tanitim sayfasi ve yasal metinler aramaya acik; panel (/panel), API ve dokuman sayfalari
+# "X-Robots-Tag: noindex" basligiyla arama sonuclarinin disinda tutulur. Google, robots.txt ile
+# engellenen sayfadaki noindex'i goremeyecegi icin panel burada engellenmez.
 # Not: Bu dosya bilerek yalnizca ASCII karakter icerir (sunucu karakter setini bildirmeyebilir).
 User-agent: *
 Disallow: /api/
+
+Sitemap: https://siirt-fistik.onrender.com/sitemap.xml

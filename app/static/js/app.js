@@ -414,6 +414,8 @@ document.addEventListener('alpine:init', () => {
 
     async init() {
       this.saatGuncelle();
+      // Tanıtım sayfasındaki "Bakiyenizi sorgulayın" bağlantısı: /panel#sorgu doğrudan sorgu ekranını açar
+      if (location.hash === '#sorgu') this.$nextTick(() => this.sorguEkraniAc());
       this.gunSonuTarihi = this.bugunIso();
       setInterval(() => this.saatGuncelle(), 30_000);
       setInterval(() => { if (!this.girisGerekli) this.yukleOzet().catch(() => {}); }, 60_000);
