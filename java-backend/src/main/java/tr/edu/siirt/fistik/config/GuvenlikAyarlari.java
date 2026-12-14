@@ -28,6 +28,8 @@ import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy;
+import org.springframework.security.web.header.writers.StaticHeadersWriter;
 import tr.edu.siirt.fistik.api.Yanitlar.HataYaniti;
 
 import javax.crypto.SecretKey;
@@ -97,6 +99,13 @@ public class GuvenlikAyarlari {
 
         return http
                 .csrf(c -> c.disable())
+                // Yayın başlıkları (Python sürümündeki app/web.py ile aynı). Panel giriş arkasında: tüm site arama
+                // sonuçlarının dışında. Kantar indikatörü Web Serial ile okunur; "serial" yalnızca bu siteye açık.
+                .headers(h -> h
+                        .referrerPolicy(r -> r.policy(ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
+                        .addHeaderWriter(new StaticHeadersWriter("Permissions-Policy",
+                                "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(self)"))
+                        .addHeaderWriter(new StaticHeadersWriter("X-Robots-Tag", "noindex")))
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a
                         .requestMatchers("/", "/index.html", "/redoc", "/redoc.html", "/docs", "/static/**", "/favicon.ico",

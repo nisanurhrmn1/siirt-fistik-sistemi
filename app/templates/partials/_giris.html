@@ -104,6 +104,9 @@
               </span>
               <i data-lucide="chevron-down" class="h-4 w-4 transition-transform" :class="demoAcik && 'rotate-180'"></i>
             </button>
+            <p class="demo-uyari px-3.5 pb-2.5 -mt-1 text-[11px] leading-snug text-amber-700">
+              Bu bir demodur: örnek verilerle çalışır. Gerçek T.C. kimlik no, telefon veya IBAN girmeyin.
+            </p>
             <div x-show="demoAcik" x-transition class="px-3 pb-3 pt-1 border-t border-[var(--kenar)] flex flex-wrap gap-1.5">
               <template x-for="h in demoHesaplar" :key="h.kullanici_adi">
                 <button type="button" @click="demoGiris(h.kullanici_adi)" :disabled="girisYapiliyor"
@@ -248,6 +251,12 @@
           Hesabınız var mı? <button type="button" class="link text-sm" @click="girisModuAc()">Giriş yapın</button>
         </p>
       </form>
+
+      <!-- Künye ve iletişim -->
+      <p class="giris-kunye mt-8 text-center text-xs text-stone-500">
+        FıstıkKantar · Siirt Üniversitesi Bilgisayar Mühendisliği öğrenci projesi ·
+        <a href="https://github.com/nisanurhrmn1/siirt-fistik-sistemi" target="_blank" rel="noopener" class="link text-xs">Proje sayfası ve iletişim</a>
+      </p>
     </div>
   </div>
 </div>

@@ -12,7 +12,7 @@ from jinja2 import Environment, FileSystemLoader
 
 ROOT = Path(__file__).resolve().parents[1]
 HEDEF = ROOT / "java-backend" / "src" / "main" / "resources" / "static"
-SURUM = "2.18.3"
+SURUM = "2.19.0"
 
 REDOC = """<!doctype html>
 <html lang="tr">
@@ -40,6 +40,11 @@ def main() -> None:
     (HEDEF / "index.html").write_text(html, encoding="utf-8")
     (HEDEF / "redoc.html").write_text(REDOC, encoding="utf-8")
     (HEDEF / "sw.js").write_text(env.get_template("sw.js").render(surum=SURUM), encoding="utf-8")
+    # Yayın dosyaları: robots.txt ve favicon.ico kökte; 404.html Spring Boot'un tarayıcı hata sayfası (static/error/)
+    (HEDEF / "robots.txt").write_text((ROOT / "app" / "templates" / "robots.txt").read_text(encoding="utf-8"), encoding="utf-8")
+    (HEDEF / "error").mkdir(exist_ok=True)
+    (HEDEF / "error" / "404.html").write_text((ROOT / "app" / "templates" / "404.html").read_text(encoding="utf-8"), encoding="utf-8")
+    shutil.copyfile(ROOT / "app" / "static" / "img" / "favicon.ico", HEDEF / "favicon.ico")
     shutil.rmtree(HEDEF / "static", ignore_errors=True)
     # Windows bazen boşalan klasörü bir süre kilitli tutar: üzerine kopyala (eski dosyalar rmtree ile silindi)
     shutil.copytree(ROOT / "app" / "static", HEDEF / "static", dirs_exist_ok=True)

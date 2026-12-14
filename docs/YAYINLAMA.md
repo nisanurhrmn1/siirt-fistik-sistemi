@@ -9,6 +9,8 @@ Sistem iki ücretsiz servisle yayınlanır:
 
 Bu projenin canlı adresi: **https://siirt-fistik.onrender.com**
 
+Yayından önce kontrol edilecek maddeler (KVKK, SEO, hız, 404 vb.) ve adım adım süreç: [YAYINA_HAZIRLIK.md](YAYINA_HAZIRLIK.md).
+
 Toplam süre yaklaşık 15 dakika. Kod tarafında hazırlık tamam: depoda bir [`Dockerfile`](../Dockerfile) ve bir Render kurulum dosyası ([`render.yaml`](../render.yaml)) var.
 
 ```mermaid

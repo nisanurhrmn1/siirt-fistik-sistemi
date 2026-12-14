@@ -4,6 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FıstıkKantar · Siirt Fıstığı Alım & Ödeme</title>
+  <meta name="description" content="Siirt fıstığı alım merkezleri için kantar, kalite, fiyat, emanet ve üretici ödemesini tek kayıtta tutan sistem.">
+  <!-- Bağlantı paylaşıldığında (WhatsApp, LinkedIn, e-posta) görünen önizleme -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FıstıkKantar">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="FıstıkKantar · Siirt Fıstığı Alım & Ödeme Sistemi">
+  <meta property="og:description" content="Kantardan ödemeye Siirt fıstığı alımını dijitalleştiren sistem: tartım, kalite, kilitli fiyat, emanet, avans ve üretici ödemesi.">
+  <meta property="og:url" content="https://siirt-fistik.onrender.com/">
+  <meta property="og:image" content="https://siirt-fistik.onrender.com/static/img/paylasim.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FıstıkKantar logosu ve sloganı">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/static/img/favicon-64.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
   <link rel="manifest" href="/static/manifest.json">
@@ -36,11 +49,11 @@
       },
     };
   </script>
-  <link rel="stylesheet" href="/static/css/app.css?v=2.18.3">
+  <link rel="stylesheet" href="/static/css/app.css?v=2.19.0">
   <!-- Yazdırırken kâğıt genişliği (80 / 58 mm) buraya yazılır: fisYazdir() -->
   <style id="sayfa-boyutu" media="print"></style>
   <script defer src="/static/vendor/lucide.min.js"></script>
-  <script defer src="/static/js/app.js?v=2.18.3"></script>
+  <script defer src="/static/js/app.js?v=2.19.0"></script>
   <script defer src="/static/vendor/alpinejs-3.14.1.min.js"></script>
 </head>
 <body class="min-h-screen text-stone-600 antialiased"
@@ -1535,7 +1548,7 @@
     </section>
 
     <footer class="pt-4 pb-2 text-center text-xs text-stone-400">
-      FıstıkKantar · Siirt Fıstığı Alım ve Üretici Ödeme Sistemi · v2.18.3 · çevrimdışı çalışır
+      FıstıkKantar · Siirt Fıstığı Alım ve Üretici Ödeme Sistemi · v2.19.0 · çevrimdışı çalışır
     </footer>
       </main>
     </div>
@@ -2304,7 +2317,7 @@
         </ul>
       </div>
 
-      <p class="text-xs text-slate-500">FıstıkKantar · Siirt Fıstığı Alım Merkezi · v2.18.3</p>
+      <p class="text-xs text-slate-500">FıstıkKantar · Siirt Fıstığı Alım Merkezi · v2.19.0</p>
     </div>
 
     <!-- Sağ kolon: geniş merkezli form alanı + sağ üstte Gece/Gündüz modu -->
@@ -2371,6 +2384,9 @@
               </span>
               <i data-lucide="chevron-down" class="h-4 w-4 transition-transform" :class="demoAcik && 'rotate-180'"></i>
             </button>
+            <p class="demo-uyari px-3.5 pb-2.5 -mt-1 text-[11px] leading-snug text-amber-700">
+              Bu bir demodur: örnek verilerle çalışır. Gerçek T.C. kimlik no, telefon veya IBAN girmeyin.
+            </p>
             <div x-show="demoAcik" x-transition class="px-3 pb-3 pt-1 border-t border-[var(--kenar)] flex flex-wrap gap-1.5">
               <template x-for="h in demoHesaplar" :key="h.kullanici_adi">
                 <button type="button" @click="demoGiris(h.kullanici_adi)" :disabled="girisYapiliyor"
@@ -2515,6 +2531,12 @@
           Hesabınız var mı? <button type="button" class="link text-sm" @click="girisModuAc()">Giriş yapın</button>
         </p>
       </form>
+
+      <!-- Künye ve iletişim -->
+      <p class="giris-kunye mt-8 text-center text-xs text-stone-500">
+        FıstıkKantar · Siirt Üniversitesi Bilgisayar Mühendisliği öğrenci projesi ·
+        <a href="https://github.com/nisanurhrmn1/siirt-fistik-sistemi" target="_blank" rel="noopener" class="link text-xs">Proje sayfası ve iletişim</a>
+      </p>
     </div>
   </div>
 </div>

@@ -1,0 +1,33 @@
+# Render'ın ücretsiz planı 15 dakika istek gelmezse sunucuyu uyutur; ilk açılış 30-60 sn sürer.
+# Bu görev 10 dakikada bir /saglik adresine istek atarak siteyi uyanık tutar ve kesinti olursa görevi
+# kırmızıya düşürür (GitHub, başarısız görevleri depo sahibine e-postayla bildirir).
+#
+# Bilinmesi gerekenler:
+# - GitHub zamanlanmış görevleri yoğunlukta birkaç dakika geciktirebilir; ara ara uyku yine olabilir.
+# - Depoya 60 gün commit gelmezse GitHub zamanlanmış görevleri kendiliğinden durdurur (Actions sekmesinden yeniden açılır).
+# - Render ücretsiz planı ayda 750 saat verir: tek servis 7/24 açık kalırsa (~744 saat) sığar.
+# - Kapatmak için: Actions → "Siteyi uyanık tut" → "Disable workflow".
+name: Siteyi uyanık tut
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Sağlık kontrolü
+        run: |
+          for deneme in 1 2 3; do
+            kod=$(curl -s -o /dev/null -w "%{http_code}" --max-time 90 https://siirt-fistik.onrender.com/saglik) || kod=000
+            echo "Deneme $deneme: HTTP $kod"
+            [ "$kod" = "200" ] && exit 0
+            sleep 20
+          done
+          echo "::error::Site 3 denemede de yanıt vermedi (son kod: $kod)"
+          exit 1

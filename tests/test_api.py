@@ -247,7 +247,8 @@ def test_cevrimdisi_calisir_dis_kaynak_yok(client):
     """Panel ve doküman sayfaları yalnızca yerel /static dosyalarını kullanmalı (internetsiz sunum)."""
     import re
     for yol in ("/", "/docs", "/redoc"):
-        html = client.get(yol).text
+        # Tıklanan bağlantılar (<a href>) bir şey yüklemez; yalnızca script, stil, görsel gibi kaynaklar sayılır
+        html = re.sub(r"<a\s[^>]*>", "", client.get(yol).text)
         dis = [u for u in re.findall(r'(?:src|href)=["\'](https?://[^"\']+)', html)
                if not u.startswith(str(client.base_url))]
         assert dis == [], f"{yol} dış kaynak içeriyor: {dis}"
